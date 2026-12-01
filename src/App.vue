@@ -11,7 +11,7 @@ import AvailableSection from './components/AvailableSection.vue'
 import FeaturesSection from './components/FeaturesSection.vue'
 import MultiserverSection from './components/MultiserverSection.vue'
 import FaqSection from './components/FaqSection.vue'
-import ServicesSection from './components/ServicesSection.vue'
+import CloudSection from './components/CloudSection.vue'
 import ServerSection from './components/ServerSection.vue'
 import SecuritySection from './components/SecuritySection.vue'
 import CompareSection from './components/CompareSection.vue'
@@ -67,7 +67,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     <DownloadSection />
     <ContentSection />
     <FaqSection />
-    <ServicesSection />
+    <CloudSection />
     <ContactSection />
   </main>
   <ScrollTopBtn />

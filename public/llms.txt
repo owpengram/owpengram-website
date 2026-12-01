@@ -5,12 +5,12 @@
 ## Key facts
 
 - Server: written in Go, licensed Apache-2.0, repository https://github.com/owpengram/owpengram-server
-- Protocol: Telegram API (MTProto) layers 225-232; each client is served on the exact layer it announces, so older clients keep working.
+- Protocol: Telegram API (MTProto) layers 225-233; each client is served on the exact layer it announces, so older clients keep working.
 - Protocol library: owpengram-td, our own MTProto library built on gotd/td: https://github.com/owpengram/owpengram-td
 - The server is an independent codebase. It originally started from the open-source gramsrv project.
-- Clients: forks of Telegram Desktop (Windows, Linux) and Telegram for Android (Android 6.0+), licensed GPL, plus a web client served by every server.
+- Clients: forks of Telegram Desktop 7.4.1 (Windows; Linux as a .deb, a portable binary and a .tar.gz) and Telegram for Android 13.2.1 (Android 6.0+), licensed GPL, plus a web client served by every server.
 - One app can hold up to 50 accounts on different servers, including the official Telegram network, side by side.
-- Current release: O9 (2026-11-05).
+- Current release: O10 (2026-12-01).
 
 ## How to deploy the server (current method)
 

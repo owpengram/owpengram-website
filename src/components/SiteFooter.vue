@@ -25,7 +25,7 @@ const year = new Date().getFullYear()
           <h4>Download</h4>
           <a href="#download"><IconSvg name="download" /> All downloads</a>
           <a :href="LINKS.desktopRelease" target="_blank" rel="noopener">
-            <IconSvg name="desktop" /> Windows
+            <IconSvg name="desktop" /> Windows &amp; Linux
           </a>
           <a :href="LINKS.androidRelease" target="_blank" rel="noopener">
             <IconSvg name="phone" /> Android
@@ -69,12 +69,9 @@ const year = new Date().getFullYear()
 
         <div class="fcol">
           <h4>Work with us</h4>
-          <a href="#services"><IconSvg name="sliders" /> Setup &amp; support</a>
+          <a href="#cloud"><IconSvg name="server" /> OwpenGram Cloud</a>
           <a :href="`mailto:${LINKS.contactEmail}`" :title="LINKS.contactEmail">
             <IconSvg name="mail" /> Email
-          </a>
-          <a :href="LINKS.patreon" target="_blank" rel="noopener">
-            <IconSvg name="patreon" /> Patreon
           </a>
         </div>
       </div>

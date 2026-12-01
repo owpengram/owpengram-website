@@ -22,8 +22,10 @@ const nav = [
   // #download is deliberately absent: the Download button to the right of this
   // row already points at it, and two Download controls in one bar is noise.
   { href: '#compare', label: 'Compare' },
+  { href: '#content', label: 'Gifts' },
   { href: '#faq', label: 'FAQ' },
-  { href: '#services', label: 'Services' },
+  { href: '#cloud', label: 'Cloud' },
+  { href: '#contact', label: 'Contact' },
 ]
 const close = () => (open.value = false)
 
@@ -73,19 +75,10 @@ onUnmounted(() => observer?.disconnect())
           <strong>Download</strong>
           <a :href="LINKS.desktopRelease" target="_blank" rel="noopener" @click="close"><IconSvg name="desktop" /> Desktop</a>
           <a :href="LINKS.androidRelease" target="_blank" rel="noopener" @click="close"><IconSvg name="phone" /> Android</a>
+          <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
+          <a href="#download" @click="close"><IconSvg name="server" /> Server</a>
         </div>
         <div class="ext-links">
-          <a
-            :href="LINKS.patreon"
-            target="_blank"
-            rel="noopener"
-            class="ext ext--patreon"
-            title="Patreon"
-            aria-label="Patreon"
-            @click="close"
-          >
-            <IconSvg name="patreon" /><span class="ext-label">Patreon</span>
-          </a>
           <a
             :href="LINKS.telegramChannel"
             target="_blank"
@@ -166,15 +159,15 @@ onUnmounted(() => observer?.disconnect())
 }
 
 @media (max-width: 1240px) {
-  .links { gap: 16px; }
-  .links a { font-size: 0.86rem; }
+  .links { gap: 14px; }
+  .links a { font-size: 0.84rem; }
 }
 
 .links a {
   color: var(--body);
   font-weight: 600;
   font-size: 0.9rem;
-  /* Seven items now: a wrapped "Multi-server" turned the bar two rows tall. */
+  /* Nine items now: a wrapped "Multi-server" turned the bar two rows tall. */
   white-space: nowrap;
   transition: color 0.15s ease;
 }
@@ -203,11 +196,6 @@ onUnmounted(() => observer?.disconnect())
 }
 
 .ext-label { display: none; }
-
-.ext--patreon:hover {
-  border-color: color-mix(in srgb, #ff424d 55%, var(--line));
-  color: #ff424d !important;
-}
 
 .ext--telegram:hover {
   border-color: color-mix(in srgb, #229ed9 55%, var(--line));
@@ -373,11 +361,11 @@ onUnmounted(() => observer?.disconnect())
     color: var(--accent);
   }
 
-  /* Three across: these are secondary to the sections above, so they get one
-     row rather than three full-width bars competing with the download links. */
+  /* Side by side: these are secondary to the sections above, so they get one
+     row rather than full-width bars competing with the download links. */
   .ext-links {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 8px;
     width: 100%;
     margin-top: auto;

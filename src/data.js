@@ -20,7 +20,6 @@ export const LINKS = {
   desktopRelease: 'https://github.com/owpengram/owpengram-desktop-client/releases/latest',
   telegramChannel: 'https://t.me/owpengram',
   telegramChat: 'https://t.me/+nO84bf4m2-9lYzky',
-  patreon: 'https://www.patreon.com/cw/owpengram',
   contactEmail: 'owpengram@gmail.com',
 }
 
@@ -82,11 +81,11 @@ export const FAQ = [
   },
   {
     q: 'Is it compatible with Telegram?',
-    a: 'Yes. OwpenGram uses the MTProto protocol, so you can connect to the official Telegram network, your own OwpenGram server, or any compatible third-party node — all from the same app. The server speaks API layers 225 through 232 and admits each client on the exact layer it announces, so an older build keeps working after the server moves forward.',
+    a: 'Yes. OwpenGram uses the MTProto protocol, so you can connect to the official Telegram network, your own OwpenGram server, or any compatible third-party node — all from the same app. The server speaks API layers 225 through 233 and admits each client on the exact layer it announces, so an older build keeps working after the server moves forward.',
   },
   {
     q: 'What platforms are supported?',
-    a: 'Native clients for Windows, Linux and Android 6.0+, and a web client that runs in any browser (ours is at web.owpengram.org); macOS is planned. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
+    a: 'Native clients for Windows, Linux and Android 6.0+, and a web client that runs in any browser (ours is at web.owpengram.org); macOS is planned. On Linux there is a .deb package for Ubuntu and Debian, a portable binary that runs on any recent distribution, and a .tar.gz with a per-user installer. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
   },
   {
     q: 'Is there a web version?',
@@ -184,81 +183,36 @@ export const GIFT_SHOWCASE = [
   { anim: 'safe', title: 'Money Safe', stars: 250 },
 ]
 
-// ─── Paid services ───────────────────────────────────────────────────
-// Only time is for sale here, never features. Everything the software can do
-// stays in the free build -- see the note rendered under the packages.
+// ─── OwpenGram Cloud (announcement) ───────────────────────────────────────
+// Not on sale and no date: the section says it is coming and where to hear
+// about it first. Keep prices out of here until it actually exists.
 
-export const SERVICES = {
-  setup: {
-    name: 'Setup',
-    price: '$550',
-    unit: 'one-time',
-    lead: 'A production-ready server on infrastructure you own.',
-    items: [
-      'Install, domain, TLS and firewall',
-      'Server identity and public address configured',
-      'Operator accounts with scoped permissions',
-      'Media retention policies',
-      'Backups, with a restore that gets tested',
-      'A handover document written for your install, plus a walkthrough call',
-      '14 days of support for setup questions',
-    ],
-    note: 'Chats, groups, channels, calls, bots and live streams work out of the box. Those are defaults, not extras.',
-  },
-
-  addons: [
+export const CLOUD = {
+  title: 'OwpenGram Cloud',
+  text: 'Want a server of your own, without running one? OwpenGram Cloud will give you a private OwpenGram server that we host and look after, for your family, team or community. It is not ready yet; follow the channel to hear first when it is.',
+  points: [
     {
-      name: 'Email sign-in and sign-up',
-      price: '$150',
-      text: 'SMTP wired up, and delivery verified end to end.',
+      icon: 'server',
+      title: 'Your own server, no setup',
+      text: 'Pick a name and an address, and it is up. No archive to unpack, no machine to rent.',
     },
     {
-      name: 'Real phone codes',
-      price: '$350',
-      text: 'A bridge to your SMS provider, so the login code stops being the development one.',
+      icon: 'sliders',
+      title: 'Your rules',
+      text: 'Your own members, sign-up settings, name and icon, run from the same admin panel as a self-hosted server.',
     },
     {
-      name: 'Server migration',
-      price: '$350',
-      text: 'Database, media, RSA key and identity moved across without your users noticing.',
+      icon: 'shield',
+      title: 'Looked after for you',
+      text: 'Updates, backups and monitoring are on us, so it simply keeps working.',
+    },
+    {
+      icon: 'unlock',
+      title: 'Leave any time',
+      text: 'It is the same open-source server, so you can move to your own hardware later and take everything with you.',
     },
   ],
-
-  support: [
-    {
-      name: 'Office hours',
-      price: '$99',
-      unit: '/mo',
-      text: 'Email or Telegram, answered within a business day. Updates applied on request.',
-    },
-    {
-      name: 'Priority',
-      price: '$349',
-      unit: '/mo',
-      text: 'Two business hours to first response, 9:00\u201319:00 Mon\u2013Fri. Proactive updates and monitoring.',
-      featured: true,
-    },
-    {
-      name: 'Critical',
-      price: 'from $900',
-      unit: '/mo',
-      text: 'Adds out-of-hours escalation for outages, and a named contact.',
-    },
-  ],
-
-  // The Patreon ask lives inside the services block rather than in a section
-  // of its own: two requests for money back to back read badly, and side by
-  // side they become a fork -- hire me, or support the work.
-  patreon: {
-    title: 'Not looking to hire anyone?',
-    text: 'OwpenGram is free and always will be, built in personal time. If it is useful to you, a pledge buys more of it.',
-  },
-
-  custom: {
-    price: 'from $2500',
-    text: 'Branded clients, or feature work on the server and the apps. Keeping a branded fork current on new upstream releases starts at $300 a month.',
-  },
-};
+}
 
 // ─── Capabilities, grouped ───────────────────────────────────────────────────
 // The single source of truth for "does the product do X". Deliberately one
@@ -273,6 +227,7 @@ export const CAPABILITY_GROUPS = [
     items: [
       'Private chats, groups, supergroups, channels and forum topics',
       'Photos, video, documents, stickers, reactions and replies',
+      'Edit sent messages and posts, including their photo or file',
       'Chat folders, contact sync, public links',
       'Message translation and AI-assisted compose',
       'Collectible usernames and account verification',
@@ -310,6 +265,7 @@ export const CAPABILITY_GROUPS = [
       'A single Go binary — Linux, Windows or macOS',
       'PostgreSQL built in: no Docker, no separate database',
       'Browser setup wizard on first run',
+      'The web client built in, served at the server\'s own address',
       'Admin panel with named operators and scoped permissions',
       'Media on local disk or S3/MinIO, with retention rules',
       'Broadcasts to every user or a picked list',
@@ -411,9 +367,9 @@ export const COMPARE = {
 // answers.
 
 export const RELEASE = {
-  tag: 'O9',
-  date: '2026-11-05',
-  repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client'],
+  tag: 'O10',
+  date: '2026-12-01',
+  repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client', 'owpengram-web-client'],
 }
 
 // ─── Downloads ───────────────────────────────────────────────────────────────
@@ -429,8 +385,10 @@ export const DOWNLOADS = [
     title: 'Desktop',
     repo: 'owpengram-desktop-client',
     files: [
-      { asset: 'OwpenGram.exe', label: 'Windows', icon: 'windows', size: 263_000_000 },
-      // Linux (OwpenGram, OwpenGram.deb) is back once the current release ships a Linux build
+      { asset: 'OwpenGram.exe', label: 'Windows', icon: 'windows', size: 269_796_864 },
+      { asset: 'OwpenGram.deb', label: 'Ubuntu / Debian', icon: 'linux', size: 96_828_668 },
+      { asset: 'OwpenGram', label: 'Linux, portable', icon: 'linux', size: 303_127_712 },
+      { asset: 'OwpenGram-linux-x64.tar.gz', label: 'Linux, .tar.gz', icon: 'linux', size: 123_722_050 },
     ],
   },
   {
@@ -439,7 +397,7 @@ export const DOWNLOADS = [
     title: 'Mobile',
     repo: 'owpengram-android-client',
     files: [
-      { asset: 'OwpenGram.apk', label: 'Android', icon: 'android', size: 71_100_000 },
+      { asset: 'OwpenGram.apk', label: 'Android', icon: 'android', size: 79_716_954 },
     ],
   },
 ]

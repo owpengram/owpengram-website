@@ -20,7 +20,7 @@ export const LINKS = {
   desktopRelease: 'https://github.com/owpengram/owpengram-desktop-client/releases/latest',
   telegramChannel: 'https://t.me/owpengram',
   telegramChat: 'https://t.me/+nO84bf4m2-9lYzky',
-  contactEmail: 'owpengram@gmail.com',
+  contactEmail: 'hello@owpengram.org',
 }
 
 // ─── Screenshots ─────────────────────────────────────────────────────────────

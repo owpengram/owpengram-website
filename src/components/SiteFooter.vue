@@ -60,10 +60,7 @@ const year = new Date().getFullYear()
         <div class="fcol">
           <h4>Community</h4>
           <a :href="LINKS.telegramChannel" target="_blank" rel="noopener">
-            <IconSvg name="channel" /> Channel
-          </a>
-          <a :href="LINKS.telegramChat" target="_blank" rel="noopener">
-            <IconSvg name="chat" /> Chat
+            <IconSvg name="telegram-fill" /> Telegram
           </a>
           <a :href="LINKS.x" target="_blank" rel="noopener">
             <IconSvg name="x" /> X

@@ -27,7 +27,36 @@ const nav = [
   { href: '#cloud', label: 'Cloud' },
   { href: '#contact', label: 'Contact' },
 ]
-const close = () => (open.value = false)
+const close = () => {
+  open.value = false
+  followOpen.value = false
+}
+
+// Desktop: one Follow button opens the list of our accounts instead of a row of
+// icons fighting the Download button. On phones the same list sits in the menu.
+const followOpen = ref(false)
+const follow = ref(null)
+const socials = [
+  { key: 'telegram', href: LINKS.telegramChannel, label: 'Telegram', icon: 'telegram-fill' },
+  { key: 'x', href: LINKS.x, label: 'X', icon: 'x' },
+  { key: 'tiktok', href: LINKS.tiktok, label: 'TikTok', icon: 'tiktok' },
+  { key: 'youtube', href: LINKS.youtube, label: 'YouTube', icon: 'youtube' },
+  { key: 'github', href: LINKS.org, label: 'GitHub', icon: 'github' },
+]
+const onDocClick = (e) => {
+  if (followOpen.value && follow.value && !follow.value.contains(e.target)) followOpen.value = false
+}
+const onKey = (e) => {
+  if (e.key === 'Escape') followOpen.value = false
+}
+onMounted(() => {
+  document.addEventListener('click', onDocClick)
+  document.addEventListener('keydown', onKey)
+})
+onUnmounted(() => {
+  document.removeEventListener('click', onDocClick)
+  document.removeEventListener('keydown', onKey)
+})
 
 watch(open, (v) => {
   document.body.style.overflow = v ? 'hidden' : ''
@@ -78,29 +107,34 @@ onUnmounted(() => observer?.disconnect())
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
           <a href="#download" @click="close"><IconSvg name="server" /> Server</a>
         </div>
-        <div class="ext-links">
-          <a
-            :href="LINKS.telegramChannel"
-            target="_blank"
-            rel="noopener"
-            class="ext ext--telegram"
-            title="Telegram"
-            aria-label="Telegram"
-            @click="close"
+        <div class="follow" ref="follow">
+          <strong class="follow-title">Follow</strong>
+          <button
+            type="button"
+            class="follow-btn"
+            :class="{ on: followOpen }"
+            :aria-expanded="followOpen"
+            aria-haspopup="true"
+            @click="followOpen = !followOpen"
           >
-            <IconSvg name="telegram" /><span class="ext-label">Telegram</span>
-          </a>
-          <a
-            :href="LINKS.org"
-            target="_blank"
-            rel="noopener"
-            class="ext ext--github"
-            title="GitHub"
-            aria-label="GitHub"
-            @click="close"
-          >
-            <IconSvg name="github" /><span class="ext-label">GitHub</span>
-          </a>
+            Follow
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="ext-links" :class="{ show: followOpen }">
+            <a
+              v-for="sl in socials"
+              :key="sl.key"
+              :href="sl.href"
+              target="_blank"
+              rel="noopener"
+              :class="['ext', `ext--${sl.key}`]"
+              :title="sl.label"
+              :aria-label="sl.label"
+              @click="close"
+            >
+              <IconSvg :name="sl.icon" /><span class="ext-label">{{ sl.label }}</span>
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -175,37 +209,81 @@ onUnmounted(() => observer?.disconnect())
 .links a:hover { color: var(--accent); }
 .links a.active { color: var(--accent); }
 
-.ext-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+.follow { position: relative; }
 
-.ext {
+.follow-title { display: none; }
+
+.follow-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  color: var(--ink) !important;
-  border: 1px solid var(--line);
-  width: 38px;
+  gap: 6px;
   height: 38px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.ext-label { display: none; }
-
-.ext--telegram:hover {
-  border-color: color-mix(in srgb, #229ed9 55%, var(--line));
-  color: #229ed9 !important;
+.follow-btn:hover,
+.follow-btn.on {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--accent);
 }
 
-.ext--github:hover {
-  border-color: color-mix(in srgb, #2ea043 55%, var(--line));
-  color: #2ea043 !important;
+.follow-btn .chev {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.15s ease;
 }
+
+.follow-btn.on .chev { transform: rotate(180deg); }
+
+/* Desktop: a small menu under the button. */
+.ext-links {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.55);
+}
+
+.ext-links.show { display: flex; }
+
+.ext {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--ink) !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ext:hover { background: var(--surface); }
+
+.ext-label { display: inline; }
+
+.ext--x:hover { color: var(--ink) !important; }
+.ext--tiktok:hover { color: #25f4ee !important; }
+.ext--youtube:hover { color: #ff3d3d !important; }
+
+.ext--telegram:hover { color: #229ed9 !important; }
+
+.ext--github:hover { color: #2ea043 !important; }
 
 .ext :deep(svg) { width: 16px; height: 16px; }
 
@@ -363,13 +441,36 @@ onUnmounted(() => observer?.disconnect())
 
   /* Side by side: these are secondary to the sections above, so they get one
      row rather than full-width bars competing with the download links. */
-  .ext-links {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+  .follow {
     width: 100%;
     margin-top: auto;
     padding-top: 24px;
+  }
+
+  .follow-btn { display: none; }
+
+  .follow-title {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .ext-links,
+  .ext-links.show {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
 
   .ext {
@@ -378,6 +479,9 @@ onUnmounted(() => observer?.disconnect())
     width: 100%;
     height: auto;
     padding: 11px 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
     font-size: 0.82rem;
     font-weight: 600;
   }

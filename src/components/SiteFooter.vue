@@ -18,6 +18,14 @@ const year = new Date().getFullYear()
           Open source, self-hosted, MTProto-compatible. Built and maintained in
           the open.
         </p>
+        <!-- The same accounts as round icon buttons, where people look for them. -->
+        <div class="socials">
+          <a :href="LINKS.telegramChannel" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><IconSvg name="telegram-fill" /></a>
+          <a :href="LINKS.x" target="_blank" rel="noopener" aria-label="X" title="X"><IconSvg name="x" /></a>
+          <a :href="LINKS.tiktok" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><IconSvg name="tiktok" /></a>
+          <a :href="LINKS.youtube" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><IconSvg name="youtube" /></a>
+          <a :href="LINKS.org" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><IconSvg name="github" /></a>
+        </div>
       </div>
 
       <div class="foot-cols">
@@ -56,6 +64,15 @@ const year = new Date().getFullYear()
           </a>
           <a :href="LINKS.telegramChat" target="_blank" rel="noopener">
             <IconSvg name="chat" /> Chat
+          </a>
+          <a :href="LINKS.x" target="_blank" rel="noopener">
+            <IconSvg name="x" /> X
+          </a>
+          <a :href="LINKS.tiktok" target="_blank" rel="noopener">
+            <IconSvg name="tiktok" /> TikTok
+          </a>
+          <a :href="LINKS.youtube" target="_blank" rel="noopener">
+            <IconSvg name="youtube" /> YouTube
           </a>
           <a :href="LINKS.org" target="_blank" rel="noopener">
             <IconSvg name="github" /> GitHub
@@ -127,6 +144,36 @@ const year = new Date().getFullYear()
   font-size: 0.92rem;
   line-height: 1.6;
   max-width: 34ch;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--panel-line);
+  background: var(--panel-field);
+  color: var(--panel-body);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.socials a:hover {
+  color: var(--panel-accent);
+  border-color: var(--panel-accent);
+  background: var(--panel-field-hover);
+}
+
+.socials :deep(svg) {
+  width: 17px;
+  height: 17px;
 }
 
 .pitch.small {

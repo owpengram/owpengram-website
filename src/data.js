@@ -20,6 +20,9 @@ export const LINKS = {
   desktopRelease: 'https://github.com/owpengram/owpengram-desktop-client/releases/latest',
   telegramChannel: 'https://t.me/owpengram',
   telegramChat: 'https://t.me/+nO84bf4m2-9lYzky',
+  x: 'https://x.com/owpengram',
+  tiktok: 'https://www.tiktok.com/@owpengram',
+  youtube: 'https://www.youtube.com/@owpengram',
   contactEmail: 'hello@owpengram.org',
 }
 

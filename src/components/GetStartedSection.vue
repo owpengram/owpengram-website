@@ -5,24 +5,24 @@ import IconSvg from './IconSvg.vue'
 const cards = [
   {
     icon: 'desktop',
-    title: 'Windows client',
-    text: 'Release build on GitHub',
-    href: LINKS.desktopRelease,
+    title: 'Desktop client',
+    text: 'Windows, macOS and Linux',
+    href: '#download',
     cta: 'Download',
   },
   {
     icon: 'phone',
     title: 'Android client',
-    text: 'APK from latest release',
-    href: LINKS.androidRelease,
+    text: 'APK, Android 6.0 and newer',
+    href: '#download',
     cta: 'Download',
   },
   {
     icon: 'server',
     title: 'Server',
     text: 'Ready-to-run archive, no Docker',
-    href: LINKS.server,
-    cta: 'Repository',
+    href: '#download',
+    cta: 'Download',
   },
 ]
 </script>
@@ -35,14 +35,14 @@ const cards = [
           <span class="eyebrow eyebrow--panel">Get started</span>
           <h2>Download. Deploy. Audit.</h2>
           <p>
-            Grab the Windows or Android client, spin up a server, read every line
+            Grab the desktop or Android client, spin up a server, read every line
             of code on GitHub. No license fee — just infrastructure you run.
           </p>
           <div class="banner-actions">
-            <a :href="LINKS.desktopRelease" target="_blank" rel="noopener" class="btn btn-primary">
-              <IconSvg name="desktop" /> Windows
+            <a href="#download" class="btn btn-primary">
+              <IconSvg name="desktop" /> Desktop
             </a>
-            <a :href="LINKS.androidRelease" target="_blank" rel="noopener" class="btn btn-primary">
+            <a href="#download" class="btn btn-primary">
               <IconSvg name="phone" /> Android
             </a>
             <a :href="LINKS.org" target="_blank" rel="noopener" class="btn btn-dark">
@@ -62,8 +62,8 @@ const cards = [
             v-for="(c, i) in cards"
             :key="c.title"
             :href="c.href"
-            target="_blank"
-            rel="noopener"
+            :target="c.href.startsWith('#') ? undefined : '_blank'"
+            :rel="c.href.startsWith('#') ? undefined : 'noopener'"
             class="gcard"
             v-reveal="i * 60"
           >

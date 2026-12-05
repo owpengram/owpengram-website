@@ -80,7 +80,7 @@ export const SCREENSHOTS = {
 export const FAQ = [
   {
     q: 'What is OwpenGram?',
-    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, Linux, Android and web clients. The name is Own + Open + Gram.',
+    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android and web clients. The name is Own + Open + Gram.',
   },
   {
     q: 'Is it compatible with Telegram?',
@@ -88,7 +88,7 @@ export const FAQ = [
   },
   {
     q: 'What platforms are supported?',
-    a: 'Native clients for Windows, Linux and Android 6.0+, and a web client that runs in any browser (ours is at web.owpengram.org); macOS is planned. On Linux there is a .deb package for Ubuntu and Debian, a portable binary that runs on any recent distribution, and a .tar.gz with a per-user installer. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
+    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux and Android 6.0+, and a web client that runs in any browser (ours is at web.owpengram.org); an iPhone app is in the works. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Linux there is a .deb package for Ubuntu and Debian, a portable binary that runs on any recent distribution, and a .tar.gz with a per-user installer. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
   },
   {
     q: 'Is there a web version?',
@@ -137,7 +137,7 @@ export const SHOWCASE = [
     id: 'messaging',
     eyebrow: 'Product',
     title: 'Everything a modern messenger does',
-    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, Linux, Android and the web.',
+    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, macOS, Linux, Android and the web.',
     pairs: [
       { desktop: 'webChat' },
       { desktop: 'desktopCall' },
@@ -387,8 +387,12 @@ export const DOWNLOADS = [
     icon: 'desktop',
     title: 'Desktop',
     repo: 'owpengram-desktop-client',
+    // The macOS build is ad-hoc signed, not notarized: Gatekeeper refuses a
+    // plain double-click the first time.
+    note: 'macOS: the first time, right-click the app and choose Open.',
     files: [
       { asset: 'OwpenGram.exe', label: 'Windows', icon: 'windows', size: 269_796_864 },
+      { asset: 'OwpenGram-macos.dmg', label: 'macOS', icon: 'apple', size: 234_494_749 },
       { asset: 'OwpenGram.deb', label: 'Ubuntu / Debian', icon: 'linux', size: 96_828_668 },
       { asset: 'OwpenGram', label: 'Linux, portable', icon: 'linux', size: 303_127_712 },
       { asset: 'OwpenGram-linux-x64.tar.gz', label: 'Linux, .tar.gz', icon: 'linux', size: 123_722_050 },

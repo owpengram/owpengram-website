@@ -32,10 +32,10 @@ const year = new Date().getFullYear()
         <div class="fcol">
           <h4>Download</h4>
           <a href="#download"><IconSvg name="download" /> All downloads</a>
-          <a :href="LINKS.desktopRelease" target="_blank" rel="noopener">
-            <IconSvg name="desktop" /> Windows &amp; Linux
+          <a href="#download">
+            <IconSvg name="desktop" /> Windows, macOS &amp; Linux
           </a>
-          <a :href="LINKS.androidRelease" target="_blank" rel="noopener">
+          <a href="#download">
             <IconSvg name="phone" /> Android
           </a>
           <a :href="LINKS.webApp" target="_blank" rel="noopener">

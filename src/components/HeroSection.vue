@@ -21,22 +21,25 @@ import ScreenshotPair from './ScreenshotPair.vue'
         <p class="lead" v-reveal="100">
           <strong>{{ SITE.name }}</strong> is an open-source messenger that speaks
           the MTProto protocol. Clients for <strong>Windows</strong>,
-          <strong>Linux</strong>, <strong>Android</strong> and the
+          <strong>macOS</strong>, <strong>Linux</strong>, <strong>Android</strong> and the
           <strong>web</strong> connect to the official network, to our public
           server, or to one you run yourself.
         </p>
 
         <div class="cta" v-reveal="150">
-          <a :href="LINKS.desktopRelease" target="_blank" rel="noopener" class="btn btn-primary" v-ripple>
+          <!-- Download buttons go to the download section on this page, not to
+               GitHub: the release page is for developers, the section names
+               each file and its size. -->
+          <a href="#download" class="btn btn-primary" v-ripple>
             <IconSvg name="desktop" /> Desktop
           </a>
-          <a :href="LINKS.androidRelease" target="_blank" rel="noopener" class="btn btn-primary" v-ripple>
+          <a href="#download" class="btn btn-primary" v-ripple>
             <IconSvg name="phone" /> Android
           </a>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" class="btn btn-primary" v-ripple>
             <IconSvg name="globe" /> Web
           </a>
-          <a :href="LINKS.server" target="_blank" rel="noopener" class="btn btn-ghost" v-ripple>
+          <a href="#download" class="btn btn-ghost" v-ripple>
             <IconSvg name="server" /> Server
           </a>
         </div>

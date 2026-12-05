@@ -102,8 +102,8 @@ onUnmounted(() => observer?.disconnect())
         <a v-for="l in nav" :key="l.href" :href="l.href" :class="{ active: active === l.href }" @click="close">{{ l.label }}</a>
         <div class="mobile-dl">
           <strong>Download</strong>
-          <a :href="LINKS.desktopRelease" target="_blank" rel="noopener" @click="close"><IconSvg name="desktop" /> Desktop</a>
-          <a :href="LINKS.androidRelease" target="_blank" rel="noopener" @click="close"><IconSvg name="phone" /> Android</a>
+          <a href="#download" @click="close"><IconSvg name="desktop" /> Desktop</a>
+          <a href="#download" @click="close"><IconSvg name="phone" /> Android</a>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
           <a href="#download" @click="close"><IconSvg name="server" /> Server</a>
         </div>

@@ -64,6 +64,7 @@ function resolve(platform, file) {
               <span class="dl-size">{{ resolve(platform, file).size }}</span>
             </a>
           </div>
+          <p v-if="platform.note" class="plat-note">{{ platform.note }}</p>
         </article>
 
         <!-- Nothing to download: the web client is opened, not installed. -->
@@ -181,6 +182,12 @@ function resolve(platform, file) {
 }
 
 .web-text a { color: var(--accent-icon); }
+
+.plat-note {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
 
 .sub {
   margin: 0 0 10px;

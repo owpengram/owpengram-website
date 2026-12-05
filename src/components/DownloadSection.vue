@@ -63,8 +63,25 @@ function resolve(platform, file) {
               <span class="dl-label">{{ file.label }}</span>
               <span class="dl-size">{{ resolve(platform, file).size }}</span>
             </a>
+            <!-- The mobile tile has a single file; the upcoming iPhone app and a
+                 QR code for the APK fill it so the button does not float alone. -->
+            <div v-if="platform.soon || platform.qr" class="extra">
+              <span
+                v-for="s in platform.soon"
+                :key="s.label"
+                class="btn dl dl--soon"
+                aria-disabled="true"
+              >
+                <IconSvg :name="s.icon" class="dl-mark" />
+                <span class="dl-label">{{ s.label }}</span>
+                <span class="dl-size">{{ s.text }}</span>
+              </span>
+              <div v-if="platform.qr" class="qr">
+                <img :src="platform.qr.src" alt="QR code for the Android download" width="104" height="104" />
+                <p>{{ platform.qr.text }}</p>
+              </div>
+            </div>
           </div>
-          <p v-if="platform.note" class="plat-note">{{ platform.note }}</p>
         </article>
 
         <!-- Nothing to download: the web client is opened, not installed. -->
@@ -121,7 +138,7 @@ function resolve(platform, file) {
           <div class="blocks">
             <div v-for="block in SERVER_INSTALL.blocks" :key="block.label" class="block">
               <span class="block-head">
-                <IconSvg :name="block.icon" /> {{ block.label }}
+                <IconSvg v-for="icon in block.icons" :key="icon" :name="icon" /> {{ block.label }}
               </span>
               <pre class="cmd"><code v-for="line in block.commands" :key="line">{{ line }}</code></pre>
             </div>
@@ -183,10 +200,40 @@ function resolve(platform, file) {
 
 .web-text a { color: var(--accent-icon); }
 
-.plat-note {
-  margin: 14px 0 0;
-  font-size: 0.85rem;
+.extra {
+  display: grid;
+  gap: 12px;
+}
+
+.dl--soon {
+  border: 1px dashed var(--line-strong);
+  background: transparent;
   color: var(--muted);
+  cursor: default;
+  box-shadow: none;
+}
+
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent-bright, #38bdf8) 6%, transparent);
+}
+
+.qr img {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 8px;
+}
+
+.qr p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .sub {

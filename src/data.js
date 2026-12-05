@@ -387,9 +387,6 @@ export const DOWNLOADS = [
     icon: 'desktop',
     title: 'Desktop',
     repo: 'owpengram-desktop-client',
-    // The macOS build is ad-hoc signed, not notarized: Gatekeeper refuses a
-    // plain double-click the first time.
-    note: 'macOS: the first time, right-click the app and choose Open.',
     files: [
       { asset: 'OwpenGram.exe', label: 'Windows', icon: 'windows', size: 269_796_864 },
       { asset: 'OwpenGram-macos.dmg', label: 'macOS', icon: 'apple', size: 234_494_749 },
@@ -406,6 +403,11 @@ export const DOWNLOADS = [
     files: [
       { asset: 'OwpenGram.apk', label: 'Android', icon: 'android', size: 79_716_954 },
     ],
+    // Shown greyed out under the files: announced, not downloadable yet.
+    soon: [{ label: 'iOS', icon: 'apple', text: 'Coming soon' }],
+    // public/qr-android.svg encodes the latest-release APK link
+    // (releases/latest/download/OwpenGram.apk), so it never needs regenerating.
+    qr: { src: '/qr-android.svg', text: 'Scan with your phone to download the Android app.' },
   },
 ]
 
@@ -432,8 +434,8 @@ export const SERVER_ARCHIVES = [
   { label: 'Linux ARM64', icon: 'linux', file: 'linux-arm64.tar.gz' },
   { label: 'Windows x64', icon: 'windows', file: 'windows-amd64.zip' },
   { label: 'Windows ARM64', icon: 'windows', file: 'windows-arm64.zip' },
-  { label: 'macOS Intel', icon: 'desktop', file: 'darwin-amd64.tar.gz' },
-  { label: 'macOS Apple Silicon', icon: 'desktop', file: 'darwin-arm64.tar.gz' },
+  { label: 'macOS Intel', icon: 'apple', file: 'darwin-amd64.tar.gz' },
+  { label: 'macOS Apple Silicon', icon: 'apple', file: 'darwin-arm64.tar.gz' },
 ]
 
 // The other way in: clone the repository and let the launcher build it.
@@ -441,8 +443,9 @@ export const SERVER_INSTALL = {
   title: 'Server',
   blocks: [
     {
-      label: 'Linux',
-      icon: 'linux',
+      // One script for both: it only needs Go and bash.
+      label: 'Linux & macOS',
+      icons: ['linux', 'apple'],
       commands: [
         'git clone https://github.com/owpengram/owpengram-server',
         'cd owpengram-server',
@@ -451,7 +454,7 @@ export const SERVER_INSTALL = {
     },
     {
       label: 'Windows',
-      icon: 'windows',
+      icons: ['windows'],
       commands: [
         'git clone https://github.com/owpengram/owpengram-server',
         'cd owpengram-server',

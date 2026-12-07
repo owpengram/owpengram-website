@@ -18,6 +18,16 @@ npm run build    # outputs to dist/
 npm run preview  # preview the production build locally
 ```
 
+## Deploy
+
+`owpengram.org` and `www.owpengram.org` are served by Cloudflare as a Worker with
+static assets only (`wrangler.jsonc`), independent of the OwpenGram server.
+
+```bash
+npx wrangler login   # once
+npm run deploy       # builds dist/ and uploads it
+```
+
 ## Structure
 
 - `index.html` — document head, meta/OG tags, favicon.

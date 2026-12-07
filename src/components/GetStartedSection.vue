@@ -12,8 +12,8 @@ const cards = [
   },
   {
     icon: 'phone',
-    title: 'Android client',
-    text: 'APK, Android 6.0 and newer',
+    title: 'Mobile client',
+    text: 'Android 6.0+ APK, iPhone IPA',
     href: '#download',
     cta: 'Download',
   },
@@ -35,7 +35,7 @@ const cards = [
           <span class="eyebrow eyebrow--panel">Get started</span>
           <h2>Download. Deploy. Audit.</h2>
           <p>
-            Grab the desktop or Android client, spin up a server, read every line
+            Grab the desktop or mobile client, spin up a server, read every line
             of code on GitHub. No license fee — just infrastructure you run.
           </p>
           <div class="banner-actions">
@@ -43,7 +43,7 @@ const cards = [
               <IconSvg name="desktop" /> Desktop
             </a>
             <a href="#download" class="btn btn-primary">
-              <IconSvg name="phone" /> Android
+              <IconSvg name="phone" /> Android &amp; iPhone
             </a>
             <a :href="LINKS.org" target="_blank" rel="noopener" class="btn btn-dark">
               <IconSvg name="github" /> GitHub

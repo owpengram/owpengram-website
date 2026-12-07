@@ -1,6 +1,6 @@
 # OwpenGram
 
-> OwpenGram is an open-source, self-hosted Telegram alternative: a Telegram-compatible (MTProto) messenger server that anyone can run on their own hardware, plus Windows, Linux, Android and web clients. The name is spelled "OwpenGram" (Own + Open + Gram). It is an independent project and is not related to similarly named projects such as "OpenGram".
+> OwpenGram is an open-source, self-hosted Telegram alternative: a Telegram-compatible (MTProto) messenger server that anyone can run on their own hardware, plus Windows, macOS, Linux, Android, iPhone and web clients. The name is spelled "OwpenGram" (Own + Open + Gram). It is an independent project and is not related to similarly named projects such as "OpenGram".
 
 ## Key facts
 
@@ -8,9 +8,9 @@
 - Protocol: Telegram API (MTProto) layers 225-233; each client is served on the exact layer it announces, so older clients keep working.
 - Protocol library: owpengram-td, our own MTProto library built on gotd/td: https://github.com/owpengram/owpengram-td
 - The server is an independent codebase. It originally started from the open-source gramsrv project.
-- Clients: forks of Telegram Desktop 7.4.1 (Windows; Linux as a .deb, a portable binary and a .tar.gz) and Telegram for Android 13.2.1 (Android 6.0+), licensed GPL, plus a web client served by every server.
+- Clients: forks of Telegram Desktop 7.4.1 (Windows; macOS as a .dmg; Linux as a .deb, a portable binary and a .tar.gz), Telegram for Android 13.2.1 (Android 6.0+) and Telegram for iOS 13.2 (iPhone, iOS 15+, an IPA installed with Sideloadly or AltStore; not in the App Store yet), licensed GPL, plus a web client served by every server.
 - One app can hold up to 50 accounts on different servers, including the official Telegram network, side by side.
-- Current release: O10 (2026-12-01).
+- Current release: O10.1 (server and iPhone 2026-12-07, desktop 2026-12-02).
 
 ## How to deploy the server (current method)
 
@@ -29,6 +29,7 @@ To build from source instead: clone the repository and run `owpengram-server.sh`
 - Server releases: https://github.com/owpengram/owpengram-server/releases
 - Desktop client: https://github.com/owpengram/owpengram-desktop-client/releases
 - Android client: https://github.com/owpengram/owpengram-android-client/releases
+- iPhone client: https://github.com/owpengram/owpengram-ios/releases
 - Telegram API compatibility map: https://github.com/owpengram/owpengram-server/blob/main/docs/COMPATIBILITY.md
 - Public web client: https://web.owpengram.org
 - Telegram channel: https://t.me/owpengram

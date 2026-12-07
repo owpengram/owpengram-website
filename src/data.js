@@ -17,6 +17,8 @@ export const LINKS = {
   giftPacks: 'https://github.com/owpengram/owpengram-giftpacks',
   giftPacksRelease: 'https://github.com/owpengram/owpengram-giftpacks/releases/latest',
   androidRelease: 'https://github.com/owpengram/owpengram-android-client/releases/latest',
+  ios: 'https://github.com/owpengram/owpengram-ios',
+  iosInstall: 'https://github.com/owpengram/owpengram-ios#-install-the-ipa',
   desktopRelease: 'https://github.com/owpengram/owpengram-desktop-client/releases/latest',
   telegramChannel: 'https://t.me/owpengram',
   telegramChat: 'https://t.me/+nO84bf4m2-9lYzky',
@@ -80,7 +82,7 @@ export const SCREENSHOTS = {
 export const FAQ = [
   {
     q: 'What is OwpenGram?',
-    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android and web clients. The name is Own + Open + Gram.',
+    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android, iPhone and web clients. The name is Own + Open + Gram.',
   },
   {
     q: 'Is it compatible with Telegram?',
@@ -88,15 +90,15 @@ export const FAQ = [
   },
   {
     q: 'What platforms are supported?',
-    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux and Android 6.0+, and a web client that runs in any browser (ours is at web.owpengram.org); an iPhone app is in the works. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Linux there is a .deb package for Ubuntu and Debian, a portable binary that runs on any recent distribution, and a .tar.gz with a per-user installer. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
+    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iPhone (iOS 15+), and a web client that runs in any browser (ours is at web.owpengram.org). The iPhone app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Linux there is a .deb package for Ubuntu and Debian, a portable binary that runs on any recent distribution, and a .tar.gz with a per-user installer. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
   },
   {
     q: 'Is there a web version?',
-    a: 'Yes. The OwpenGram web client runs in any modern browser with nothing to install. Our public server’s copy is at web.owpengram.org, and every OwpenGram server carries its own copy and serves it at its own address. Unlike the desktop and Android apps it talks to one server: the one it was opened from. The source is in the owpengram-web-client repository.',
+    a: 'Yes. The OwpenGram web client runs in any modern browser with nothing to install. Our public server’s copy is at web.owpengram.org, and every OwpenGram server carries its own copy and serves it at its own address. Unlike the desktop and mobile apps it talks to one server: the one it was opened from. The source is in the owpengram-web-client repository.',
   },
   {
     q: 'Can I try it without setting up a server?',
-    a: 'Yes — that is the fastest way in. We run a public OwpenGram server, and it is already built into both clients: install the app, pick OwpenGram on the server-selection screen, and sign in. No address to type, no key to paste, no Docker. When you want your own server later, you add it in the same app and keep both accounts side by side.',
+    a: 'Yes — that is the fastest way in. We run a public OwpenGram server, and it is already built into every client: install the app, pick OwpenGram on the server-selection screen, and sign in. No address to type, no key to paste, no Docker. When you want your own server later, you add it in the same app and keep both accounts side by side.',
   },
   {
     q: 'Can I run my own server?',
@@ -137,7 +139,7 @@ export const SHOWCASE = [
     id: 'messaging',
     eyebrow: 'Product',
     title: 'Everything a modern messenger does',
-    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, macOS, Linux, Android and the web.',
+    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, macOS, Linux, Android, iPhone and the web.',
     pairs: [
       { desktop: 'webChat' },
       { desktop: 'desktopCall' },
@@ -332,7 +334,7 @@ export const COMPARE = {
     {
       label: 'Interface of the official Telegram apps',
       values: ['yes', 'yes', 'no', 'no'],
-      note: 'The OwpenGram clients are forks of Telegram Desktop and Telegram for Android.',
+      note: 'The OwpenGram clients are forks of Telegram Desktop, Telegram for Android and Telegram for iOS.',
     },
     {
       label: 'Accounts on several different servers, side by side',
@@ -370,9 +372,9 @@ export const COMPARE = {
 // answers.
 
 export const RELEASE = {
-  tag: 'O10',
-  date: '2026-12-01',
-  repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client', 'owpengram-web-client'],
+  tag: 'O10.1',
+  date: '2026-12-07',
+  repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client', 'owpengram-ios', 'owpengram-web-client'],
 }
 
 // ─── Downloads ───────────────────────────────────────────────────────────────
@@ -402,12 +404,14 @@ export const DOWNLOADS = [
     repo: 'owpengram-android-client',
     files: [
       { asset: 'OwpenGram.apk', label: 'Android', icon: 'android', size: 79_716_954 },
+      // A file can live in another repository than its tile's.
+      { asset: 'OwpenGram.ipa', label: 'iPhone', icon: 'apple', size: 98_680_525, repo: 'owpengram-ios' },
     ],
-    // Shown greyed out under the files: announced, not downloadable yet.
-    soon: [{ label: 'iOS', icon: 'apple', text: 'Coming soon' }],
-    // public/qr-android.svg encodes the latest-release APK link
-    // (releases/latest/download/OwpenGram.apk), so it never needs regenerating.
-    qr: { src: '/qr-android.svg', text: 'Scan with your phone to download the Android app.' },
+    // Under the buttons: the IPA is not installed by tapping it.
+    note: {
+      text: 'iPhone, iOS 15 or newer: install the IPA with Sideloadly or AltStore using your own Apple ID.',
+      link: { href: LINKS.iosInstall, label: 'How to install' },
+    },
   },
 ]
 

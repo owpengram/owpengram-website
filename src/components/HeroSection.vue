@@ -21,7 +21,7 @@ import ScreenshotPair from './ScreenshotPair.vue'
         <p class="lead" v-reveal="100">
           <strong>{{ SITE.name }}</strong> is an open-source messenger that speaks
           the MTProto protocol. Clients for <strong>Windows</strong>,
-          <strong>macOS</strong>, <strong>Linux</strong>, <strong>Android</strong> and the
+          <strong>macOS</strong>, <strong>Linux</strong>, <strong>Android</strong>, <strong>iPhone</strong> and the
           <strong>web</strong> connect to the official network, to our public
           server, or to one you run yourself.
         </p>
@@ -34,7 +34,7 @@ import ScreenshotPair from './ScreenshotPair.vue'
             <IconSvg name="desktop" /> Desktop
           </a>
           <a href="#download" class="btn btn-primary" v-ripple>
-            <IconSvg name="phone" /> Android
+            <IconSvg name="phone" /> Mobile
           </a>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" class="btn btn-primary" v-ripple>
             <IconSvg name="globe" /> Web

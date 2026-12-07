@@ -22,6 +22,9 @@ import ScreenshotPair from './ScreenshotPair.vue'
           <a :href="LINKS.android" target="_blank" rel="noopener" class="btn btn-ghost">
             <IconSvg name="phone" /> Android source
           </a>
+          <a :href="LINKS.ios" target="_blank" rel="noopener" class="btn btn-ghost">
+            <IconSvg name="apple" /> iOS source
+          </a>
         </div>
       </div>
 

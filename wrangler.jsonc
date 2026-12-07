@@ -1,0 +1,17 @@
+// The public site is a Cloudflare Worker that serves only static files (no script):
+// `npm run deploy` builds dist/ and uploads it. Hosting it on Cloudflare keeps the site
+// up while the OwpenGram server reboots or is down.
+{
+  "name": "owpengram-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // One page, no router: unknown paths get index.html, as `vite preview` did.
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "owpengram.org", "custom_domain": true },
+    { "pattern": "www.owpengram.org", "custom_domain": true }
+  ]
+}

@@ -16,12 +16,11 @@ function archiveUrl(archive) {
 
 /** Live asset if GitHub answered, otherwise the fallback size from data.js. */
 function resolve(platform, file) {
-  const live = assets.value[platform.repo]?.[file.asset]
+  const repo = file.repo ?? platform.repo
+  const live = assets.value[repo]?.[file.asset]
   return {
     size: formatSize(live?.size ?? file.size),
-    url:
-      live?.url ??
-      `https://github.com/owpengram/${platform.repo}/releases/latest/download/${file.asset}`,
+    url: live?.url ?? `https://github.com/owpengram/${repo}/releases/latest/download/${file.asset}`,
   }
 }
 </script>
@@ -63,24 +62,11 @@ function resolve(platform, file) {
               <span class="dl-label">{{ file.label }}</span>
               <span class="dl-size">{{ resolve(platform, file).size }}</span>
             </a>
-            <!-- The mobile tile has a single file; the upcoming iPhone app and a
-                 QR code for the APK fill it so the button does not float alone. -->
-            <div v-if="platform.soon || platform.qr" class="extra">
-              <span
-                v-for="s in platform.soon"
-                :key="s.label"
-                class="btn dl dl--soon"
-                aria-disabled="true"
-              >
-                <IconSvg :name="s.icon" class="dl-mark" />
-                <span class="dl-label">{{ s.label }}</span>
-                <span class="dl-size">{{ s.text }}</span>
-              </span>
-              <div v-if="platform.qr" class="qr">
-                <img :src="platform.qr.src" alt="QR code for the Android download" width="104" height="104" />
-                <p>{{ platform.qr.text }}</p>
-              </div>
-            </div>
+            <!-- The mobile tile: how the IPA gets onto an iPhone. -->
+            <p v-if="platform.note" class="note">
+              {{ platform.note.text }}
+              <a :href="platform.note.link.href" target="_blank" rel="noopener">{{ platform.note.link.label }}</a>
+            </p>
           </div>
         </article>
 
@@ -200,41 +186,14 @@ function resolve(platform, file) {
 
 .web-text a { color: var(--accent-icon); }
 
-.extra {
-  display: grid;
-  gap: 12px;
-}
-
-.dl--soon {
-  border: 1px dashed var(--line-strong);
-  background: transparent;
-  color: var(--muted);
-  cursor: default;
-  box-shadow: none;
-}
-
-.qr {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 14px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--accent-bright, #38bdf8) 6%, transparent);
-}
-
-.qr img {
-  flex: none;
-  width: 104px;
-  height: 104px;
-  border-radius: 8px;
-}
-
-.qr p {
+.note {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--muted);
   line-height: 1.5;
+  color: var(--muted);
 }
+
+.note a { color: var(--accent-icon); white-space: nowrap; }
 
 .sub {
   margin: 0 0 10px;

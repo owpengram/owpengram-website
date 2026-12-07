@@ -36,7 +36,7 @@ const year = new Date().getFullYear()
             <IconSvg name="desktop" /> Windows, macOS &amp; Linux
           </a>
           <a href="#download">
-            <IconSvg name="phone" /> Android
+            <IconSvg name="phone" /> Android &amp; iPhone
           </a>
           <a :href="LINKS.webApp" target="_blank" rel="noopener">
             <IconSvg name="globe" /> Web

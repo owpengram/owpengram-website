@@ -103,7 +103,7 @@ onUnmounted(() => observer?.disconnect())
         <div class="mobile-dl">
           <strong>Download</strong>
           <a href="#download" @click="close"><IconSvg name="desktop" /> Desktop</a>
-          <a href="#download" @click="close"><IconSvg name="phone" /> Android</a>
+          <a href="#download" @click="close"><IconSvg name="phone" /> Android &amp; iPhone</a>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
           <a href="#download" @click="close"><IconSvg name="server" /> Server</a>
         </div>

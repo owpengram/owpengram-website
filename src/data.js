@@ -26,6 +26,10 @@ export const LINKS = {
   tiktok: 'https://www.tiktok.com/@owpengram',
   youtube: 'https://www.youtube.com/@owpengram',
   contactEmail: 'hello@owpengram.org',
+  // Our public server's terms, served by the server itself.
+  tos: 'https://me.owpengram.org/tos',
+  tosStars: 'https://me.owpengram.org/tos/stars',
+  tosPremium: 'https://me.owpengram.org/tos/premium',
 }
 
 // ─── Screenshots ─────────────────────────────────────────────────────────────

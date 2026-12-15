@@ -93,6 +93,11 @@ const year = new Date().getFullYear()
 
     <div class="container bottom">
       <span>© {{ year }} {{ SITE.name }} · {{ SITE.domain }}</span>
+      <nav class="legal" aria-label="Legal">
+        <a :href="LINKS.tos" target="_blank" rel="noopener">Terms of Service</a>
+        <a :href="LINKS.tosStars" target="_blank" rel="noopener">Stars Terms</a>
+        <a :href="LINKS.tosPremium" target="_blank" rel="noopener">Premium Terms</a>
+      </nav>
       <span class="licences">Server Apache-2.0 · Clients GPL</span>
     </div>
 
@@ -236,6 +241,21 @@ const year = new Date().getFullYear()
 }
 
 .licences { opacity: 0.8; }
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.legal a {
+  color: var(--panel-body);
+  transition: color 0.15s ease;
+}
+
+.legal a:hover {
+  color: var(--panel-accent);
+}
 
 .disclaimer p {
   margin: 14px 0 0;

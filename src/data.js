@@ -48,7 +48,7 @@ export const SCREENSHOTS = {
     src: `${S}/android_chats.webp`,
     alt: 'OwpenGram Android — chat list',
     caption: 'Android',
-    aspect: '591 / 1280',
+    aspect: '720 / 1640',
     variant: 'phone',
   },
   webChat: {
@@ -67,16 +67,16 @@ export const SCREENSHOTS = {
   },
   desktopServers: {
     src: `${S}/desktop_servers.webp`,
-    alt: 'OwpenGram Windows — server selection with Telegram, OwpenGram and a home server',
+    alt: 'OwpenGram Windows — server selection with OwpenGram and Telegram, both online',
     caption: 'Windows',
-    aspect: '1051 / 756',
+    aspect: '1332 / 965',
     variant: 'desktop',
   },
   androidServers: {
     src: `${S}/android_servers.webp`,
-    alt: 'OwpenGram Android — choose a server',
+    alt: 'OwpenGram Android — choose a server: OwpenGram, Telegram and your own',
     caption: 'Android',
-    aspect: '591 / 1280',
+    aspect: '720 / 1640',
     variant: 'phone',
   },
 }

@@ -1,6 +1,9 @@
 <script setup>
 import { LINKS, SITE } from '../data.js'
 import IconSvg from './IconSvg.vue'
+import { useConsent } from '../composables/useConsent.js'
+
+const { reopen } = useConsent()
 
 const year = new Date().getFullYear()
 </script>
@@ -97,6 +100,8 @@ const year = new Date().getFullYear()
         <a :href="LINKS.tos" target="_blank" rel="noopener">Terms of Service</a>
         <a :href="LINKS.tosStars" target="_blank" rel="noopener">Stars Terms</a>
         <a :href="LINKS.tosPremium" target="_blank" rel="noopener">Premium Terms</a>
+        <RouterLink to="/privacy">Privacy</RouterLink>
+        <button type="button" class="cookie-link" @click="reopen">Cookie settings</button>
       </nav>
       <span class="licences">Server Apache-2.0 · Clients GPL</span>
     </div>
@@ -252,6 +257,18 @@ const year = new Date().getFullYear()
   color: var(--panel-body);
   transition: color 0.15s ease;
 }
+
+.cookie-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--panel-body);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.cookie-link:hover { color: var(--panel-accent); }
 
 .legal a:hover {
   color: var(--panel-accent);

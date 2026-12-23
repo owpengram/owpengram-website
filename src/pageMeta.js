@@ -14,6 +14,11 @@ export const PAGE_META = {
     description:
       'Every OwpenGram app and the server, with file sizes, SHA-256 checksums, system requirements and short install notes. Free and open source.',
   },
+  '/privacy': {
+    title: 'Privacy on this website | OwpenGram',
+    description:
+      'What owpengram.org collects (only with your consent: privacy-friendly analytics), what it asks other services for, and how to change your choice.',
+  },
   '/news': {
     title: 'News | OwpenGram',
     description: 'Releases and news from the OwpenGram project.',

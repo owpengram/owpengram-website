@@ -3,6 +3,20 @@
 // here.
 
 /**
+ * Cloudflare Web Analytics. Paste the site token from the Cloudflare dashboard
+ * (Analytics & Logs → Web Analytics → the site → Manage site → the JS snippet's
+ * "token" value). While it is empty the beacon never loads, whatever the
+ * visitor chose; the consent banner still asks and remembers the answer.
+ */
+export const ANALYTICS = {
+  token: '',
+  src: 'https://static.cloudflareinsights.com/beacon.min.js',
+}
+
+/** Where the visitor's analytics choice is kept (localStorage). */
+export const CONSENT_KEY = 'owpengram-consent-v1'
+
+/**
  * Live numbers from our public server, for the stats line under the hero.
  *
  * The server (owpengram-server internal/publicstats) answers

@@ -2,6 +2,10 @@
 import NavBar from './components/NavBar.vue'
 import ScrollTopBtn from './components/ScrollTopBtn.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import CookieBanner from './components/CookieBanner.vue'
+import { initConsent } from './composables/useConsent.js'
+
+initConsent()
 </script>
 
 <template>
@@ -13,4 +17,5 @@ import SiteFooter from './components/SiteFooter.vue'
   </main>
   <ScrollTopBtn />
   <SiteFooter />
+  <CookieBanner />
 </template>

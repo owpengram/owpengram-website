@@ -22,6 +22,12 @@ const routes = [
     meta: PAGE_META['/download'],
   },
   {
+    path: '/privacy',
+    name: 'privacy',
+    component: () => import('./pages/PrivacyPage.vue'),
+    meta: PAGE_META['/privacy'],
+  },
+  {
     path: '/news',
     name: 'news',
     component: () => import('./pages/NewsIndexPage.vue'),

@@ -14,7 +14,7 @@ import PhoneFrame from './PhoneFrame.vue'
     <!-- Scrolls sideways on narrow screens, the way a phone gallery should. -->
     <div class="rail" tabindex="0" role="region" aria-label="More features">
       <figure v-for="f in MORE_FEATURES" :key="f.src" class="item">
-        <PhoneFrame :src="f.src" :alt="f.alt" />
+        <PhoneFrame :src="f.src" :video="f.video" :alt="f.alt" />
         <figcaption>{{ f.title }}</figcaption>
       </figure>
     </div>

@@ -1,17 +1,40 @@
 <script setup>
 // A plain app window around a 16:9 screen capture: a title bar with three
 // dots and nothing else, so it reads as any desktop or browser window.
-defineProps({
+import { useLoopVideo } from '../composables/useLoopVideo.js'
+
+const props = defineProps({
   src: { type: String, required: true },
   alt: { type: String, required: true },
   eager: { type: Boolean, default: false },
+  // Optional short silent loop (public/loops/) played over the still, which
+  // stays its poster and its stand-in for reduced motion.
+  video: { type: String, default: '' },
 })
+
+const { el, motion } = useLoopVideo(() => !!props.video)
 </script>
 
 <template>
   <figure class="window">
     <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <video
+      v-if="video && motion"
+      ref="el"
+      :src="video"
+      :poster="src"
+      :aria-label="alt"
+      role="img"
+      width="1920"
+      height="1080"
+      muted
+      loop
+      playsinline
+      preload="none"
+      disablepictureinpicture
+    ></video>
     <img
+      v-else
       :src="src"
       :alt="alt"
       width="1920"
@@ -53,10 +76,13 @@ defineProps({
   background: rgba(255, 255, 255, 0.16);
 }
 
-img {
+img,
+video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 @media (max-width: 600px) {

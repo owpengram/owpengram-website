@@ -420,7 +420,9 @@ export const PLATFORMS = [
 
 // The big alternating blocks under the hero. `visual` picks what is drawn on
 // the other side: two phones, a window with a phone, or a phone with the
-// server's first-run terminal. Shots live in public/shots/.
+// server's first-run terminal. Shots live in public/shots/; `video` is an
+// optional short silent loop from public/loops/ that plays over its still
+// (cut from the O11 screen recordings, H.264, no audio, well under 2 MB).
 export const BENEFITS = [
   {
     id: 'stars',
@@ -430,7 +432,7 @@ export const BENEFITS = [
     note: 'Crypto top-ups run on our public server. Other servers turn them on themselves.',
     visual: {
       phones: [
-        { src: '/shots/phone-stars.webp', alt: 'Stars screen with the balance and a Buy More Stars button' },
+        { src: '/shots/phone-stars.webp', video: '/loops/stars.mp4', alt: 'Settings, then the Stars screen with the balance and a Buy More Stars button' },
         { src: '/shots/phone-premium-bot.webp', alt: 'Premium Bot: buy Premium, gift Premium or a rare username, priced in Stars' },
       ],
     },
@@ -442,7 +444,7 @@ export const BENEFITS = [
     text: 'Sign up with just an email. You get an anonymous +0 number that can never be a real phone, so nobody can find you by yours.',
     visual: {
       phones: [
-        { src: '/shots/phone-email.webp', alt: 'Sign-up screen that asks only for an email address' },
+        { src: '/shots/phone-email.webp', video: '/loops/email-signup.mp4', alt: 'Signing up with only an email address, then the new profile with an anonymous +0 number' },
         { src: '/shots/phone-profile.webp', alt: 'A profile with an anonymous +0 number' },
       ],
     },
@@ -456,7 +458,7 @@ export const BENEFITS = [
     visual: {
       phones: [
         { src: '/shots/phone-ai-draft.webp', alt: 'A quick, messy draft in a chat' },
-        { src: '/shots/phone-ai-editor.webp', alt: 'AI Editor rewriting the draft in a formal style' },
+        { src: '/shots/phone-ai-editor.webp', video: '/loops/ai-editor.mp4', alt: 'AI Editor rewriting the messy draft in a formal style, then the result in the message box' },
       ],
     },
   },
@@ -467,7 +469,7 @@ export const BENEFITS = [
     text: 'Windows, macOS, Linux, Android, iOS and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
     platforms: true,
     visual: {
-      window: { src: '/shots/desktop-themes.webp', alt: 'OwpenGram on a computer with a warm yellow chat theme and the theme picker open' },
+      window: { src: '/shots/desktop-themes.webp', video: '/loops/themes.mp4', alt: 'OwpenGram on a computer: switching chat themes from yellow to blue and purple' },
       phone: { src: '/shots/phone-chatlist-android.webp', alt: 'OwpenGram on Android: the chat list' },
     },
   },
@@ -478,7 +480,7 @@ export const BENEFITS = [
     text: 'Our free public server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community, and keep every message on your own hardware. One app holds accounts on several servers, Telegram too.',
     link: { href: '#server', label: 'How self-hosting works' },
     visual: {
-      phone: { src: '/shots/phone-servers.webp', alt: 'Choose a server: OwpenGram, Telegram and a home server, each with its online status' },
+      phone: { src: '/shots/phone-servers.webp', video: '/loops/server-picker.mp4', alt: 'Choose a server: OwpenGram, Telegram and a home server, each with its online status' },
       terminal: true,
     },
   },
@@ -486,7 +488,7 @@ export const BENEFITS = [
 
 // The gallery after the blocks: more of what is in the apps, one phone each.
 export const MORE_FEATURES = [
-  { src: '/shots/phone-news.webp', title: 'News picked for you', alt: 'For You feed of channel posts' },
+  { src: '/shots/phone-news.webp', video: '/loops/news-feed.mp4', title: 'News picked for you', alt: 'Scrolling the For You feed of channel posts' },
   { src: '/shots/phone-stickers.webp', title: 'Stickers, emoji and GIFs', alt: 'Sticker panel with animal stickers' },
   { src: '/shots/phone-gift.webp', title: 'Send a gift', alt: 'Send a Gift screen with gifts priced in Stars' },
   { src: '/shots/phone-maps.webp', title: 'Maps that just work', alt: 'A location picked on an OpenStreetMap map' },

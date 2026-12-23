@@ -2,16 +2,39 @@
 // A phone drawn in CSS around a real screen recording frame. Every frame is
 // shown at one aspect ratio so two phones side by side line up; the few pixels
 // that differ between Android and iPhone captures are trimmed at the bottom.
-defineProps({
+import { useLoopVideo } from '../composables/useLoopVideo.js'
+
+const props = defineProps({
   src: { type: String, required: true },
   alt: { type: String, required: true },
   eager: { type: Boolean, default: false },
+  // Optional short silent loop (public/loops/) played over the still, which
+  // stays its poster and its stand-in for reduced motion.
+  video: { type: String, default: '' },
 })
+
+const { el, motion } = useLoopVideo(() => !!props.video)
 </script>
 
 <template>
   <figure class="phone">
+    <video
+      v-if="video && motion"
+      ref="el"
+      :src="video"
+      :poster="src"
+      :aria-label="alt"
+      role="img"
+      width="720"
+      height="1600"
+      muted
+      loop
+      playsinline
+      preload="none"
+      disablepictureinpicture
+    ></video>
     <img
+      v-else
       :src="src"
       :alt="alt"
       width="720"
@@ -38,7 +61,9 @@ defineProps({
     0 30px 60px -30px rgba(20, 60, 140, 0.35);
 }
 
-img {
+img,
+video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 720 / 1600;

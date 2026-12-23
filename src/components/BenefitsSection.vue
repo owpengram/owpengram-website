@@ -24,22 +24,23 @@ import SetupDemo from './SetupDemo.vue'
             <li v-for="p in PLATFORMS" :key="p.label"><IconSvg :name="p.icon" />{{ p.label }}</li>
           </ul>
           <p v-if="b.note" class="note">{{ b.note }}</p>
-          <a v-if="b.link" :href="b.link.href" class="link-arrow">{{ b.link.label }}</a>
+          <RouterLink v-if="b.link?.to" :to="b.link.to" class="link-arrow">{{ b.link.label }}</RouterLink>
+          <a v-else-if="b.link" :href="b.link.href" class="link-arrow">{{ b.link.label }}</a>
         </div>
 
         <div class="visual" v-reveal="80">
           <div v-if="b.visual.phones" class="phones">
-            <PhoneFrame v-for="ph in b.visual.phones" :key="ph.src" :src="ph.src" :alt="ph.alt" />
+            <PhoneFrame v-for="ph in b.visual.phones" :key="ph.src" :src="ph.src" :video="ph.video" :alt="ph.alt" />
           </div>
 
           <div v-else-if="b.visual.window" class="combo">
-            <div class="combo-window"><WindowFrame :src="b.visual.window.src" :alt="b.visual.window.alt" /></div>
-            <div class="combo-phone"><PhoneFrame :src="b.visual.phone.src" :alt="b.visual.phone.alt" /></div>
+            <div class="combo-window"><WindowFrame :src="b.visual.window.src" :video="b.visual.window.video" :alt="b.visual.window.alt" /></div>
+            <div class="combo-phone"><PhoneFrame :src="b.visual.phone.src" :video="b.visual.phone.video" :alt="b.visual.phone.alt" /></div>
           </div>
 
           <div v-else-if="b.visual.terminal" class="combo combo--term">
             <div class="combo-window"><SetupDemo /></div>
-            <div class="combo-phone"><PhoneFrame :src="b.visual.phone.src" :alt="b.visual.phone.alt" /></div>
+            <div class="combo-phone"><PhoneFrame :src="b.visual.phone.src" :video="b.visual.phone.video" :alt="b.visual.phone.alt" /></div>
           </div>
         </div>
       </div>

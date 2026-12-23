@@ -499,7 +499,6 @@ export const BENEFITS = [
     link: { to: '/premium', label: 'What Premium gives you' },
     visual: {
       phones: [
-        { src: '/shots/phone-stars.webp', video: '/loops/stars.mp4', alt: 'Settings, then the Stars screen with the balance and a Buy More Stars button' },
         { src: '/shots/phone-premium-bot.webp', alt: 'Premium Bot: buy Premium, gift Premium or a rare username, priced in Stars' },
       ],
     },

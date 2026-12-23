@@ -26,29 +26,25 @@ import PhoneFrame from './PhoneFrame.vue'
 
 <style scoped>
 .rail {
+  /* Three big phones a row, so the text on the screens stays readable. */
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(170px, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 300px));
+  justify-content: center;
+  column-gap: 64px;
+  row-gap: 56px;
   max-width: 1320px;
   margin: 0 auto;
   padding: 8px 24px 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
 }
 
 .rail::-webkit-scrollbar { display: none; }
 
-.item {
-  margin: 0;
-  scroll-snap-align: start;
-}
+.item { margin: 0; }
 
 figcaption {
   margin-top: 18px;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -59,12 +55,20 @@ figcaption {
 }
 
 @media (max-width: 900px) {
+  /* Sideways rail on phones and tablets: one big phone in view at a time. */
   .rail {
-    grid-auto-columns: 200px;
-    gap: 20px;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 300px);
+    justify-content: start;
+    column-gap: 20px;
     padding-left: 20px;
     padding-right: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
     scroll-padding: 0 20px;
+    scrollbar-width: none;
   }
+  .item { scroll-snap-align: start; }
 }
 </style>

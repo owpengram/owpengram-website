@@ -9,7 +9,7 @@
  * visitor chose; the consent banner still asks and remembers the answer.
  */
 export const ANALYTICS = {
-  token: '',
+  token: 'e712fbadd58c44be96554a8d4d5bd15c',
   src: 'https://static.cloudflareinsights.com/beacon.min.js',
 }
 

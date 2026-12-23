@@ -32,17 +32,22 @@ npm run deploy       # builds dist/ and uploads it
 
 - `index.html` — document head, meta/OG tags, favicon.
 - `src/main.js` — app bootstrap + tiny scroll-reveal directive.
+- `src/router.js` — routes (`/`, `/news`, `/news/:slug`), scrolling and per-page titles.
+- `src/news/stories/*.js` — one file per news story; see `src/news/index.js`.
+- `src/pages/*` — the pages; `src/components/*` — their sections.
 - `src/style.css` — design tokens (brand colors from the logo) + base styles.
 - `src/data.js` — single source of truth for links, features, personas, roadmap.
-- `src/App.vue` — page composition.
-- `src/components/*` — page sections.
+- `src/App.vue` — nav, the routed page, footer.
 - `public/logo.png`, `public/logo-1024.png` — brand logo / favicon.
 
 ## Editing content
 
 - **Links** (GitHub org/repos) and the **domain** live in `src/data.js`.
-- **Screenshots** are placeholders (`ScreenshotFrame.vue`). Drop real images
-  into `public/` and pass `src="/your-image.png"` to replace a placeholder.
+- **Product shots** are WebP frames from the O11 screen recordings in
+  `public/shots/`, drawn in CSS frames (`PhoneFrame.vue`, `WindowFrame.vue`).
+- **A news story**: copy a file in `src/news/stories/`, edit it, put its cover
+  (and video) in `public/news/`, add the URL to `public/sitemap.xml`. Keep
+  videos well under Cloudflare's 25 MiB per-file limit.
 
 ## License
 

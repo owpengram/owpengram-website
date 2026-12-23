@@ -1,12 +1,16 @@
 import { createApp } from 'vue'
 import App from './App.vue'
+import router from './router.js'
 import './style.css'
 import ripple from './directives/ripple.js'
 import { FAQ } from './data.js'
 
 const app = createApp(App)
+app.use(router)
 app.directive('ripple', ripple)
 
+// Fires a little before the element reaches the viewport, so nothing sits
+// half-transparent on screen waiting for its turn.
 const observer =
   typeof IntersectionObserver !== 'undefined'
     ? new IntersectionObserver(
@@ -18,7 +22,7 @@ const observer =
             }
           })
         },
-        { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+        { threshold: 0, rootMargin: '0px 0px 8% 0px' }
       )
     : null
 
@@ -29,8 +33,12 @@ app.directive('reveal', {
       return
     }
     el.classList.add('reveal')
-    if (binding.value) el.style.transitionDelay = `${binding.value}ms`
+    // Stagger, but never by more than a beat.
+    if (binding.value) el.style.transitionDelay = `${Math.min(binding.value, 160)}ms`
     observer.observe(el)
+  },
+  unmounted(el) {
+    observer?.unobserve(el)
   },
 })
 

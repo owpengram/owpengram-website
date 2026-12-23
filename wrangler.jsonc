@@ -6,7 +6,9 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // One page, no router: unknown paths get index.html, as `vite preview` did.
+    // History-mode router: unknown paths get index.html and the app routes them.
+    // /news and /news/<slug> also have their own .html (written at build time)
+    // so link previews show the story, not the home page.
     "not_found_handling": "single-page-application"
   },
   "workers_dev": false,

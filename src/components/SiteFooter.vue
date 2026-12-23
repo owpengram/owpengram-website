@@ -44,7 +44,6 @@ const year = new Date().getFullYear()
           <a :href="LINKS.server" target="_blank" rel="noopener">
             <IconSvg name="server" /> Server
           </a>
-          <a :href="LINKS.giftPacks" target="_blank" rel="noopener"><IconSvg name="spark" /> Gift packs</a>
         </div>
 
         <!-- Router links, so they work from /news as well as from the home page. -->

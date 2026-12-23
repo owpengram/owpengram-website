@@ -12,11 +12,12 @@ const esc = (s) =>
 
 /**
  * Link previews (Telegram, X, chat apps) do not run scripts, so a shared
- * /news/<slug> link would show the home page's card. After the build, write
- * dist/news.html and dist/news/<slug>.html: the same app shell with that
- * page's title, description, canonical URL and cover in the head. Cloudflare's
- * static assets serve /news/o11 from news/o11.html; anything else still falls
- * back to index.html, and the router renders the page either way.
+ * /download or /news/<slug> link would show the home page's card. After the
+ * build, write dist/<page>.html for every page in src/pageMeta.js and
+ * dist/news/<slug>.html per story: the same app shell with that page's title,
+ * description, canonical URL and cover in the head. Cloudflare's static assets
+ * serve /news/o11 from news/o11.html; anything else still falls back to
+ * index.html, and the router renders the page either way.
  */
 function newsHeads() {
   let outDir = 'dist'
@@ -61,15 +62,12 @@ function newsHeads() {
         return html
       }
 
-      writeFileSync(
-        join(dist, 'news.html'),
-        page({
-          title: 'News | OwpenGram',
-          description: 'Releases and news from the OwpenGram project.',
-          path: '/news',
-          type: 'website',
-        })
-      )
+      // Top-level pages: dist/news.html, dist/download.html, ...
+      const { PAGE_META } = await import(pathToFileURL(join(root, 'src/pageMeta.js')).href)
+      for (const [path, meta] of Object.entries(PAGE_META)) {
+        if (path === '/') continue
+        writeFileSync(join(dist, `${path.slice(1)}.html`), page({ ...meta, path, type: 'website' }))
+      }
       mkdirSync(join(dist, 'news'), { recursive: true })
       for (const s of stories) {
         writeFileSync(

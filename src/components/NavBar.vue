@@ -25,7 +25,7 @@ const nav = [
   { to: '/#faq', label: 'FAQ' },
 ]
 
-const isActive = (to) => (to === '/news' ? route.path.startsWith('/news') : false)
+const isActive = (to) => !to.includes('#') && to !== '/' && route.path.startsWith(to)
 
 /**
  * The router ignores a click on the link to where you already are, so the
@@ -108,10 +108,10 @@ const solid = computed(() => scrolled.value || route.path !== '/')
         >{{ l.label }}</RouterLink>
         <div class="mobile-dl">
           <strong>Download</strong>
-          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="desktop" /> Windows, macOS &amp; Linux</RouterLink>
-          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="phone" /> Android &amp; iOS</RouterLink>
+          <RouterLink to="/download#windows" @click="go($event, '/download#windows')"><IconSvg name="desktop" /> Windows, macOS &amp; Linux</RouterLink>
+          <RouterLink to="/download#android" @click="go($event, '/download#android')"><IconSvg name="phone" /> Android &amp; iOS</RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
-          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="server" /> Server</RouterLink>
+          <RouterLink to="/download#server" @click="go($event, '/download#server')"><IconSvg name="server" /> Server</RouterLink>
         </div>
         <div class="follow" ref="follow">
           <strong class="follow-title">Follow</strong>
@@ -145,7 +145,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
       </nav>
 
       <div class="actions">
-        <RouterLink to="/#download" class="btn btn-primary nav-cta" @click="go($event, '/#download')">Download</RouterLink>
+        <RouterLink to="/download" class="btn btn-primary nav-cta" @click="go($event, '/download')">Download</RouterLink>
         <button class="burger" :class="{ open }" @click="open = !open" :aria-expanded="open" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>

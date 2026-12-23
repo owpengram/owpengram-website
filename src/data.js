@@ -213,47 +213,159 @@ export const RELEASE = {
 }
 
 // ─── Downloads ───────────────────────────────────────────────────────────────
-// Shape borrowed from ubuntu.com's download page: name the file and print its
-// size next to the button. `asset` matches the file name on the GitHub release,
-// which is where the live size comes from -- `size` here is only the fallback
-// for when the API cannot be reached.
+// Every file per platform, for /download. `asset` is the file name on the
+// repository's latest GitHub release: the live size and SHA-256 come from
+// there (useGithubRelease); `size` here is only the fallback for when the API
+// cannot be reached. `fallback` names an older asset to offer while the latest
+// release does not carry `asset` yet. A file can live in another repository
+// than its platform (`repo` on the file wins).
+//
+// `steps` are the short install notes under the files: a plain string, or
+// { text, code } when there is a command to copy.
 
-export const DOWNLOADS = [
+export const DOWNLOAD_PLATFORMS = [
   {
-    id: 'desktop',
-    icon: 'desktop',
-    title: 'Desktop',
+    id: 'windows',
+    icon: 'windows',
+    title: 'Windows',
+    requirements: 'Windows 10 or 11, 64-bit.',
     repo: 'owpengram-desktop-client',
     files: [
-      // The installer, not the portable OwpenGram.exe: per-user, no admin rights, a
-      // Start menu entry. The portable exe stays in every release for the updater.
-      // `fallback`: the asset to offer while the latest release has no `asset` yet
-      // (a release from before the installer existed).
-      { asset: 'OwpenGram-setup-x64.exe', label: 'Windows', icon: 'windows', size: 67_000_000, fallback: 'OwpenGram.exe' },
-      { asset: 'OwpenGram-macos.dmg', label: 'macOS', icon: 'apple', size: 234_494_749 },
-      { asset: 'OwpenGram.deb', label: 'Ubuntu / Debian', icon: 'linux', size: 96_828_668 },
-      // No size until a release carries it: the live size from GitHub fills it in.
-      { asset: 'OwpenGram.rpm', label: 'Fedora / RHEL', icon: 'redhat' },
-      { asset: 'OwpenGram-linux-x64.tar.gz', label: 'Linux, .tar.gz', icon: 'linux', size: 123_722_050 },
+      {
+        asset: 'OwpenGram-setup-x64.exe',
+        label: 'Installer',
+        text: 'Pick this one. Installs for your user only, with no admin rights, and adds Start menu and desktop shortcuts.',
+        size: 67_639_757,
+        fallback: 'OwpenGram.exe',
+      },
+      {
+        asset: 'OwpenGram.exe',
+        label: 'Portable app',
+        text: 'The same app without an installer. Put it in a folder of its own: it keeps its data next to itself.',
+        size: 280_217_088,
+      },
+    ],
+    steps: [
+      'Run OwpenGram-setup-x64.exe and click through the setup.',
+      'The app is not code-signed yet, so Windows SmartScreen may say “Windows protected your PC”. Click More info, then Run anyway.',
+      'Pick a server, sign in, and you are done. The app updates itself.',
     ],
   },
   {
-    id: 'mobile',
-    icon: 'phone',
-    title: 'Mobile',
+    id: 'macos',
+    icon: 'apple',
+    title: 'macOS',
+    requirements: 'macOS 10.13 or newer, on Apple Silicon or Intel.',
+    repo: 'owpengram-desktop-client',
+    files: [
+      {
+        asset: 'OwpenGram-macos.dmg',
+        label: 'Disk image',
+        text: 'One app for Apple Silicon and Intel Macs.',
+        size: 257_656_284,
+      },
+    ],
+    steps: [
+      'Open OwpenGram-macos.dmg and drag OwpenGram to Applications.',
+      'The app is not notarized by Apple yet, so the first time macOS may refuse to open it. On macOS 15 and newer: try to open it once, then go to System Settings → Privacy & Security and click Open Anyway. On older versions: right-click the app, choose Open, then Open again.',
+      'After that it opens like any other app and updates itself.',
+    ],
+  },
+  {
+    id: 'linux',
+    icon: 'linux',
+    title: 'Linux',
+    requirements: '64-bit (x86-64) with glibc 2.28 or newer: Ubuntu 18.04+, Debian 10+, Fedora, RHEL 9+ and most other recent distributions.',
+    repo: 'owpengram-desktop-client',
+    files: [
+      {
+        asset: 'OwpenGram.deb',
+        label: 'Ubuntu / Debian',
+        icon: 'ubuntu',
+        text: 'A real package: an app-menu entry, icons and link handling. Updates itself.',
+        size: 93_765_796,
+        linux: 'deb',
+      },
+      {
+        asset: 'OwpenGram.rpm',
+        label: 'Fedora / RHEL',
+        icon: 'redhat',
+        text: 'The same package for Fedora, Red Hat, Rocky and Alma Linux 9+. Updates itself.',
+        size: 99_668_769,
+        linux: 'rpm',
+      },
+      {
+        asset: 'OwpenGram-linux-x64.tar.gz',
+        label: 'Any distribution',
+        text: 'The app with a small installer that adds it to your menu under your home folder, no root needed.',
+        size: 127_087_294,
+      },
+    ],
+    steps: [
+      { text: 'Ubuntu or Debian:', code: 'sudo apt install ./OwpenGram.deb' },
+      { text: 'Fedora, RHEL, Rocky or Alma:', code: 'sudo dnf install ./OwpenGram.rpm' },
+      { text: 'Anything else: unpack the archive, then in the unpacked folder run', code: './install-linux.sh ./OwpenGram' },
+    ],
+  },
+  {
+    id: 'android',
+    icon: 'android',
+    title: 'Android',
+    requirements: 'Android 6.0 or newer. One APK for every phone and tablet.',
     repo: 'owpengram-android-client',
     files: [
-      { asset: 'OwpenGram.apk', label: 'Android', icon: 'android', size: 79_716_954 },
-      // A file can live in another repository than its tile's.
-      { asset: 'OwpenGram.ipa', label: 'iOS', icon: 'apple', size: 98_680_525, repo: 'owpengram-ios' },
+      {
+        asset: 'OwpenGram.apk',
+        label: 'APK',
+        text: 'Download it on your phone and open it.',
+        size: 98_086_474,
+      },
     ],
-    // Under the buttons: the IPA is not installed by tapping it.
-    note: {
-      text: 'iOS 15 or newer: install the IPA with Sideloadly or AltStore using your own Apple ID.',
-      link: { href: LINKS.iosInstall, label: 'How to install' },
-    },
+    steps: [
+      'Open the downloaded OwpenGram.apk.',
+      'Android asks whether your browser may install apps: tap Settings, turn on “Allow from this source”, go back and tap Install.',
+      'Open OwpenGram, pick a server and sign in.',
+    ],
+  },
+  {
+    id: 'ios',
+    icon: 'apple',
+    title: 'iOS',
+    requirements: 'iOS 15 or newer, and a Windows PC or a Mac for the first install.',
+    repo: 'owpengram-ios',
+    files: [
+      {
+        asset: 'OwpenGram.ipa',
+        label: 'IPA',
+        text: 'Installed with your own Apple ID, not from the App Store (yet).',
+        size: 108_141_999,
+      },
+    ],
+    steps: [
+      'Install Sideloadly (Windows or Mac) or AltStore on your computer, connect your phone and sign in with your Apple ID there.',
+      'Open OwpenGram.ipa in it and install.',
+      'On the phone, turn on Developer Mode (Settings → Privacy & Security) and trust your Apple ID under Settings → General → VPN & Device Management.',
+      'With a free Apple ID the app has to be signed again every 7 days. AltStore can do that for you in the background.',
+    ],
+    link: { href: LINKS.iosInstall, label: 'Full guide on GitHub' },
   },
 ]
+
+/**
+ * What the big Download button offers on each system. `platform` + `asset`
+ * point into DOWNLOAD_PLATFORMS; `page` sends the visitor to /download
+ * instead, where there is no single right file (a Linux we cannot name, iOS,
+ * which installs from a computer).
+ */
+export const SMART_DOWNLOAD = {
+  windows: { label: 'Windows', platform: 'windows', asset: 'OwpenGram-setup-x64.exe' },
+  macos: { label: 'macOS', platform: 'macos', asset: 'OwpenGram-macos.dmg' },
+  'linux-deb': { label: 'Linux', detail: '.deb for Ubuntu and Debian', platform: 'linux', asset: 'OwpenGram.deb' },
+  'linux-rpm': { label: 'Linux', detail: '.rpm for Fedora and RHEL', platform: 'linux', asset: 'OwpenGram.rpm' },
+  linux: { label: 'Linux', page: '/download#linux' },
+  android: { label: 'Android', platform: 'android', asset: 'OwpenGram.apk' },
+  ios: { label: 'iOS', page: '/download#ios' },
+}
 
 // Ready-to-run server archives on the server repo's latest release. The file
 // name carries the release ("owpengram-server-O8-linux-amd64.tar.gz"), so the

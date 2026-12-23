@@ -1,0 +1,21 @@
+// Title and description of every top-level page. Plain data on purpose: the
+// router reads it for client-side navigation, and vite.config.js reads it in
+// Node at build time to write each page's own HTML head (link previews and
+// crawlers that do not run scripts). News stories have their own files.
+
+export const PAGE_META = {
+  '/': {
+    title: 'OwpenGram: your messenger, your server, your rules',
+    description:
+      'OwpenGram is a free, open-source messenger for Windows, macOS, Linux, Android, iOS and the web. Use our public server or run your own. Not affiliated with Telegram.',
+  },
+  '/download': {
+    title: 'Download OwpenGram for Windows, macOS, Linux, Android and iOS',
+    description:
+      'Every OwpenGram app and the server, with file sizes, SHA-256 checksums, system requirements and short install notes. Free and open source.',
+  },
+  '/news': {
+    title: 'News | OwpenGram',
+    description: 'Releases and news from the OwpenGram project.',
+  },
+}

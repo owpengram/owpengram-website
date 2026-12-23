@@ -34,7 +34,7 @@ defineProps({
       </ul>
 
       <div v-else-if="b.type === 'downloads'" class="downloads">
-        <RouterLink to="/#download" class="btn btn-primary btn-lg"><IconSvg name="download" /> Download OwpenGram</RouterLink>
+        <RouterLink to="/download" class="btn btn-primary btn-lg"><IconSvg name="download" /> Download OwpenGram</RouterLink>
         <a :href="LINKS.webApp" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><IconSvg name="globe" /> Open in your browser</a>
         <p class="dl-platforms">
           <span v-for="p in PLATFORMS" :key="p.label"><IconSvg :name="p.icon" />{{ p.label }}</span>

@@ -31,19 +31,19 @@ const year = new Date().getFullYear()
       <div class="foot-cols">
         <div class="fcol">
           <h4>Download</h4>
-          <RouterLink to="/#download"><IconSvg name="download" /> All downloads</RouterLink>
-          <RouterLink to="/#download">
+          <RouterLink to="/download"><IconSvg name="download" /> All downloads</RouterLink>
+          <RouterLink to="/download#windows">
             <IconSvg name="desktop" /> Windows, macOS &amp; Linux
           </RouterLink>
-          <RouterLink to="/#download">
+          <RouterLink to="/download#android">
             <IconSvg name="phone" /> Android &amp; iOS
           </RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener">
             <IconSvg name="globe" /> Web
           </a>
-          <a :href="LINKS.server" target="_blank" rel="noopener">
+          <RouterLink to="/download#server">
             <IconSvg name="server" /> Server
-          </a>
+          </RouterLink>
         </div>
 
         <!-- Router links, so they work from /news as well as from the home page. -->

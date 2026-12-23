@@ -4,6 +4,7 @@ import { STORIES } from '../news/index.js'
 import IconSvg from './IconSvg.vue'
 import PhoneFrame from './PhoneFrame.vue'
 import WindowFrame from './WindowFrame.vue'
+import SmartDownload from './SmartDownload.vue'
 
 const latest = STORIES[0]
 </script>
@@ -29,11 +30,9 @@ const latest = STORIES[0]
       </p>
 
       <div class="cta">
-        <!-- To the download section, not GitHub: it names each file and its size. -->
-        <a href="#download" class="btn btn-primary btn-lg" v-ripple>
-          <IconSvg name="download" /> Download
-        </a>
-        <a :href="LINKS.webApp" target="_blank" rel="noopener" class="link-arrow">Open the web version</a>
+        <!-- Straight to the right file for this system; /download for the rest. -->
+        <SmartDownload />
+        <a :href="LINKS.webApp" target="_blank" rel="noopener" class="link-arrow web-link">Or open the web version</a>
       </div>
 
       <ul class="platforms" aria-label="Available on">
@@ -143,12 +142,13 @@ h1 span {
 
 .cta {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 14px 28px;
-  margin: 36px 0 28px;
+  gap: 18px;
+  margin: 36px 0 30px;
 }
+
+.web-link { font-size: 0.95rem; }
 
 .platforms {
   display: flex;
@@ -203,8 +203,7 @@ h1 span {
 
 @media (max-width: 480px) {
   .announce-more { display: none; }
-  .cta { flex-direction: column; gap: 18px; }
-  .cta .btn { width: 100%; }
+  .cta { gap: 16px; }
   .platforms { gap: 6px 14px; font-size: 0.8rem; }
   .stage { padding-left: 16px; padding-right: 16px; padding-bottom: 64px; }
   .window-wrap { width: 100%; }

@@ -4,7 +4,7 @@ import { LINKS, RELEASE } from '../data.js'
 // Five unauthenticated calls, cached together for an hour. GitHub allows 60 an
 // hour per IP and that budget is per visitor, so this is nowhere near it -- but
 // someone who reloads a lot should not spend it either.
-const CACHE_KEY = 'owpengram-gh-v4'
+const CACHE_KEY = 'owpengram-gh-v5'
 const TTL = 60 * 60 * 1000
 const OWNER = 'https://api.github.com/repos/owpengram'
 const SERVER = `${OWNER}/owpengram-server`
@@ -15,7 +15,11 @@ const state = {
   tag: ref(RELEASE.tag),
   releasedAt: ref(RELEASE.date),
   lastCommitAt: ref(null),
-  /** { 'owpengram-desktop-client': { 'OwpenGram.exe': { size, url } } } */
+  /**
+   * { 'owpengram-desktop-client': { 'OwpenGram.exe': { size, url, sha256 } } }
+   * sha256 is GitHub's own digest of the uploaded file (the `digest` field of
+   * a release asset), so every file has one without a SHA256SUMS asset.
+   */
   assets: ref({}),
 }
 let started = false
@@ -63,13 +67,22 @@ async function load() {
   ])
 
   const assets = {}
-  CLIENT_REPOS.forEach((repoName, i) => {
-    const list = clients[i]?.assets
+  const collect = (repoName, rel) => {
+    const list = rel?.assets
     if (!Array.isArray(list)) return
     assets[repoName] = Object.fromEntries(
-      list.map((a) => [a.name, { size: a.size, url: a.browser_download_url }]),
+      list.map((a) => [
+        a.name,
+        {
+          size: a.size,
+          url: a.browser_download_url,
+          sha256: typeof a.digest === 'string' && a.digest.startsWith('sha256:') ? a.digest.slice(7) : undefined,
+        },
+      ]),
     )
-  })
+  }
+  collect('owpengram-server', release)
+  CLIENT_REPOS.forEach((repoName, i) => collect(repoName, clients[i]))
 
   const data = {
     tag: release?.tag_name,
@@ -111,6 +124,29 @@ export function formatSize(bytes) {
   if (!bytes) return ''
   const mb = bytes / 1048576
   return mb >= 1000 ? `${(mb / 1024).toFixed(1)} GB` : `${Math.round(mb)} MB`
+}
+
+/**
+ * One file on a latest release: the live asset if GitHub answered, otherwise
+ * the fallback size from data.js and the /releases/latest/download/ URL. When
+ * GitHub answered and the release has no such file (a new package before the
+ * release that brings it), `fallback` names an older asset to offer instead;
+ * failing that, the release page -- never a link that would 404.
+ */
+export function resolveAsset(assets, repo, file) {
+  const release = assets?.[repo]
+  const live = release?.[file.asset]
+  if (release && !live) {
+    const fb = file.fallback && release[file.fallback]
+    if (fb) return { name: file.fallback, size: fb.size, url: fb.url, sha256: fb.sha256 }
+    return { name: file.asset, size: 0, url: `https://github.com/owpengram/${repo}/releases/latest`, missing: true }
+  }
+  return {
+    name: file.asset,
+    size: live?.size ?? file.size ?? 0,
+    url: live?.url ?? `https://github.com/owpengram/${repo}/releases/latest/download/${file.asset}`,
+    sha256: live?.sha256,
+  }
 }
 
 export function useGithubRelease() {

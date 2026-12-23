@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from './pages/HomePage.vue'
 import { STORIES, findStory } from './news/index.js'
 import { applyMeta } from './meta.js'
+import { PAGE_META } from './pageMeta.js'
 
 // History-mode routing. The site is static files on a Cloudflare Worker with
 // `not_found_handling: single-page-application`, and `vite preview` does the
@@ -12,20 +13,19 @@ const routes = [
     path: '/',
     name: 'home',
     component: HomePage,
-    meta: {
-      title: 'OwpenGram: your messenger, your server, your rules',
-      description:
-        'OwpenGram is a free, open-source messenger for Windows, macOS, Linux, Android, iOS and the web. Use our public server or run your own. Not affiliated with Telegram.',
-    },
+    meta: PAGE_META['/'],
+  },
+  {
+    path: '/download',
+    name: 'download',
+    component: () => import('./pages/DownloadPage.vue'),
+    meta: PAGE_META['/download'],
   },
   {
     path: '/news',
     name: 'news',
     component: () => import('./pages/NewsIndexPage.vue'),
-    meta: {
-      title: 'News | OwpenGram',
-      description: 'Releases and news from the OwpenGram project.',
-    },
+    meta: PAGE_META['/news'],
   },
   {
     path: '/news/:slug',

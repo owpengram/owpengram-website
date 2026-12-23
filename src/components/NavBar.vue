@@ -22,7 +22,6 @@ const nav = [
   // #download is deliberately absent: the Download button to the right of this
   // row already points at it, and two Download controls in one bar is noise.
   { href: '#compare', label: 'Compare' },
-  { href: '#content', label: 'Gifts' },
   { href: '#faq', label: 'FAQ' },
   { href: '#cloud', label: 'Cloud' },
   { href: '#contact', label: 'Contact' },

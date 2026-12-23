@@ -376,8 +376,8 @@ export const COMPARE = {
 // answers.
 
 export const RELEASE = {
-  tag: 'O10.1',
-  date: '2026-12-07',
+  tag: 'O11',
+  date: '2026-12-23',
   repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client', 'owpengram-ios', 'owpengram-web-client'],
 }
 

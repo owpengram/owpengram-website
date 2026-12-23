@@ -10,7 +10,7 @@
 - The server is an independent codebase. It originally started from the open-source gramsrv project.
 - Clients: forks of Telegram Desktop 7.4.1 (Windows as an installer; macOS as a .dmg; Linux as a .deb, an .rpm and a .tar.gz), Telegram for Android 13.2.1 (Android 6.0+) and Telegram for iOS 13.2 (iPhone, iOS 15+, an IPA installed with Sideloadly or AltStore; not in the App Store yet), licensed GPL, plus a web client served by every server.
 - One app can hold up to 50 accounts on different servers, including the official Telegram network, side by side.
-- Current release: O10.1 (server and iPhone 2026-12-07, desktop 2026-12-02).
+- Current release: O11 (2026-12-23): server, desktop, Android, iPhone and web.
 
 ## How to deploy the server (current method)
 

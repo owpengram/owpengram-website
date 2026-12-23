@@ -12,8 +12,8 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
         <span class="eyebrow">How it compares</span>
         <h2>Where OwpenGram actually fits</h2>
         <p>
-          Four ways to run a team or a community chat, side by side. Anything
-          arguable is marked <em>partly</em> and explained, never scored down.
+          Four messengers side by side. Half a circle means it depends on the
+          app or the paid edition.
         </p>
       </div>
 
@@ -30,11 +30,14 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
               <th scope="col" class="rowhead"><span class="visually-hidden">Capability</span></th>
               <th
                 v-for="(col, i) in COMPARE.columns"
-                :key="col"
+                :key="col.name"
                 scope="col"
                 :class="{ own: i === 0 }"
               >
-                {{ col }}
+                <span class="brand">
+                  <img :src="col.logo" alt="" width="28" height="28" />
+                  {{ col.name }}
+                </span>
               </th>
             </tr>
           </thead>
@@ -42,7 +45,6 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
             <tr v-for="row in COMPARE.rows" :key="row.label">
               <th scope="row" class="rowhead">
                 {{ row.label }}
-                <small v-if="row.note">{{ row.note }}</small>
               </th>
               <td
                 v-for="(value, i) in row.values"
@@ -66,6 +68,19 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
 </template>
 
 <style scoped>
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
 .compare { scroll-margin-top: 80px; }
 
 .scroller {

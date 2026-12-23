@@ -325,48 +325,21 @@ export const SECURITY = [
 // If a cell is arguable, it is marked partial with the reason, never a bare no.
 
 export const COMPARE = {
-  columns: ['OwpenGram', 'Telegram', 'Matrix + Element', 'Rocket.Chat'],
+  columns: [
+    { name: 'OwpenGram', logo: '/logo.png' },
+    { name: 'Telegram', logo: '/brands/telegram.svg' },
+    { name: 'Element', logo: '/brands/element.svg' },
+    { name: 'Rocket.Chat', logo: '/brands/rocketdotchat.svg' },
+  ],
   rows: [
-    {
-      label: 'Run the server yourself',
-      values: ['yes', 'no', 'yes', 'yes'],
-    },
-    {
-      label: 'Reach the official Telegram network from the same app',
-      values: ['yes', 'yes', 'no', 'no'],
-    },
-    {
-      label: 'Interface of the official Telegram apps',
-      values: ['yes', 'yes', 'no', 'no'],
-      note: 'The OwpenGram clients are forks of Telegram Desktop, Telegram for Android and Telegram for iOS.',
-    },
-    {
-      label: 'Accounts on several different servers, side by side',
-      values: ['yes', 'no', 'partial', 'partial'],
-      note: 'Element and the Rocket.Chat desktop app can hold several workspaces; support varies by client.',
-    },
-    {
-      label: 'Group calls with screen sharing',
-      values: ['yes', 'yes', 'yes', 'yes'],
-    },
-    {
-      label: 'Live streaming into channels over RTMP',
-      values: ['yes', 'yes', 'no', 'no'],
-    },
-    {
-      label: 'Telegram Bot API',
-      values: ['yes', 'yes', 'no', 'no'],
-      note: 'Matrix and Rocket.Chat have their own bot interfaces, not this one.',
-    },
-    {
-      label: 'Sign up without a phone number',
-      values: ['yes', 'no', 'yes', 'yes'],
-    },
-    {
-      label: 'Open source, server included',
-      values: ['yes', 'no', 'yes', 'partial'],
-      note: 'Telegram publishes its clients but not its server. Rocket.Chat keeps part of its feature set for paid editions.',
-    },
+    { label: 'Your own server', values: ['yes', 'no', 'yes', 'yes'] },
+    { label: 'Telegram in the same app', values: ['yes', 'yes', 'no', 'no'] },
+    { label: 'Several servers in one app', values: ['yes', 'no', 'partial', 'partial'] },
+    { label: 'Group calls and screen sharing', values: ['yes', 'yes', 'yes', 'yes'] },
+    { label: 'Live streams in channels', values: ['yes', 'yes', 'no', 'no'] },
+    { label: 'Telegram bots work', values: ['yes', 'yes', 'no', 'no'] },
+    { label: 'No phone number needed', values: ['yes', 'no', 'yes', 'yes'] },
+    { label: 'Fully open source', values: ['yes', 'no', 'yes', 'partial'] },
   ],
 }
 

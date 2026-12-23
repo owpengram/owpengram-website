@@ -21,25 +21,26 @@ export const CONSENT_KEY = 'owpengram-consent-v1'
  *
  * The server (owpengram-server internal/publicstats) answers
  *   { users, online_now, messages_24h, since: "2026-08-07", version, updated_at }
- * with people and messages rounded to 100 and online to 10. Every item still
- * names the fields it accepts, first match wins, so a renamed field is a
- * one-word change here; dotted names reach into nested objects ("stats.users").
- * `kind: 'date'` reads a "YYYY-MM-DD" day instead of a number. A field that is
- * missing, unreadable or zero drops its item; no item left, a network error, a
- * CORS refusal or the timeout hide the whole line. Nothing is ever shown as 0
- * or as a spinner.
+ * with people rounded to 100 and online to 10. We show only people and online
+ * now (owner's call). Every item names the fields it accepts, first match
+ * wins, so a renamed field is a one-word change here; dotted names reach into
+ * nested objects ("stats.users"). A field that is missing, not a number or
+ * zero drops its item. No item left, a network error, a non-200, bad JSON, the
+ * timeout, or `updated_at` older than `maxAgeMs` hide the whole line: never a
+ * 0, never a spinner, no retries.
  */
 export const PUBLIC_STATS = {
   url: 'https://me.owpengram.org/owpengram/public-stats',
   timeoutMs: 4000,
-  // Numbers this fresh are good enough; a reload within the window reuses them.
+  // The server computes the numbers at most every 5 minutes; the browser
+  // keeps an answer for as long (sessionStorage).
   cacheMs: 5 * 60 * 1000,
+  updatedField: 'updated_at',
+  maxAgeMs: 60 * 60 * 1000,
   items: [
-    { id: 'users', fields: ['users', 'users_total', 'total_users', 'accounts'], text: (n) => `${count(n)} ${n === 1 ? 'person' : 'people'}` },
-    { id: 'online', fields: ['online_now', 'online', 'users_online'], text: (n) => `${count(n)} online now`, live: true },
-    { id: 'messages', fields: ['messages_24h', 'messages_today'], text: (n) => `${count(n)} messages in 24 hours` },
-    { id: 'uptime', fields: ['uptime_days'], text: (n) => `server up ${count(n)} ${n === 1 ? 'day' : 'days'}` },
-    { id: 'since', fields: ['since'], kind: 'date', text: (d) => `open since ${d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}` },
+    // Rounded down to the hundred by the server, hence the "+".
+    { id: 'users', fields: ['users'], text: (n) => `${count(n)}+ people` },
+    { id: 'online', fields: ['online_now'], text: (n) => `${count(n)} online now`, live: true },
   ],
 }
 

@@ -12,19 +12,17 @@ function pick(obj, path) {
   return path.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), obj)
 }
 
-/** JSON from the endpoint -> [{ id, text, live }], only for usable numbers. */
+/** JSON from the endpoint -> [{ id, text, live }], only for usable, fresh numbers. */
 export function mapStats(json, config = PUBLIC_STATS) {
   if (!json || typeof json !== 'object') return []
+  // Numbers the server stopped refreshing are worse than none.
+  const stamp = config.updatedField && pick(json, config.updatedField)
+  if (stamp) {
+    const at = Date.parse(stamp)
+    if (Number.isNaN(at) || Date.now() - at > config.maxAgeMs) return []
+  }
   const out = []
   for (const item of config.items) {
-    if (item.kind === 'date') {
-      const raw = item.fields.map((f) => pick(json, f)).find((v) => typeof v === 'string')
-      const d = raw && /^\d{4}-\d{2}-\d{2}/.test(raw) ? new Date(`${raw.slice(0, 10)}T00:00:00Z`) : null
-      if (d && !Number.isNaN(d.getTime()) && d.getTime() <= Date.now()) {
-        out.push({ id: item.id, text: item.text(d), live: !!item.live })
-      }
-      continue
-    }
     let value
     for (const f of item.fields) {
       const v = pick(json, f)
@@ -42,7 +40,7 @@ export function mapStats(json, config = PUBLIC_STATS) {
 
 // Local screenshots only: `npm run dev` and open /?mock-stats. Never in a
 // production build, so nobody can put made-up numbers on the real site.
-const MOCK = { users: 12400, online_now: 310, messages_24h: 58200, since: '2026-08-07', version: 'O11' }
+const MOCK = { users: 12400, online_now: 310, messages_24h: 58200, since: '2026-08-07', version: 'O11', updated_at: new Date().toISOString() }
 
 function readCache() {
   try {

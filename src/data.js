@@ -14,8 +14,6 @@ export const LINKS = {
   web: 'https://github.com/owpengram/owpengram-web-client',
   // Our public server's own copy of the web client: nothing to install.
   webApp: 'https://web.owpengram.org',
-  giftPacks: 'https://github.com/owpengram/owpengram-giftpacks',
-  giftPacksRelease: 'https://github.com/owpengram/owpengram-giftpacks/releases/latest',
   androidRelease: 'https://github.com/owpengram/owpengram-android-client/releases/latest',
   ios: 'https://github.com/owpengram/owpengram-ios',
   iosInstall: 'https://github.com/owpengram/owpengram-ios#-install-the-ipa',
@@ -36,35 +34,8 @@ export const LINKS = {
 
 const S = '/screenshots'
 
+// Drawn by ScreenshotPair in the multi-server block on /server.
 export const SCREENSHOTS = {
-  desktopChat: {
-    src: `${S}/desktop_chat.webp`,
-    alt: 'OwpenGram Windows client — chat list and a conversation',
-    caption: 'Windows',
-    aspect: '1169 / 756',
-    variant: 'desktop',
-  },
-  androidChats: {
-    src: `${S}/android_chats.webp`,
-    alt: 'OwpenGram Android — chat list',
-    caption: 'Android',
-    aspect: '720 / 1640',
-    variant: 'phone',
-  },
-  webChat: {
-    src: `${S}/web_chat.webp`,
-    alt: 'OwpenGram web client in the browser — chat list and a group',
-    caption: 'Web',
-    aspect: '1279 / 756',
-    variant: 'desktop',
-  },
-  desktopCall: {
-    src: `${S}/desktop_call.webp`,
-    alt: 'OwpenGram Windows — voice call with screencast, video and add-people controls',
-    caption: 'Voice and video calls',
-    aspect: '1019 / 784',
-    variant: 'desktop',
-  },
   desktopServers: {
     src: `${S}/desktop_servers.webp`,
     alt: 'OwpenGram Windows — server selection with OwpenGram and Telegram, both online',
@@ -138,60 +109,6 @@ export const FAQ = [
   },
 ]
 
-export const SHOWCASE = [
-  {
-    id: 'messaging',
-    eyebrow: 'Product',
-    title: 'Everything a modern messenger does',
-    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, macOS, Linux, Android, iOS and the web.',
-    pairs: [
-      { desktop: 'webChat' },
-      { desktop: 'desktopCall' },
-    ],
-  },
-  {
-    id: 'economy',
-    eyebrow: 'Economy',
-    title: 'Stars, gifts and collectibles on your own server',
-    text: 'Users send gifts, upgrade them with Stars into unique collectibles and show them on their profile. Each server runs its own small economy, and its admin decides which gifts exist: import a ready pack or build your own. The gifts here are from the Grind Pack, playing exactly as they do in the apps.',
-    gifts: true,
-  },
-]
-
-// Grind Pack gifts shown live in the economy row. Plain entries are the gift
-// as bought, with its price in Stars; entries with a backdrop are upgraded
-// collectibles, drawn on that backdrop with their model. The colours and
-// models are the pack's own; the numbers are only examples.
-export const GIFT_SHOWCASE = [
-  { anim: 'coffee', title: 'Morning Coffee', stars: 15 },
-  { anim: 'cake', title: 'Birthday Cake', stars: 30 },
-  { anim: 'giftbox', title: 'Gift Box', stars: 20 },
-  {
-    anim: 'm-bear-panda',
-    title: 'Teddy Bear',
-    model: 'Panda',
-    number: 4211,
-    backdrop: { center: '#C9A8FF', edge: '#5E2FB8', text: '#FFFFFF' },
-  },
-  { anim: 'phone', title: 'Smartphone', stars: 25 },
-  {
-    anim: 'm-desktop-rgb',
-    title: 'Desktop PC',
-    model: 'RGB',
-    number: 777,
-    backdrop: { center: '#8A5CFF', edge: '#2A1566', text: '#FFFFFF' },
-  },
-  { anim: 'server', title: 'Data Server', stars: 55 },
-  {
-    anim: 'm-coin-gold',
-    title: 'Lucky Coin',
-    model: 'Gold',
-    number: 1024,
-    backdrop: { center: '#FFD24A', edge: '#B8801A', text: '#3A2A00' },
-  },
-  { anim: 'safe', title: 'Money Safe', stars: 250 },
-]
-
 // ─── OwpenGram Cloud (announcement) ───────────────────────────────────────
 // Not on sale and no date: the section says it is coming and where to hear
 // about it first. Keep prices out of here until it actually exists.
@@ -222,65 +139,6 @@ export const CLOUD = {
     },
   ],
 }
-
-// ─── Capabilities, grouped ───────────────────────────────────────────────────
-// The single source of truth for "does the product do X". Deliberately one
-// list and not two: a flat duplicate of this used to live above it, and two
-// feature lists always drift apart.
-
-export const CAPABILITY_GROUPS = [
-  {
-    icon: 'chat',
-    title: 'Messaging',
-    text: 'Everything you expect from a modern messenger, on every client.',
-    items: [
-      'Private chats, groups, supergroups, channels and forum topics',
-      'Photos, video, documents, stickers, reactions and replies',
-      'Edit sent messages and posts, including their photo or file',
-      'Chat folders, contact sync, public links',
-      'Message translation and AI-assisted compose',
-      'Collectible usernames and account verification',
-    ],
-  },
-  {
-    icon: 'call',
-    title: 'Voice, video and live',
-    text: 'Calls and broadcasts run on the server you choose, not a third party.',
-    items: [
-      'One-to-one voice and video calls',
-      'Group calls with screen sharing',
-      'Live streaming into channels, over RTMP from OBS',
-      'Bots, mini apps and a Bot API gateway',
-    ],
-  },
-  {
-    icon: 'network',
-    title: 'Accounts and networks',
-    text: 'One app, as many networks as you need — kept strictly apart.',
-    items: [
-      'A public OwpenGram server, already in every client',
-      'Up to 50 accounts, each on its own server',
-      'Add a server by typing its address — the client fetches the rest',
-      'Per-server encryption keys and per-server data',
-      'Email login, email-only sign-up, and passkeys',
-      'A self-hosted "Log in with Telegram" provider',
-    ],
-  },
-  {
-    icon: 'server',
-    title: 'Run it yourself',
-    text: 'Unpack, run one script, then a browser panel for everything after.',
-    items: [
-      'A single Go binary — Linux, Windows or macOS',
-      'PostgreSQL built in: no Docker, no separate database',
-      'Browser setup wizard on first run',
-      'The web client built in, served at the server\'s own address',
-      'Admin panel with named operators and scoped permissions',
-      'Media on local disk or S3/MinIO, with retention rules',
-      'Broadcasts to every user or a picked list',
-    ],
-  },
-]
 
 // ─── Security ────────────────────────────────────────────────────────────────
 // Every claim here is checkable in the repositories. Keep it that way: if a
@@ -394,21 +252,6 @@ export const DOWNLOADS = [
       text: 'iOS 15 or newer: install the IPA with Sideloadly or AltStore using your own Apple ID.',
       link: { href: LINKS.iosInstall, label: 'How to install' },
     },
-  },
-]
-
-// Gift packs an operator imports in the admin panel (StarGift Catalog -> Import
-// Pack). `file` is the asset name on the gift-packs repo's latest release.
-export const GIFT_PACKS = [
-  {
-    name: 'Grind Pack',
-    file: 'grind-pack.zip',
-    text: 'Desk gear and coffee: twelve gifts that between them use every Star Gift mechanic, from limited supply to upgrades into collectibles.',
-  },
-  {
-    name: 'Energy Pack',
-    file: 'energy-pack.zip',
-    text: 'One strictly limited, craftable energy can with a fifty-strong pool of collectible flavours.',
   },
 ]
 

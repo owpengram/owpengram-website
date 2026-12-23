@@ -14,10 +14,22 @@ function archiveUrl(archive) {
   return `${SERVER_RELEASE}/download/owpengram-server-${tag.value}-${archive.file}`
 }
 
-/** Live asset if GitHub answered, otherwise the fallback size from data.js. */
+/**
+ * Live asset if GitHub answered, otherwise the fallback size from data.js.
+ * When GitHub answered and the latest release has no such file yet (a new
+ * package before the release that brings it), the button offers the file's
+ * `fallback` asset if that release has it, or else the release page -- never a
+ * download link that would 404.
+ */
 function resolve(platform, file) {
   const repo = file.repo ?? platform.repo
-  const live = assets.value[repo]?.[file.asset]
+  const release = assets.value[repo]
+  const live = release?.[file.asset]
+  if (release && !live) {
+    const fallback = file.fallback && release[file.fallback]
+    if (fallback) return { size: formatSize(fallback.size), url: fallback.url }
+    return { size: '', url: `https://github.com/owpengram/${repo}/releases/latest` }
+  }
   return {
     size: formatSize(live?.size ?? file.size),
     url: live?.url ?? `https://github.com/owpengram/${repo}/releases/latest/download/${file.asset}`,

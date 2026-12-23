@@ -94,7 +94,7 @@ export const FAQ = [
   },
   {
     q: 'What platforms are supported?',
-    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iPhone (iOS 15+), and a web client that runs in any browser (ours is at web.owpengram.org). The iPhone app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Linux there is a .deb package for Ubuntu and Debian, a portable binary that runs on any recent distribution, and a .tar.gz with a per-user installer. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
+    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iPhone (iOS 15+), and a web client that runs in any browser (ours is at web.owpengram.org). The iPhone app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Windows the download is an installer that needs no administrator rights. On Linux there is a .deb package for Ubuntu and Debian, an .rpm for Fedora and RHEL (Rocky, AlmaLinux), and a .tar.gz with a per-user installer for any other recent distribution. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
   },
   {
     q: 'Is there a web version?',
@@ -394,10 +394,15 @@ export const DOWNLOADS = [
     title: 'Desktop',
     repo: 'owpengram-desktop-client',
     files: [
-      { asset: 'OwpenGram.exe', label: 'Windows', icon: 'windows', size: 269_796_864 },
+      // The installer, not the portable OwpenGram.exe: per-user, no admin rights, a
+      // Start menu entry. The portable exe stays in every release for the updater.
+      // `fallback`: the asset to offer while the latest release has no `asset` yet
+      // (a release from before the installer existed).
+      { asset: 'OwpenGram-setup-x64.exe', label: 'Windows', icon: 'windows', size: 67_000_000, fallback: 'OwpenGram.exe' },
       { asset: 'OwpenGram-macos.dmg', label: 'macOS', icon: 'apple', size: 234_494_749 },
       { asset: 'OwpenGram.deb', label: 'Ubuntu / Debian', icon: 'linux', size: 96_828_668 },
-      { asset: 'OwpenGram', label: 'Linux, portable', icon: 'linux', size: 303_127_712 },
+      // No size until a release carries it: the live size from GitHub fills it in.
+      { asset: 'OwpenGram.rpm', label: 'Fedora / RHEL', icon: 'redhat' },
       { asset: 'OwpenGram-linux-x64.tar.gz', label: 'Linux, .tar.gz', icon: 'linux', size: 123_722_050 },
     ],
   },

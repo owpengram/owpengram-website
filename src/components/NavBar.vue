@@ -16,15 +16,18 @@ onMounted(() => {
 })
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
-// Few links on purpose. The home sections are hash links on '/', so they work
-// from /news too; the router scrolls once the section is on screen.
+// Few links on purpose. Pages are plain paths; home sections are hash links on
+// '/', so they work from every page -- the router scrolls once the section is
+// on screen.
 const nav = [
   { to: '/#features', label: 'Features' },
+  { to: '/premium', label: 'Premium' },
+  { to: '/server', label: 'Self-host' },
   { to: '/news', label: 'News' },
-  { to: '/#server', label: 'Self-host' },
   { to: '/#faq', label: 'FAQ' },
 ]
 
+// Pages light up their own link; '/news' also covers every story.
 const isActive = (to) => !to.includes('#') && to !== '/' && route.path.startsWith(to)
 
 /**
@@ -194,7 +197,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
 .links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 26px;
   margin-left: auto;
   margin-right: 8px;
 }

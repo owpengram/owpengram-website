@@ -5,12 +5,14 @@
 ## Key facts
 
 - Server: written in Go, licensed Apache-2.0, repository https://github.com/owpengram/owpengram-server
-- Protocol: Telegram API (MTProto) layers 225-233; each client is served on the exact layer it announces, so older clients keep working.
+- Protocol: Telegram API (MTProto) layers 225-237; each client is served on the exact layer it announces, so older clients keep working.
 - Protocol library: owpengram-td, our own MTProto library built on gotd/td: https://github.com/owpengram/owpengram-td
 - The server is an independent codebase. It originally started from the open-source gramsrv project.
-- Clients: forks of Telegram Desktop 7.4.1 (Windows as an installer; macOS as a .dmg; Linux as a .deb, an .rpm and a .tar.gz), Telegram for Android 13.2.1 (Android 6.0+) and Telegram for iOS 13.2 (iOS, iOS 15+, an IPA installed with Sideloadly or AltStore; not in the App Store yet), licensed GPL, plus a web client served by every server.
+- Clients: forks of Telegram Desktop 7.5.2 (Windows as an installer; macOS as a .dmg; Linux as a .deb, an .rpm and a .tar.gz), Telegram for Android 13.4.6 (Android 6.0+) and Telegram for iOS 13.5 (iOS 15+, an IPA installed with Sideloadly or AltStore; not in the App Store yet), licensed GPL, plus a web client served by every server.
 - One app can hold up to 50 accounts on different servers, including the official Telegram network, side by side.
 - Current release: O11 (2026-12-23): server, desktop, Android, iOS and web.
+- Our public server: me.owpengram.org (in Warsaw, EU), built into every app; sign-up with just an email, no phone number. Web client: https://web.owpengram.org
+- Premium on the public server is paid in Stars (1 month 265 Stars, 12 months 1915 Stars); Stars are bought with crypto in the app. Everything else is free.
 
 ## How to deploy the server (current method)
 
@@ -21,6 +23,13 @@ Docker is NOT used and NOT required.
 3. Open the address it prints. A browser setup wizard asks where to keep data (built-in PostgreSQL or your own; local disk or S3 storage), the public address and the admin account. The server then starts, managed from a web admin panel.
 
 To build from source instead: clone the repository and run `owpengram-server.sh` / `owpengram-server.bat` (needs Go 1.25+). Older guides that use Docker or docker-compose to run the server are out of date.
+
+## Pages
+
+- Downloads with sizes, SHA-256 checksums, requirements and install notes: https://owpengram.org/download
+- Running your own server, and the list of public servers: https://owpengram.org/server
+- Premium, Stars and what is free: https://owpengram.org/premium
+- News and release notes: https://owpengram.org/news
 
 ## Links
 

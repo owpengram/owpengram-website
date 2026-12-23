@@ -53,8 +53,10 @@ const year = new Date().getFullYear()
         <div class="fcol">
           <h4>Learn</h4>
           <RouterLink to="/#features"><IconSvg name="check" /> Features</RouterLink>
+          <RouterLink to="/premium"><IconSvg name="spark" /> Premium</RouterLink>
           <RouterLink to="/news"><IconSvg name="channel" /> News</RouterLink>
-          <RouterLink to="/#server"><IconSvg name="server" /> Self-host</RouterLink>
+          <RouterLink to="/server"><IconSvg name="server" /> Self-host</RouterLink>
+          <RouterLink to="/server#public-servers"><IconSvg name="network" /> Public servers</RouterLink>
           <RouterLink to="/#security"><IconSvg name="shield" /> Security &amp; privacy</RouterLink>
           <RouterLink to="/#compare"><IconSvg name="compare" /> How it compares</RouterLink>
           <RouterLink to="/#faq"><IconSvg name="help" /> FAQ</RouterLink>

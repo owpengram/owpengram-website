@@ -405,6 +405,72 @@ export const SERVER_INSTALL = {
   ],
 }
 
+// ─── Premium (/premium) ──────────────────────────────────────────────────────
+// Facts only, from the server's defaults (owpengram-server: migration
+// 20261217100000_premium_plans_quarter_price, internal/app/help appConfig
+// limits, internal/config AI/translation switches). Our public server runs on
+// these defaults; another server may set its own plans, prices and limits.
+
+export const PREMIUM = {
+  // Premium Bot's plans on our public server, in Stars.
+  plans: [
+    { months: 1, label: '1 month', stars: 265 },
+    { months: 3, label: '3 months', stars: 795 },
+    { months: 6, label: '6 months', stars: 1065 },
+    { months: 12, label: '12 months', stars: 1915, best: true },
+  ],
+  // What Premium adds, in plain words.
+  perks: [
+    { icon: 'spark', title: 'Your own AI', text: 'Rewrite a message friendlier or more formal, fix it, or have it written for you, right in the chat. The AI runs on the server, not at a big tech company.' },
+    { icon: 'chat', title: 'Voice messages as text', text: 'Read a voice message instead of playing it, as often as you like. Without Premium you get two a week.' },
+    { icon: 'globe', title: 'Translate whole chats', text: 'Turn a whole conversation into your language at once. Translating single messages stays free.' },
+    { icon: 'download', title: 'Bigger files', text: 'Send files up to 1 GB instead of 256 MB.' },
+    { icon: 'sliders', title: 'Room for more', text: 'More chat folders, pinned chats, channels and public links, longer captions and a longer bio.' },
+    { icon: 'check', title: 'The Premium extras', text: 'Premium emoji and reactions, name colours, message effects, more stories and the Premium badge next to your name.' },
+  ],
+  // Free vs Premium, the defaults the apps show and the server enforces.
+  limits: [
+    { label: 'File size', free: '256 MB', premium: '1 GB' },
+    { label: 'Chat folders', free: '10', premium: '30' },
+    { label: 'Pinned chats', free: '5', premium: '10' },
+    { label: 'Channels and groups you are in', free: '500', premium: '1,000' },
+    { label: 'Public groups and channels you own', free: '5', premium: '20' },
+    { label: 'Caption length', free: '1,024 characters', premium: '4,096 characters' },
+    { label: 'Bio length', free: '70 characters', premium: '140 characters' },
+    { label: 'Saved GIFs', free: '200', premium: '400' },
+    { label: 'Voice messages as text', free: '2 a week', premium: 'Unlimited' },
+    { label: 'AI writing tools', free: false, premium: true },
+    { label: 'Translate a whole chat', free: false, premium: true },
+  ],
+  // Free for everyone, on every server.
+  free: [
+    'Private chats, groups, channels and forum topics',
+    'Voice and video calls, group calls and screen sharing',
+    'Secret chats, encrypted end to end',
+    'Stickers, emoji and GIFs',
+    'The For You news feed',
+    'Maps and places nearby',
+    'Bots and mini apps',
+    'Themes and wallpapers',
+    'Translating single messages',
+    'Every app: Windows, macOS, Linux, Android, iOS and the web',
+    'Up to 50 accounts, Telegram too',
+    'Running your own server, with everything in it',
+  ],
+  // Topping up Stars in the app, step by step.
+  topUp: [
+    'Open Settings and tap Stars.',
+    'Tap Buy More Stars and choose a package.',
+    'A payment page opens. Pick a coin, for example USDT or Bitcoin, and send the amount shown from your wallet or exchange.',
+    'Once the network confirms the payment, usually within minutes, the Stars are on your balance.',
+  ],
+  subscribe: [
+    'Open Settings and tap Premium.',
+    'Choose a plan and tap Subscribe. Premium Bot opens with the invoice.',
+    'Pay with Stars you bought. Premium is on as soon as the payment goes through.',
+  ],
+}
+
 // ─── Home page ───────────────────────────────────────────────────────────────
 // Plain words for ordinary people. Every claim must be true in the current
 // release; where something only works on our public server, say so in `note`.
@@ -430,6 +496,7 @@ export const BENEFITS = [
     title: 'Stars for crypto. Premium for Stars.',
     text: 'Top up Stars with crypto in a minute, right in the app. Spend them on Premium, gifts and rare @names. No bank card anywhere.',
     note: 'Crypto top-ups run on our public server. Other servers turn them on themselves.',
+    link: { to: '/premium', label: 'What Premium gives you' },
     visual: {
       phones: [
         { src: '/shots/phone-stars.webp', video: '/loops/stars.mp4', alt: 'Settings, then the Stars screen with the balance and a Buy More Stars button' },

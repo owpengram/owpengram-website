@@ -14,6 +14,11 @@ export const PAGE_META = {
     description:
       'Every OwpenGram app and the server, with file sizes, SHA-256 checksums, system requirements and short install notes. Free and open source.',
   },
+  '/premium': {
+    title: 'OwpenGram Premium, paid in Stars | OwpenGram',
+    description:
+      'What OwpenGram Premium gives you, what stays free for everyone, and how to top up Stars with crypto right in the app. No bank card needed.',
+  },
   '/privacy': {
     title: 'Privacy on this website | OwpenGram',
     description:

@@ -22,6 +22,12 @@ const routes = [
     meta: PAGE_META['/download'],
   },
   {
+    path: '/premium',
+    name: 'premium',
+    component: () => import('./pages/PremiumPage.vue'),
+    meta: PAGE_META['/premium'],
+  },
+  {
     path: '/privacy',
     name: 'privacy',
     component: () => import('./pages/PrivacyPage.vue'),

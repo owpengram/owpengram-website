@@ -1,6 +1,8 @@
 <script setup>
-import { LINKS, SERVER_POINTS } from '../data.js'
+import { SERVER_STEPS } from '../data.js'
 import IconSvg from './IconSvg.vue'
+
+// The home page's teaser for self-hosting; the whole story is on /server.
 </script>
 
 <template>
@@ -11,26 +13,25 @@ import IconSvg from './IconSvg.vue'
           <span class="eyebrow">Self-host</span>
           <h2>Run your own server.</h2>
           <p>
-            One download runs the whole server: chats, media, groups, channels,
-            bots and calls. Unpack it, run one script and open the address it
-            prints. A setup page in your browser asks where to keep your data,
-            and from then on you run everything from the admin panel.
+            Keep your family’s, team’s or community’s chats on hardware you own. One download runs
+            the whole server, PostgreSQL included, and you manage everything from a panel in your
+            browser. The same apps connect to it, next to ours and Telegram.
           </p>
           <div class="cta">
-            <a href="#download" class="btn btn-primary"><IconSvg name="download" /> Download the server</a>
-            <a :href="LINKS.server" target="_blank" rel="noopener" class="btn btn-ghost">
-              <IconSvg name="github" /> Server on GitHub
-            </a>
+            <RouterLink to="/server" class="btn btn-primary"><IconSvg name="server" /> How self-hosting works</RouterLink>
+            <RouterLink to="/server#public-servers" class="link-arrow">Public servers</RouterLink>
           </div>
         </div>
 
-        <ul class="points">
-          <li v-for="(p, i) in SERVER_POINTS" :key="p.title" v-reveal="i * 30">
-            <span class="badge"><IconSvg :name="p.icon" /></span>
-            <strong>{{ p.title }}</strong>
-            <small>{{ p.text }}</small>
+        <ol class="steps">
+          <li v-for="(s, i) in SERVER_STEPS" :key="s.title" v-reveal="i * 40">
+            <span class="num">{{ i + 1 }}</span>
+            <span>
+              <strong>{{ s.title }}</strong>
+              <small>{{ s.text }}</small>
+            </span>
           </li>
-        </ul>
+        </ol>
       </div>
     </div>
   </section>
@@ -39,7 +40,7 @@ import IconSvg from './IconSvg.vue'
 <style scoped>
 .layout {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
+  grid-template-columns: 1fr 1fr;
   gap: 64px;
   align-items: center;
 }
@@ -59,15 +60,15 @@ import IconSvg from './IconSvg.vue'
 .cta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 14px 26px;
 }
 
-.points {
+.steps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 1px;
   border-radius: var(--radius);
   overflow: hidden;
@@ -75,34 +76,36 @@ import IconSvg from './IconSvg.vue'
   background: var(--line);
 }
 
-.points li {
-  padding: 26px 26px 24px;
+.steps li {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 24px 26px;
   background: var(--surface);
 }
 
-.badge {
+.num {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent-icon);
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 800;
 }
 
-.badge :deep(svg) { width: 20px; height: 20px; }
-
-.points strong {
+.steps strong {
   display: block;
   margin-bottom: 4px;
   color: var(--ink);
-  font-size: 1.02rem;
+  font-size: 1.04rem;
 }
 
-.points small {
+.steps small {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.55;
   color: var(--body);
 }
@@ -112,8 +115,7 @@ import IconSvg from './IconSvg.vue'
 }
 
 @media (max-width: 520px) {
-  .points { grid-template-columns: 1fr; }
-  .points li { padding: 22px 20px; }
+  .steps li { padding: 20px; }
   .cta .btn { width: 100%; }
 }
 </style>

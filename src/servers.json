@@ -1,0 +1,16 @@
+{
+  "_comment": "Public OwpenGram servers listed on /server. To add one: a pull request or an issue on owpengram-server (the page links to a prefilled one). statusUrl must be an https URL that answers with CORS (the server's own /owpengram/server-info behind its HTTPS proxy); leave it empty and the row shows no status dot.",
+  "servers": [
+    {
+      "id": "owpengram",
+      "name": "OwpenGram",
+      "official": true,
+      "description": "Our free public server, already built into every app. Sign up with just an email and get an anonymous +0 number.",
+      "region": "Warsaw, Poland (EU)",
+      "address": "me.owpengram.org",
+      "web": "https://web.owpengram.org",
+      "signup": "Email",
+      "statusUrl": "https://web.owpengram.org/owpengram/server-info"
+    }
+  ]
+}

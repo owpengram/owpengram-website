@@ -28,6 +28,12 @@ const routes = [
     meta: PAGE_META['/premium'],
   },
   {
+    path: '/server',
+    name: 'server',
+    component: () => import('./pages/ServerPage.vue'),
+    meta: PAGE_META['/server'],
+  },
+  {
     path: '/privacy',
     name: 'privacy',
     component: () => import('./pages/PrivacyPage.vue'),

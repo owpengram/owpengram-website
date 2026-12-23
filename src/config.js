@@ -43,6 +43,9 @@ export const PUBLIC_STATS = {
   ],
 }
 
+/** How long the status dots in the public-server list wait for an answer. */
+export const SERVER_STATUS_TIMEOUT_MS = 5000
+
 function count(n) {
   return Math.round(n).toLocaleString('en-US')
 }

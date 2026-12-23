@@ -19,6 +19,11 @@ export const PAGE_META = {
     description:
       'What OwpenGram Premium gives you, what stays free for everyone, and how to top up Stars with crypto right in the app. No bank card needed.',
   },
+  '/server': {
+    title: 'Run your own OwpenGram server | OwpenGram',
+    description:
+      'Run a private messenger server for your family, team or community in three steps: one download, PostgreSQL built in, no Docker. Plus the list of public servers.',
+  },
   '/privacy': {
     title: 'Privacy on this website | OwpenGram',
     description:

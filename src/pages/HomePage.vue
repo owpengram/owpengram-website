@@ -7,7 +7,6 @@ import NewsStrip from '../components/NewsStrip.vue'
 import DownloadSection from '../components/DownloadSection.vue'
 import FaqSection from '../components/FaqSection.vue'
 import ServerSection from '../components/ServerSection.vue'
-import MultiserverSection from '../components/MultiserverSection.vue'
 import SecuritySection from '../components/SecuritySection.vue'
 import CompareSection from '../components/CompareSection.vue'
 import CloudSection from '../components/CloudSection.vue'
@@ -15,9 +14,9 @@ import ContactSection from '../components/ContactSection.vue'
 </script>
 
 <template>
-  <!-- For people first: the product, what they get, news, download. The
-       operator-facing sections follow until they move to their own pages
-       (/server, /faq, /compare). -->
+  <!-- For people first: the product, what they get, news, download. Self-
+       hosting is a teaser here; the whole story is on /server, the files on
+       /download and Premium on /premium. -->
   <HeroSection />
   <ReleaseStrip />
   <BenefitsSection />
@@ -26,7 +25,6 @@ import ContactSection from '../components/ContactSection.vue'
   <DownloadSection />
   <FaqSection />
   <ServerSection />
-  <MultiserverSection />
   <SecuritySection />
   <CompareSection />
   <CloudSection />

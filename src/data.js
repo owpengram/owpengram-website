@@ -545,7 +545,7 @@ export const BENEFITS = [
     eyebrow: 'Your server',
     title: 'Join ours, or run your own.',
     text: 'Our free public server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community, and keep every message on your own hardware. One app holds accounts on several servers, Telegram too.',
-    link: { href: '#server', label: 'How self-hosting works' },
+    link: { to: '/server', label: 'How self-hosting works' },
     visual: {
       phone: { src: '/shots/phone-servers.webp', video: '/loops/server-picker.mp4', alt: 'Choose a server: OwpenGram, Telegram and a home server, each with its online status' },
       terminal: true,
@@ -561,6 +561,47 @@ export const MORE_FEATURES = [
   { src: '/shots/phone-maps.webp', title: 'Maps that just work', alt: 'A location picked on an OpenStreetMap map' },
   { src: '/shots/phone-group.webp', title: 'Groups, polls and reactions', alt: 'A group chat with a poll and reactions' },
   { src: '/shots/phone-bots.webp', title: 'Bots and mini apps', alt: 'BotFather chat' },
+]
+
+// ─── Self-hosting (/server) ──────────────────────────────────────────────────
+
+export const SERVER_STEPS = [
+  { title: 'Download', text: 'Get the archive for your system: Linux, Windows or macOS, on x86-64 or ARM.' },
+  { title: 'Run one script', text: 'Unpack it and run start.sh, or start.bat on Windows. PostgreSQL starts with it.' },
+  { title: 'Finish in the browser', text: 'Open the address it prints. A setup page asks where to keep data, names your server and creates your admin account.' },
+]
+
+// What an operator sets up, in the admin panel or the server's settings file.
+// Every item exists in the O11 server.
+export const SERVER_CONFIG = [
+  { icon: 'sliders', title: 'Name, icon and look', text: 'Your server’s name, description and icon show up in everyone’s apps when they pick a server. Add your own chat wallpapers.' },
+  { icon: 'mail', title: 'Who can join', text: 'Sign-up by email, by phone number or both, a list of allowed email providers, and named operators with their own permissions.' },
+  { icon: 'spark', title: 'Payments', text: 'Sell Stars for crypto through NOWPayments, set the Stars packages and Premium plans and their prices, or leave payments off.' },
+  { icon: 'chat', title: 'AI on your own hardware', text: 'Message rewriting and translation run on a local AI model (Gemma by default), voice-to-text on a local whisper model. Ready-made setup scripts included.' },
+  { icon: 'check', title: 'Stickers, emoji, GIFs and gifts', text: 'Install sticker, emoji and GIF packs from the Packs tab and gift packs from the gift catalog in a few clicks, or build your own.' },
+  { icon: 'download', title: 'Storage and backups', text: 'Media on local disk or in S3 / MinIO, retention rules, one-command backup and restore, and updates from the admin panel.' },
+]
+
+// Facts only. Ports from the server's defaults (internal/config).
+export const SERVER_REQUIREMENTS = [
+  { title: 'A 64-bit computer that stays on', text: 'Linux, Windows or macOS, on x86-64 or ARM: a spare PC, a mini PC or a rented server. Our own test server runs on an old four-core laptop.' },
+  { title: 'Nothing else to install', text: 'No Docker, no separate database: PostgreSQL is inside the archive. Building from source needs Go 1.25 or newer.' },
+  { title: 'Disk for the media', text: 'Photos, videos and files take most of the space, and it grows with use. Keep them on S3 storage if you expect a lot.' },
+  { title: 'Open ports', text: 'TCP 2398 for the apps. For calls through firewalls: UDP 12399 (group calls), 12400 and 12500–12999. A domain with HTTPS is optional and makes shared links work.' },
+  { title: 'Optional: AI', text: 'The AI tools and voice-to-text run local models, which want a stronger machine or a second one next to the server.' },
+]
+
+export const SERVER_DOCS = [
+  { label: 'Setup and first start', href: `${LINKS.server}#readme` },
+  { label: 'All settings', href: `${LINKS.server}/blob/main/docs/configuration.en.md` },
+  { label: 'Crypto payments', href: `${LINKS.server}/blob/main/docs/crypto-payments.md` },
+  { label: 'Sticker packs', href: `${LINKS.server}/blob/main/docs/sticker-packs.md` },
+  { label: 'GIF packs', href: `${LINKS.server}/blob/main/docs/gif-packs.md` },
+  { label: 'Gift packs', href: `${LINKS.server}/blob/main/docs/gift-packs.md` },
+  { label: 'Backup and restore', href: `${LINKS.server}/blob/main/docs/backup-restore.md` },
+  { label: 'Updates', href: `${LINKS.server}/blob/main/docs/update-service.md` },
+  { label: 'Admin panel API', href: `${LINKS.server}/blob/main/docs/admin-panel-api.en.md` },
+  { label: 'Telegram API coverage', href: `${LINKS.server}/blob/main/docs/COMPATIBILITY.md` },
 ]
 
 // What a server operator gets, shown in the Self-host section.

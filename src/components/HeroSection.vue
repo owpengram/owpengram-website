@@ -5,6 +5,7 @@ import IconSvg from './IconSvg.vue'
 import PhoneFrame from './PhoneFrame.vue'
 import WindowFrame from './WindowFrame.vue'
 import SmartDownload from './SmartDownload.vue'
+import StatsBand from './StatsBand.vue'
 
 const latest = STORIES[0]
 </script>
@@ -38,6 +39,8 @@ const latest = STORIES[0]
       <ul class="platforms" aria-label="Available on">
         <li v-for="p in PLATFORMS" :key="p.label"><IconSvg :name="p.icon" />{{ p.label }}</li>
       </ul>
+
+      <StatsBand />
     </div>
 
     <div class="container stage">

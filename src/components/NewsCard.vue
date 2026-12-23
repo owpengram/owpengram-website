@@ -6,13 +6,15 @@ defineProps({
   // 'large' puts the cover beside the text, for the newest story on /news.
   size: { type: String, default: 'normal' },
   headingLevel: { type: Number, default: 3 },
+  // Above the fold: load the cover right away.
+  eager: { type: Boolean, default: false },
 })
 </script>
 
 <template>
   <RouterLink :to="`/news/${story.slug}`" class="news-card" :class="`news-card--${size}`">
     <div class="cover">
-      <img :src="story.cover.image" :alt="story.cover.alt || ''" loading="lazy" decoding="async" width="1280" height="720" />
+      <img :src="story.cover.image" :alt="story.cover.alt || ''" :loading="eager ? 'eager' : 'lazy'" decoding="async" width="1280" height="720" />
       <span v-if="story.cover.video" class="play" aria-hidden="true"><i></i></span>
     </div>
     <div class="body">

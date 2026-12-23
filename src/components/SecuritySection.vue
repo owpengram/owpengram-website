@@ -4,7 +4,7 @@ import IconSvg from './IconSvg.vue'
 </script>
 
 <template>
-  <section class="section security" id="security">
+  <section class="section section--rule security" id="security">
     <div class="container">
       <div class="section-head" v-reveal>
         <span class="eyebrow">Security &amp; privacy</span>
@@ -38,11 +38,7 @@ import IconSvg from './IconSvg.vue'
 </template>
 
 <style scoped>
-.security {
-  background: var(--surface-2);
-  border-block: 1px solid var(--line);
-  scroll-margin-top: 80px;
-}
+
 
 .grid {
   display: grid;

@@ -1,6 +1,6 @@
 <script setup>
-// The launcher's real first-run output, drawn as text rather than
-// screenshotted. The password is masked as it would be in a screenshot.
+// The launcher's real output (start.sh / start.bat), drawn as text rather
+// than screenshotted, so it stays sharp at any size.
 </script>
 
 <template>
@@ -10,18 +10,16 @@
       <span class="name">owpengram-server</span>
     </div>
     <pre class="out"><span class="prompt">$</span> <b>./start.sh</b>
-<span class="t">05:35:36</span> owpengram-server: waiting for first-run setup
-<span class="t">05:35:36</span> owpengram-admin-panel started
+<span class="t">17:49:14</span> starting the embedded PostgreSQL on port 15433
+<span class="t">17:49:14</span> owpengram-admin-panel started
+<span class="t">17:49:33</span> embedded PostgreSQL is ready
+<span class="t">17:49:33</span> <span class="ok">owpengram-server started</span>
 
   <span class="ok">Ready.</span>
   Admin panel:  <span class="link">http://127.0.0.1:2600</span>
-  Login:        owpengram
-  Password:     <span class="t">••••••••••</span>
+  Web client:   <span class="link">http://127.0.0.1:2398</span>
 
-<span class="t">Press Ctrl+C to stop the server and the admin panel.</span>
-<span class="t">05:37:56</span> starting the embedded PostgreSQL on port 15433
-<span class="t">05:38:06</span> embedded PostgreSQL is ready
-<span class="t">05:38:06</span> <span class="ok">owpengram-server started</span><span class="cursor" aria-hidden="true"></span></pre>
+<span class="t">Press Ctrl+C to stop the server and the admin panel.</span><span class="cursor" aria-hidden="true"></span></pre>
   </div>
 </template>
 
@@ -98,6 +96,6 @@
 }
 
 @media (max-width: 480px) {
-  .out { font-size: 0.72rem; padding: 16px; }
+  .out { font-size: 0.6rem; padding: 14px; }
 }
 </style>

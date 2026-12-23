@@ -6,7 +6,7 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
 </script>
 
 <template>
-  <section class="section compare" id="compare">
+  <section class="section section--rule compare" id="compare">
     <div class="container">
       <div class="section-head" v-reveal>
         <span class="eyebrow">How it compares</span>
@@ -99,7 +99,7 @@ thead th {
   color: var(--muted);
   letter-spacing: 0.02em;
   white-space: nowrap;
-  background: var(--surface-2);
+  background: #0c0e13;
 }
 
 thead th.own {
@@ -120,7 +120,7 @@ thead th.own {
   line-height: 1.45;
 }
 
-thead .rowhead { background: var(--surface-2); }
+thead .rowhead { background: #0c0e13; }
 
 .rowhead small {
   display: block;

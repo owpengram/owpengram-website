@@ -38,11 +38,11 @@ function resolve(platform, file) {
 </script>
 
 <template>
-  <section class="section download" id="download">
+  <section class="section section--rule download" id="download">
     <div class="container">
       <div class="section-head" v-reveal>
         <span class="eyebrow">Download</span>
-        <h2>Get OwpenGram</h2>
+        <h2>Get OwpenGram. It’s free.</h2>
         <p>
           Version <strong>{{ tag }}</strong
           ><template v-if="released">, released {{ released }}</template
@@ -148,10 +148,9 @@ function resolve(platform, file) {
 </template>
 
 <style scoped>
+/* One soft light behind the buttons: this is where the page wants you. */
 .download {
-  background: var(--surface-2);
-  border-block: 1px solid var(--line);
-  scroll-margin-top: 80px;
+  background: radial-gradient(60% 50% at 50% 0%, rgba(47, 116, 240, 0.12), transparent 70%);
 }
 
 .section-head strong { color: var(--ink); }
@@ -164,7 +163,7 @@ function resolve(platform, file) {
   grid-template-columns: repeat(2, 1fr);
   gap: 18px;
   align-items: stretch;
-  max-width: 900px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -257,7 +256,8 @@ h3 {
   width: 100%;
   justify-content: flex-start;
   gap: 12px;
-  padding: 14px 16px;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
 }
 
 .dl-mark {
@@ -309,7 +309,7 @@ h3 {
   padding: 15px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  background: var(--surface-2);
+  background: #07080b;
   overflow-x: auto;
   min-width: 0;
 }

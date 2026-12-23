@@ -5,7 +5,7 @@ import ScreenshotPair from './ScreenshotPair.vue'
 </script>
 
 <template>
-  <section class="section multiserver" id="multiserver">
+  <section class="section section--rule multiserver" id="multiserver">
     <div class="container inner">
       <div class="copy" v-reveal>
         <span class="eyebrow">Multi-server</span>
@@ -36,11 +36,7 @@ import ScreenshotPair from './ScreenshotPair.vue'
 </template>
 
 <style scoped>
-.multiserver {
-  background: var(--surface-2);
-  border-block: 1px solid var(--line);
-  scroll-margin-top: 80px;
-}
+
 
 .inner {
   display: grid;

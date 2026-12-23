@@ -89,20 +89,28 @@ export const FAQ = [
     a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android, iPhone and web clients. The name is Own + Open + Gram.',
   },
   {
-    q: 'Is it compatible with Telegram?',
-    a: 'Yes. OwpenGram uses the MTProto protocol, so you can connect to the official Telegram network, your own OwpenGram server, or any compatible third-party node — all from the same app. The server speaks API layers 225 through 233 and admits each client on the exact layer it announces, so an older build keeps working after the server moves forward.',
+    q: 'Can I try it without setting up a server?',
+    a: 'Yes — that is the fastest way in. We run a public OwpenGram server, and it is already built into every client: install the app, pick OwpenGram on the server-selection screen, and sign in. No address to type, no key to paste, no Docker. When you want your own server later, you add it in the same app and keep both accounts side by side.',
   },
   {
     q: 'What platforms are supported?',
     a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iPhone (iOS 15+), and a web client that runs in any browser (ours is at web.owpengram.org). The iPhone app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Windows the download is an installer that needs no administrator rights. On Linux there is a .deb package for Ubuntu and Debian, an .rpm for Fedora and RHEL (Rocky, AlmaLinux), and a .tar.gz with a per-user installer for any other recent distribution. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
   },
   {
+    q: 'Do I need a phone number to sign up?',
+    a: 'No. On our public server you sign up with just an email address and get an anonymous +0 number that can never be a real phone, so nobody can find you by yours. A self-hosted server picks its own way in: email, phone number, or both.',
+  },
+  {
+    q: 'Is it really free and open source?',
+    a: 'Yes. The apps and the server are free, and all OwpenGram code is published on GitHub — the server under Apache-2.0, the clients under the GPL they inherit from the apps they are forked from. You can audit, modify and redistribute it. Our public server also offers Premium, paid in Stars, for extras such as the AI tools and bigger uploads; nothing in the code is held back for a paid build.',
+  },
+  {
     q: 'Is there a web version?',
     a: 'Yes. The OwpenGram web client runs in any modern browser with nothing to install. Our public server’s copy is at web.owpengram.org, and every OwpenGram server carries its own copy and serves it at its own address. Unlike the desktop and mobile apps it talks to one server: the one it was opened from. The source is in the owpengram-web-client repository.',
   },
   {
-    q: 'Can I try it without setting up a server?',
-    a: 'Yes — that is the fastest way in. We run a public OwpenGram server, and it is already built into every client: install the app, pick OwpenGram on the server-selection screen, and sign in. No address to type, no key to paste, no Docker. When you want your own server later, you add it in the same app and keep both accounts side by side.',
+    q: 'Is it compatible with Telegram?',
+    a: 'Yes. OwpenGram uses the MTProto protocol, so you can connect to the official Telegram network, your own OwpenGram server, or any compatible third-party node — all from the same app. The server speaks API layers 225 through 237 and admits each client on the exact layer it announces, so an older build keeps working after the server moves forward.',
   },
   {
     q: 'Can I run my own server?',
@@ -115,14 +123,6 @@ export const FAQ = [
   {
     q: 'How do I connect the app to my server?',
     a: 'Type its address. On the server-selection screen choose Add server and enter host:port — the client asks the server for its public key, data-centre id, name and icon, and fills in the rest by itself. No key files to copy around. Operators can also hand out a link that pre-fills the address.',
-  },
-  {
-    q: 'Do I need a phone number to sign up?',
-    a: 'Not necessarily. Self-hosted servers can enable email-only sign-up: you register and log in with just an email address, no phone number at all. Regular phone-number sign-up works too.',
-  },
-  {
-    q: 'Is it really free and open source?',
-    a: 'Yes. All OwpenGram code is published on GitHub — the server under Apache-2.0, the clients under the GPL they inherit from the apps they are forked from. You can audit, modify, and redistribute it. There are no paid tiers or hidden features.',
   },
   {
     q: 'How is this different from Telegram?',
@@ -476,3 +476,102 @@ export const SERVER_INSTALL = {
     },
   ],
 }
+
+// ─── Home page ───────────────────────────────────────────────────────────────
+// Plain words for ordinary people. Every claim must be true in the current
+// release; where something only works on our public server, say so in `note`.
+
+export const PLATFORMS = [
+  { icon: 'windows', label: 'Windows' },
+  { icon: 'apple', label: 'macOS' },
+  { icon: 'linux', label: 'Linux' },
+  { icon: 'android', label: 'Android' },
+  { icon: 'phone', label: 'iPhone' },
+  { icon: 'globe', label: 'Web' },
+]
+
+// The big alternating blocks under the hero. `visual` picks what is drawn on
+// the other side: two phones, a window with a phone, or a phone with the
+// server's first-run terminal. Shots live in public/shots/.
+export const BENEFITS = [
+  {
+    id: 'stars',
+    eyebrow: 'Stars and Premium',
+    title: 'Stars for crypto. Premium for Stars.',
+    text: 'Top up Stars with crypto in a minute, right in the app. Spend them on Premium, gifts and rare @names. No bank card anywhere.',
+    note: 'Crypto top-ups run on our public server. Other servers turn them on themselves.',
+    visual: {
+      phones: [
+        { src: '/shots/phone-stars.webp', alt: 'Stars screen with the balance and a Buy More Stars button' },
+        { src: '/shots/phone-premium-bot.webp', alt: 'Premium Bot: buy Premium, gift Premium or a rare username, priced in Stars' },
+      ],
+    },
+  },
+  {
+    id: 'no-phone',
+    eyebrow: 'Privacy',
+    title: 'No phone number needed.',
+    text: 'Sign up with just an email. You get an anonymous +0 number that can never be a real phone, so nobody can find you by yours.',
+    visual: {
+      phones: [
+        { src: '/shots/phone-email.webp', alt: 'Sign-up screen that asks only for an email address' },
+        { src: '/shots/phone-profile.webp', alt: 'A profile with an anonymous +0 number' },
+      ],
+    },
+  },
+  {
+    id: 'ai',
+    eyebrow: 'AI',
+    title: 'Your own AI.',
+    text: 'Make a message friendlier or more formal, fix it or translate it with one tap. Read voice messages instead of listening to them. The AI runs on the server itself.',
+    note: 'Premium on our public server.',
+    visual: {
+      phones: [
+        { src: '/shots/phone-ai-draft.webp', alt: 'A quick, messy draft in a chat' },
+        { src: '/shots/phone-ai-editor.webp', alt: 'AI Editor rewriting the draft in a formal style' },
+      ],
+    },
+  },
+  {
+    id: 'devices',
+    eyebrow: 'Every device',
+    title: 'On every screen you own.',
+    text: 'Windows, macOS, Linux, Android, iPhone and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
+    platforms: true,
+    visual: {
+      window: { src: '/shots/desktop-themes.webp', alt: 'OwpenGram on a computer with a warm yellow chat theme and the theme picker open' },
+      phone: { src: '/shots/phone-chatlist-android.webp', alt: 'OwpenGram on Android: the chat list' },
+    },
+  },
+  {
+    id: 'servers',
+    eyebrow: 'Your server',
+    title: 'Join ours, or run your own.',
+    text: 'Our free public server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community, and keep every message on your own hardware. One app holds accounts on several servers, Telegram too.',
+    link: { href: '#server', label: 'How self-hosting works' },
+    visual: {
+      phone: { src: '/shots/phone-servers.webp', alt: 'Choose a server: OwpenGram, Telegram and a home server, each with its online status' },
+      terminal: true,
+    },
+  },
+]
+
+// The gallery after the blocks: more of what is in the apps, one phone each.
+export const MORE_FEATURES = [
+  { src: '/shots/phone-news.webp', title: 'News picked for you', alt: 'For You feed of channel posts' },
+  { src: '/shots/phone-stickers.webp', title: 'Stickers, emoji and GIFs', alt: 'Sticker panel with animal stickers' },
+  { src: '/shots/phone-gift.webp', title: 'Send a gift', alt: 'Send a Gift screen with gifts priced in Stars' },
+  { src: '/shots/phone-maps.webp', title: 'Maps that just work', alt: 'A location picked on an OpenStreetMap map' },
+  { src: '/shots/phone-group.webp', title: 'Groups, polls and reactions', alt: 'A group chat with a poll and reactions' },
+  { src: '/shots/phone-bots.webp', title: 'Bots and mini apps', alt: 'BotFather chat' },
+]
+
+// What a server operator gets, shown in the Self-host section.
+export const SERVER_POINTS = [
+  { icon: 'server', title: 'One program', text: 'The whole server is a single binary for Linux, Windows or macOS.' },
+  { icon: 'code', title: 'PostgreSQL built in', text: 'No Docker, no separate database to install.' },
+  { icon: 'sliders', title: 'Setup in the browser', text: 'A wizard on first run asks where to keep data and creates your admin account.' },
+  { icon: 'shield', title: 'Admin panel', text: 'Accounts, content, storage, payments and health on one screen, with named operators.' },
+  { icon: 'download', title: 'Media on disk or S3', text: 'Keep files on local disk or in S3 / MinIO storage, with retention rules.' },
+  { icon: 'globe', title: 'Web client built in', text: 'Every server serves the web app at its own address. Nothing else to host.' },
+]

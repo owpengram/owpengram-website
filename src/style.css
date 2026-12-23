@@ -24,38 +24,40 @@
     U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* One dark theme; there is no light variant and no switch. */
+/* One dark theme; there is no light variant and no switch.
+   Calm on purpose: one near-black ground, one blue, big type and lots of
+   room. No floating icons, no blobs, no cursor glow. */
 :root {
   color-scheme: dark;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 
-  --accent: #5b9dff;
+  --accent: #4f94ff;
   --accent-bright: #7db4ff;
-  --accent-soft: rgba(91, 157, 255, 0.14);
+  --accent-soft: rgba(79, 148, 255, 0.12);
   --accent-icon: #7db4ff;
-  --grad: linear-gradient(135deg, #7db4ff 0%, #5b9dff 50%, #2563eb 100%);
+  --grad: linear-gradient(180deg, #5a9dff 0%, #2f74f0 100%);
   --grad-soft: linear-gradient(135deg, rgba(125, 180, 255, 0.1), rgba(91, 157, 255, 0.12));
-  --grad-ink: linear-gradient(120deg, #7db4ff 0%, #5b9dff 55%, #3b82f6 100%);
+  --grad-ink: linear-gradient(120deg, #9cc7ff 0%, #5b9dff 55%, #3b82f6 100%);
 
-  --bg: #08080e;
-  --bg-elevated: #0e0e14;
-  --surface: #12121a;
-  --surface-2: #181822;
-  --line: #222228;
-  --line-strong: #2e2e36;
+  --bg: #07080b;
+  --bg-elevated: #0b0d12;
+  --surface: #101319;
+  --surface-2: #0b0d12;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
 
-  --ink: #f8fafc;
-  --body: #a8b4c4;
-  --muted: #7b8798;
+  --ink: #f5f7fa;
+  --body: #a3adbb;
+  --muted: #747f8f;
 
-  --hero-glow: rgba(91, 157, 255, 0.25);
-  --hero-grid: rgba(255, 255, 255, 0.04);
+  --hero-glow: rgba(79, 148, 255, 0.22);
+  --hero-grid: rgba(255, 255, 255, 0.035);
   --shot-bg: #000000;
-  --shot-border: rgba(255, 255, 255, 0.08);
-  --shot-shadow: 0 32px 80px -40px rgba(0, 0, 0, 0.75);
+  --shot-border: rgba(255, 255, 255, 0.1);
+  --shot-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.9);
 
-  --panel: #0c0c14;
+  --panel: #0b0d12;
   --panel-ink: #f1f5f9;
   --panel-body: #8b97a8;
   --panel-line: rgba(255, 255, 255, 0.07);
@@ -65,22 +67,20 @@
   --panel-field-hover: rgba(255, 255, 255, 0.1);
   --panel-accent: #7db4ff;
 
-  --radius: 18px;
-  --radius-sm: 10px;
-  --radius-lg: 24px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-lg: 28px;
   --container: 1200px;
 }
 
 * { box-sizing: border-box; }
 
-/* The page colour lives on html, not body. index.html already paints html for
-   the first frame, and once html has a background, a body background stops
-   being the canvas and paints over everything at z-index -1 -- the floating
-   icons and orbs behind the page. */
+/* The page colour lives on html, not body: index.html already paints html for
+   the first frame. No smooth scrolling here -- the router scrolls to the top
+   on every page change, and that must be instant. Same-page anchors are
+   smoothed by the router instead. */
 html {
-  scroll-behavior: smooth;
   background: var(--bg);
-  transition: background 0.25s ease;
 }
 
 body {
@@ -91,12 +91,11 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   line-height: 1.65;
-  transition: color 0.25s ease;
 }
 
 h1, h2, h3, h4 {
   color: var(--ink);
-  line-height: 1.08;
+  line-height: 1.06;
   margin: 0 0 0.5em;
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -104,7 +103,7 @@ h1, h2, h3, h4 {
 
 p { margin: 0 0 1rem; }
 
-a { color: var(--accent); text-decoration: none; }
+a { color: var(--accent-bright); text-decoration: none; }
 
 img { max-width: 100%; display: block; }
 
@@ -116,49 +115,45 @@ img { max-width: 100%; display: block; }
 }
 
 .section {
-  padding: 108px 0;
+  padding: 128px 0;
   position: relative;
   z-index: 0;
+  scroll-margin-top: 72px;
 }
 
-
+/* A quiet hairline between bands instead of alternating backgrounds. */
+.section--rule { border-top: 1px solid var(--line); }
 
 .section-head {
-  max-width: 640px;
-  margin: 0 auto 60px;
+  max-width: 720px;
+  margin: 0 auto 64px;
   text-align: center;
 }
 
 .section-head h2 {
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
-  margin-bottom: 14px;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: -0.045em;
+  margin-bottom: 18px;
 }
 
 .section-head p {
-  font-size: 1.08rem;
-  color: var(--muted);
-  line-height: 1.75;
+  font-size: 1.15rem;
+  color: var(--body);
+  line-height: 1.7;
 }
 
+/* Small uppercase label above a heading: plain text, no pill. */
 .eyebrow {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-icon);
-  margin-bottom: 14px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  margin-bottom: 16px;
 }
 
-.eyebrow--panel {
-  color: var(--panel-accent);
-  border-color: var(--panel-line);
-  background: var(--panel-field);
-}
+.eyebrow--panel { color: var(--panel-accent); }
 
 .grad-text {
   background: var(--grad-ink);
@@ -173,9 +168,9 @@ img { max-width: 100%; display: block; }
   justify-content: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 0.92rem;
-  padding: 12px 18px;
-  border-radius: 11px;
+  font-size: 0.95rem;
+  padding: 13px 22px;
+  border-radius: 999px;
   border: none;
   cursor: pointer;
   text-decoration: none;
@@ -187,27 +182,26 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 
-.btn:hover { transform: translateY(-1px); }
-
 .btn-primary {
   background: var(--grad);
   color: #fff;
-  box-shadow: 0 12px 28px -14px rgba(37, 99, 235, 0.65);
+  box-shadow: 0 10px 30px -12px rgba(47, 116, 240, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 16px 36px -14px rgba(37, 99, 235, 0.75);
+  box-shadow: 0 14px 36px -12px rgba(47, 116, 240, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--ink);
   border: 1px solid var(--line);
 }
 
 .btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--line-strong);
 }
 
 .btn-dark {
@@ -220,6 +214,11 @@ img { max-width: 100%; display: block; }
   background: var(--panel-field-hover);
 }
 
+.btn-lg {
+  font-size: 1.02rem;
+  padding: 16px 28px;
+}
+
 .btn svg {
   width: 18px;
   height: 18px;
@@ -227,21 +226,38 @@ img { max-width: 100%; display: block; }
   display: block;
 }
 
+/* Text link with an arrow, the quiet second action next to a button. */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+
+.link-arrow::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+
+.link-arrow:hover::after { transform: translateX(3px) rotate(45deg); }
+
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 26px;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease;
   height: 100%;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  box-shadow:
-    0 0 30px -8px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 16px 40px -20px rgba(0, 0, 0, 0.4);
+  border-color: var(--line-strong);
 }
 
 .panel {
@@ -255,10 +271,12 @@ img { max-width: 100%; display: block; }
   color: var(--panel-ink);
 }
 
+/* Short and early: content is fully visible a beat after it scrolls in, and
+   the observer fires before the element reaches the viewport edge. */
 .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .reveal.is-visible {
@@ -268,28 +286,21 @@ img { max-width: 100%; display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
   .btn:hover, .card:hover { transform: none; }
-  body, .card { transition: none; }
 }
 
 @media (max-width: 720px) {
-  .section { padding: 76px 0; }
-  .section-head { margin-bottom: 40px; }
+  .section { padding: 88px 0; }
+  .section-head { margin-bottom: 44px; }
+  .section-head p { font-size: 1.02rem; }
 }
 
 @media (max-width: 480px) {
-  .container { padding: 0 16px; }
+  .container { padding: 0 20px; }
 
-  .section { padding: 56px 0; }
+  .section { padding: 72px 0; }
 
-  .section-head h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
-  .section-head p { font-size: 0.95rem; }
-
-  .btn {
-    padding: 10px 14px;
-    font-size: 0.85rem;
-  }
+  .section-head h2 { font-size: clamp(1.9rem, 9vw, 2.4rem); }
 }
 
 /* ── keyboard access ──────────────────────────────────────────────────────

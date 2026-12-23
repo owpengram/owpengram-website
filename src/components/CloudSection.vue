@@ -6,7 +6,7 @@ import IconSvg from './IconSvg.vue'
 <template>
   <!-- An announcement, not an offer: nothing here can be bought yet, so there
        are no prices and no sign-up form -- only where to hear about it first. -->
-  <section class="section cloud" id="cloud">
+  <section class="section section--rule cloud" id="cloud">
     <div class="container">
       <article class="card panel" v-reveal>
         <div class="copy">

@@ -15,7 +15,7 @@ const year = new Date().getFullYear()
         </span>
         <p class="pitch">{{ SITE.tagline }}</p>
         <p class="pitch small">
-          Open source, self-hosted, MTProto-compatible. Built and maintained in
+          Free and open source, on our server or yours. Built and maintained in
           the open.
         </p>
         <!-- The same accounts as round icon buttons, where people look for them. -->
@@ -31,13 +31,13 @@ const year = new Date().getFullYear()
       <div class="foot-cols">
         <div class="fcol">
           <h4>Download</h4>
-          <a href="#download"><IconSvg name="download" /> All downloads</a>
-          <a href="#download">
+          <RouterLink to="/#download"><IconSvg name="download" /> All downloads</RouterLink>
+          <RouterLink to="/#download">
             <IconSvg name="desktop" /> Windows, macOS &amp; Linux
-          </a>
-          <a href="#download">
+          </RouterLink>
+          <RouterLink to="/#download">
             <IconSvg name="phone" /> Android &amp; iPhone
-          </a>
+          </RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener">
             <IconSvg name="globe" /> Web
           </a>
@@ -47,14 +47,15 @@ const year = new Date().getFullYear()
           <a :href="LINKS.giftPacks" target="_blank" rel="noopener"><IconSvg name="spark" /> Gift packs</a>
         </div>
 
-        <!-- Internal anchors, so the sections are reachable from the bottom of
-             a long page without scrolling back up to the navbar. -->
+        <!-- Router links, so they work from /news as well as from the home page. -->
         <div class="fcol">
           <h4>Learn</h4>
-          <a href="#available"><IconSvg name="check" /> What works today</a>
-          <a href="#security"><IconSvg name="shield" /> Security &amp; privacy</a>
-          <a href="#compare"><IconSvg name="compare" /> How it compares</a>
-          <a href="#faq"><IconSvg name="help" /> FAQ</a>
+          <RouterLink to="/#features"><IconSvg name="check" /> Features</RouterLink>
+          <RouterLink to="/news"><IconSvg name="channel" /> News</RouterLink>
+          <RouterLink to="/#server"><IconSvg name="server" /> Self-host</RouterLink>
+          <RouterLink to="/#security"><IconSvg name="shield" /> Security &amp; privacy</RouterLink>
+          <RouterLink to="/#compare"><IconSvg name="compare" /> How it compares</RouterLink>
+          <RouterLink to="/#faq"><IconSvg name="help" /> FAQ</RouterLink>
         </div>
 
         <div class="fcol">
@@ -83,7 +84,7 @@ const year = new Date().getFullYear()
 
         <div class="fcol">
           <h4>Work with us</h4>
-          <a href="#cloud"><IconSvg name="server" /> OwpenGram Cloud</a>
+          <RouterLink to="/#cloud"><IconSvg name="server" /> OwpenGram Cloud</RouterLink>
           <a :href="`mailto:${LINKS.contactEmail}`" :title="LINKS.contactEmail">
             <IconSvg name="mail" /> Email
           </a>

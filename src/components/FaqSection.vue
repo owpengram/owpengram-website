@@ -4,6 +4,12 @@ import { FAQ } from '../data.js'
 
 const open = ref(null)
 
+// The page shows the questions people ask first; the rest are one click
+// away. All of them stay in the FAQ structured data either way.
+const SHORT = 6
+const all = ref(false)
+const visible = computed(() => (all.value ? FAQ : FAQ.slice(0, SHORT)))
+
 function toggle(i) {
   open.value = open.value === i ? null : i
 }
@@ -14,18 +20,18 @@ function toggle(i) {
 // The original index travels with the item so `open` stays a single global
 // value and only one answer is ever expanded.
 const columns = computed(() => {
-  const indexed = FAQ.map((item, i) => ({ item, i }))
+  const indexed = visible.value.map((item, i) => ({ item, i }))
   const half = Math.ceil(indexed.length / 2)
   return [indexed.slice(0, half), indexed.slice(half)]
 })
 </script>
 
 <template>
-  <section class="section faq" id="faq">
+  <section class="section section--rule faq" id="faq">
     <div class="container">
       <div class="section-head" v-reveal>
         <span class="eyebrow">FAQ</span>
-        <h2>Frequently asked questions</h2>
+        <h2>Questions, answered</h2>
       </div>
 
       <div class="list">
@@ -35,7 +41,6 @@ const columns = computed(() => {
             :key="entry.i"
             class="faq-item"
             :class="{ active: open === entry.i }"
-            v-reveal="entry.i * 40"
           >
             <button class="faq-q" @click="toggle(entry.i)" :aria-expanded="open === entry.i">
               <span>{{ entry.item.q }}</span>
@@ -47,15 +52,21 @@ const columns = computed(() => {
           </div>
         </div>
       </div>
+
+      <div v-if="FAQ.length > SHORT" class="more">
+        <button type="button" class="btn btn-ghost" :aria-expanded="all" @click="all = !all">
+          {{ all ? 'Show fewer questions' : `Show all ${FAQ.length} questions` }}
+        </button>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.faq {
-  background: var(--surface-2);
-  border-block: 1px solid var(--line);
-  scroll-margin-top: 80px;
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
 }
 
 .list {

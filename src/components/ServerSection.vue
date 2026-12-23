@@ -1,69 +1,119 @@
 <script setup>
-import { LINKS } from '../data.js'
+import { LINKS, SERVER_POINTS } from '../data.js'
 import IconSvg from './IconSvg.vue'
-import SetupDemo from './SetupDemo.vue'
 </script>
 
 <template>
-  <section class="section server" id="server">
+  <section class="section section--rule server" id="server">
     <div class="container">
-      <div class="layout" v-reveal>
-        <div class="copy">
+      <div class="layout">
+        <div class="copy" v-reveal>
           <span class="eyebrow">Self-host</span>
-          <h2>Your server, one command</h2>
+          <h2>Run your own server.</h2>
           <p>
-            A single Go binary runs the whole server — chats, media, groups,
-            channels, bots, calls. Download the archive for your system, run
-            one script and open the address it prints: a setup wizard in your
-            browser asks where to keep data, and the server starts. From then on
-            you run it from the panel: accounts, content, storage and health on
-            one screen.
+            One download runs the whole server: chats, media, groups, channels,
+            bots and calls. Unpack it, run one script and open the address it
+            prints. A setup page in your browser asks where to keep your data,
+            and from then on you run everything from the admin panel.
           </p>
-          <a :href="LINKS.server" target="_blank" rel="noopener" class="btn btn-primary">
-            <IconSvg name="server" /> Server repository
-          </a>
+          <div class="cta">
+            <a href="#download" class="btn btn-primary"><IconSvg name="download" /> Download the server</a>
+            <a :href="LINKS.server" target="_blank" rel="noopener" class="btn btn-ghost">
+              <IconSvg name="github" /> Server on GitHub
+            </a>
+          </div>
         </div>
 
-        <SetupDemo />
+        <ul class="points">
+          <li v-for="(p, i) in SERVER_POINTS" :key="p.title" v-reveal="i * 30">
+            <span class="badge"><IconSvg :name="p.icon" /></span>
+            <strong>{{ p.title }}</strong>
+            <small>{{ p.text }}</small>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* Deliberately transparent -- the animated orbs and background icons behind
-   the page show through here. The neighbouring sections (the multi-server
-   panel above, the FAQ below) carry their own backgrounds and edges, so this
-   needs no border of its own to read as a separate section. */
-.server {
-  scroll-margin-top: 80px;
-}
-
 .layout {
   display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: 40px;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 64px;
   align-items: center;
 }
 
-
 .copy h2 {
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-  margin-bottom: 14px;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.045em;
+  margin-bottom: 20px;
 }
 
 .copy p {
-  color: var(--body);
+  font-size: 1.1rem;
   line-height: 1.75;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.points li {
+  padding: 26px 26px 24px;
+  background: var(--surface);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-icon);
+}
+
+.badge :deep(svg) { width: 20px; height: 20px; }
+
+.points strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.points small {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--body);
 }
 
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; gap: 44px; }
 }
 
-@media (max-width: 480px) {
-  .copy h2 { font-size: clamp(1.4rem, 7vw, 1.8rem); }
-  .copy p { font-size: 0.95rem; }
+@media (max-width: 520px) {
+  .points { grid-template-columns: 1fr; }
+  .points li { padding: 22px 20px; }
+  .cta .btn { width: 100%; }
 }
 </style>

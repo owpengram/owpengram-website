@@ -1,31 +1,47 @@
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { LINKS } from '../data.js'
 import IconSvg from './IconSvg.vue'
 
+const route = useRoute()
+const router = useRouter()
+
 const scrolled = ref(false)
 const open = ref(false)
-const active = ref('')
 const onScroll = () => (scrolled.value = window.scrollY > 16)
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
-// Order here must match the order of the sections on the page: the active item
-// is driven by an IntersectionObserver, so a mismatch makes the highlight jump
-// backwards as you scroll. #product is deliberately absent -- it sits directly
-// under #available and a visitor scrolls into it either way.
+// Few links on purpose. The home sections are hash links on '/', so they work
+// from /news too; the router scrolls once the section is on screen.
 const nav = [
-  { href: '#available', label: 'Features' },
-  { href: '#multiserver', label: 'Multi-server' },
-  { href: '#server', label: 'Self-host' },
-  { href: '#security', label: 'Security' },
-  // #download is deliberately absent: the Download button to the right of this
-  // row already points at it, and two Download controls in one bar is noise.
-  { href: '#compare', label: 'Compare' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#cloud', label: 'Cloud' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/#features', label: 'Features' },
+  { to: '/news', label: 'News' },
+  { to: '/#server', label: 'Self-host' },
+  { to: '/#faq', label: 'FAQ' },
 ]
+
+const isActive = (to) => (to === '/news' ? route.path.startsWith('/news') : false)
+
+/**
+ * The router ignores a click on the link to where you already are, so the
+ * second click on "FAQ" (after scrolling away) would do nothing. Scroll by
+ * hand in that case.
+ */
+function go(e, to) {
+  close()
+  if (router.resolve(to).fullPath !== route.fullPath) return
+  e.preventDefault()
+  const hash = to.includes('#') ? to.slice(to.indexOf('#')) : ''
+  const el = hash && document.querySelector(hash)
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' })
+  else window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
 const close = () => {
   open.value = false
   followOpen.value = false
@@ -46,7 +62,10 @@ const onDocClick = (e) => {
   if (followOpen.value && follow.value && !follow.value.contains(e.target)) followOpen.value = false
 }
 const onKey = (e) => {
-  if (e.key === 'Escape') followOpen.value = false
+  if (e.key === 'Escape') {
+    followOpen.value = false
+    open.value = false
+  }
 }
 onMounted(() => {
   document.addEventListener('click', onDocClick)
@@ -65,46 +84,34 @@ watch(open, (v) => {
   document.body.classList.toggle('nav-open', v)
 })
 
-let observer = null
+// Leaving a page closes the sheet.
+watch(() => route.fullPath, close)
 
-function initObserver() {
-  const ids = nav.map(l => l.href.slice(1))
-  const els = ids.map(id => document.getElementById(id)).filter(Boolean)
-  if (!els.length) return
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          active.value = '#' + entry.target.id
-        }
-      }
-    },
-    { threshold: 0.3, rootMargin: '0px 0px -30% 0px' }
-  )
-  els.forEach(el => observer.observe(el))
-}
-
-onMounted(initObserver)
-onUnmounted(() => observer?.disconnect())
+const solid = computed(() => scrolled.value || route.path !== '/')
 </script>
 
 <template>
-  <header class="nav" :class="{ 'nav--solid': scrolled, 'menu-open': open }">
+  <header class="nav" :class="{ 'nav--solid': solid, 'menu-open': open }">
     <div class="container nav-inner">
-      <a href="#top" class="brand" @click="close">
-        <img src="/logo.png" alt="OwpenGram" />
+      <RouterLink to="/" class="brand" @click="go($event, '/')">
+        <img src="/logo.png" alt="" width="32" height="32" />
         <span>OwpenGram</span>
-      </a>
+      </RouterLink>
 
-      <nav class="links" :class="{ open }">
-        <a v-for="l in nav" :key="l.href" :href="l.href" :class="{ active: active === l.href }" @click="close">{{ l.label }}</a>
+      <nav class="links" :class="{ open }" aria-label="Main">
+        <RouterLink
+          v-for="l in nav"
+          :key="l.to"
+          :to="l.to"
+          :class="{ active: isActive(l.to) }"
+          @click="go($event, l.to)"
+        >{{ l.label }}</RouterLink>
         <div class="mobile-dl">
           <strong>Download</strong>
-          <a href="#download" @click="close"><IconSvg name="desktop" /> Desktop</a>
-          <a href="#download" @click="close"><IconSvg name="phone" /> Android &amp; iPhone</a>
+          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="desktop" /> Windows, macOS &amp; Linux</RouterLink>
+          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="phone" /> Android &amp; iPhone</RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
-          <a href="#download" @click="close"><IconSvg name="server" /> Server</a>
+          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="server" /> Server</RouterLink>
         </div>
         <div class="follow" ref="follow">
           <strong class="follow-title">Follow</strong>
@@ -138,8 +145,8 @@ onUnmounted(() => observer?.disconnect())
       </nav>
 
       <div class="actions">
-        <a href="#download" class="btn btn-primary nav-cta" @click="close">Download</a>
-        <button class="burger" :class="{ open }" @click="open = !open" aria-label="Menu">
+        <RouterLink to="/#download" class="btn btn-primary nav-cta" @click="go($event, '/#download')">Download</RouterLink>
+        <button class="burger" :class="{ open }" @click="open = !open" :aria-expanded="open" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -187,26 +194,21 @@ onUnmounted(() => observer?.disconnect())
 .links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 30px;
   margin-left: auto;
-}
-
-@media (max-width: 1240px) {
-  .links { gap: 14px; }
-  .links a { font-size: 0.84rem; }
+  margin-right: 8px;
 }
 
 .links a {
   color: var(--body);
   font-weight: 600;
   font-size: 0.9rem;
-  /* Nine items now: a wrapped "Multi-server" turned the bar two rows tall. */
   white-space: nowrap;
   transition: color 0.15s ease;
 }
 
-.links a:hover { color: var(--accent); }
-.links a.active { color: var(--accent); }
+.links a:hover { color: var(--ink); }
+.links a.active { color: var(--ink); }
 
 .follow { position: relative; }
 
@@ -219,7 +221,7 @@ onUnmounted(() => observer?.disconnect())
   height: 38px;
   padding: 0 12px 0 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -294,8 +296,7 @@ onUnmounted(() => observer?.disconnect())
 
 .nav-cta {
   padding: 10px 18px;
-  font-size: 0.86rem;
-  border-radius: 10px;
+  font-size: 0.88rem;
 }
 
 .mobile-dl { display: none; }
@@ -327,7 +328,7 @@ onUnmounted(() => observer?.disconnect())
    The collapsed nav is a full-height sheet, not a dropdown: a partial panel
    let the page show through under it, which is what made the old one look
    unfinished. Everything below is scoped to the collapsed layout only. */
-@media (max-width: 1100px) {
+@media (max-width: 860px) {
   .nav-inner { min-width: 0; }
 
   .burger { display: block; }
@@ -492,7 +493,7 @@ onUnmounted(() => observer?.disconnect())
 
 /* Tablets get the same sheet, but a full-width one would stretch six links
    across 1000px. Centre the content instead of padding it out. */
-@media (min-width: 640px) and (max-width: 1100px) {
+@media (min-width: 640px) and (max-width: 860px) {
   .links {
     padding-left: max(20px, calc((100% - 620px) / 2));
     padding-right: max(20px, calc((100% - 620px) / 2));

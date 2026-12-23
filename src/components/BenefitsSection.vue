@@ -29,7 +29,7 @@ import SetupDemo from './SetupDemo.vue'
         </div>
 
         <div class="visual" v-reveal="80">
-          <div v-if="b.visual.phones" class="phones">
+          <div v-if="b.visual.phones" class="phones" :class="{ solo: b.visual.phones.length === 1 }">
             <PhoneFrame v-for="ph in b.visual.phones" :key="ph.src" :src="ph.src" :video="ph.video" :alt="ph.alt" />
           </div>
 
@@ -128,6 +128,9 @@ h2 {
 }
 
 .phones > :nth-child(2) { transform: translateY(48px); }
+
+/* One phone on its own: centred, the width of one column. */
+.phones.solo { grid-template-columns: minmax(0, 266px); justify-content: center; }
 
 .combo {
   position: relative;

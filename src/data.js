@@ -512,7 +512,6 @@ export const BENEFITS = [
     visual: {
       phones: [
         { src: '/shots/phone-email.webp', video: '/loops/email-signup.mp4', alt: 'Signing up with only an email address, then the new profile with an anonymous +0 number' },
-        { src: '/shots/phone-profile.webp', alt: 'A profile with an anonymous +0 number' },
       ],
     },
   },
@@ -524,7 +523,6 @@ export const BENEFITS = [
     note: 'Premium on our public server.',
     visual: {
       phones: [
-        { src: '/shots/phone-ai-draft.webp', alt: 'A quick, messy draft in a chat' },
         { src: '/shots/phone-ai-editor.webp', video: '/loops/ai-editor.mp4', alt: 'AI Editor rewriting the messy draft in a formal style, then the result in the message box' },
       ],
     },

@@ -109,7 +109,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
         <div class="mobile-dl">
           <strong>Download</strong>
           <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="desktop" /> Windows, macOS &amp; Linux</RouterLink>
-          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="phone" /> Android &amp; iPhone</RouterLink>
+          <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="phone" /> Android &amp; iOS</RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
           <RouterLink to="/#download" @click="go($event, '/#download')"><IconSvg name="server" /> Server</RouterLink>
         </div>

@@ -13,7 +13,7 @@ const cards = [
   {
     icon: 'phone',
     title: 'Mobile client',
-    text: 'Android 6.0+ APK, iPhone IPA',
+    text: 'Android 6.0+ APK, iOS IPA',
     href: '#download',
     cta: 'Download',
   },
@@ -43,7 +43,7 @@ const cards = [
               <IconSvg name="desktop" /> Desktop
             </a>
             <a href="#download" class="btn btn-primary">
-              <IconSvg name="phone" /> Android &amp; iPhone
+              <IconSvg name="phone" /> Android &amp; iOS
             </a>
             <a :href="LINKS.org" target="_blank" rel="noopener" class="btn btn-dark">
               <IconSvg name="github" /> GitHub

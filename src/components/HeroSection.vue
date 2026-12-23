@@ -50,7 +50,7 @@ const latest = STORIES[0]
         />
       </div>
       <div class="phone-wrap">
-        <PhoneFrame src="/shots/phone-chats.webp" alt="OwpenGram on iPhone: the chat list" eager />
+        <PhoneFrame src="/shots/phone-chats.webp" alt="OwpenGram on iOS: the chat list" eager />
       </div>
     </div>
   </section>

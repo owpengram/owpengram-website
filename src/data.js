@@ -86,7 +86,7 @@ export const SCREENSHOTS = {
 export const FAQ = [
   {
     q: 'What is OwpenGram?',
-    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android, iPhone and web clients. The name is Own + Open + Gram.',
+    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android, iOS and web clients. The name is Own + Open + Gram.',
   },
   {
     q: 'Can I try it without setting up a server?',
@@ -94,7 +94,7 @@ export const FAQ = [
   },
   {
     q: 'What platforms are supported?',
-    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iPhone (iOS 15+), and a web client that runs in any browser (ours is at web.owpengram.org). The iPhone app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Windows the download is an installer that needs no administrator rights. On Linux there is a .deb package for Ubuntu and Debian, an .rpm for Fedora and RHEL (Rocky, AlmaLinux), and a .tar.gz with a per-user installer for any other recent distribution. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
+    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iOS 15+, and a web client that runs in any browser (ours is at web.owpengram.org). The iOS app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Windows the download is an installer that needs no administrator rights. On Linux there is a .deb package for Ubuntu and Debian, an .rpm for Fedora and RHEL (Rocky, AlmaLinux), and a .tar.gz with a per-user installer for any other recent distribution. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
   },
   {
     q: 'Do I need a phone number to sign up?',
@@ -143,7 +143,7 @@ export const SHOWCASE = [
     id: 'messaging',
     eyebrow: 'Product',
     title: 'Everything a modern messenger does',
-    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, macOS, Linux, Android, iPhone and the web.',
+    text: 'Private chats, groups, supergroups, channels and forum topics — with media, replies, reactions, folders, bots and translation. Voice and video calls too, one-to-one or group, with screen sharing and live streams. The same app on Windows, macOS, Linux, Android, iOS and the web.',
     pairs: [
       { desktop: 'webChat' },
       { desktop: 'desktopCall' },
@@ -414,11 +414,11 @@ export const DOWNLOADS = [
     files: [
       { asset: 'OwpenGram.apk', label: 'Android', icon: 'android', size: 79_716_954 },
       // A file can live in another repository than its tile's.
-      { asset: 'OwpenGram.ipa', label: 'iPhone', icon: 'apple', size: 98_680_525, repo: 'owpengram-ios' },
+      { asset: 'OwpenGram.ipa', label: 'iOS', icon: 'apple', size: 98_680_525, repo: 'owpengram-ios' },
     ],
     // Under the buttons: the IPA is not installed by tapping it.
     note: {
-      text: 'iPhone, iOS 15 or newer: install the IPA with Sideloadly or AltStore using your own Apple ID.',
+      text: 'iOS 15 or newer: install the IPA with Sideloadly or AltStore using your own Apple ID.',
       link: { href: LINKS.iosInstall, label: 'How to install' },
     },
   },
@@ -486,7 +486,7 @@ export const PLATFORMS = [
   { icon: 'apple', label: 'macOS' },
   { icon: 'linux', label: 'Linux' },
   { icon: 'android', label: 'Android' },
-  { icon: 'phone', label: 'iPhone' },
+  { icon: 'phone', label: 'iOS' },
   { icon: 'globe', label: 'Web' },
 ]
 
@@ -536,7 +536,7 @@ export const BENEFITS = [
     id: 'devices',
     eyebrow: 'Every device',
     title: 'On every screen you own.',
-    text: 'Windows, macOS, Linux, Android, iPhone and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
+    text: 'Windows, macOS, Linux, Android, iOS and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
     platforms: true,
     visual: {
       window: { src: '/shots/desktop-themes.webp', alt: 'OwpenGram on a computer with a warm yellow chat theme and the theme picker open' },

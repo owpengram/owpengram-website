@@ -77,7 +77,7 @@ export default {
         { icon: 'apple', label: 'macOS', text: 'One app for Apple Silicon and Intel. It now updates itself.' },
         { icon: 'linux', label: 'Linux', text: '.deb for Ubuntu and Debian, and new: .rpm for Fedora and RHEL.' },
         { icon: 'android', label: 'Android', text: 'Android 6.0 or newer.' },
-        { icon: 'phone', label: 'iPhone', text: 'iOS 15 or newer. Install the IPA with Sideloadly or AltStore.' },
+        { icon: 'phone', label: 'iOS', text: 'iOS 15 or newer. Install the IPA with Sideloadly or AltStore.' },
         { icon: 'globe', label: 'Web', text: 'Nothing to install: web.owpengram.org.' },
         { icon: 'server', label: 'Your own server', text: 'One download, runs at home. Updates from the admin panel.' },
       ],
@@ -97,7 +97,7 @@ export default {
         { label: 'Server release notes', href: 'https://github.com/owpengram/owpengram-server/releases/tag/O11' },
         { label: 'Desktop release notes', href: 'https://github.com/owpengram/owpengram-desktop-client/releases/tag/O11' },
         { label: 'Android release notes', href: 'https://github.com/owpengram/owpengram-android-client/releases/tag/O11' },
-        { label: 'iPhone release notes', href: 'https://github.com/owpengram/owpengram-ios/releases/tag/O11' },
+        { label: 'iOS release notes', href: 'https://github.com/owpengram/owpengram-ios/releases/tag/O11' },
       ],
     },
     {

@@ -1,18 +1,18 @@
 export default {
   slug: 'o10-1',
-  title: 'O10.1: OwpenGram for Mac and iPhone',
+  title: 'O10.1: OwpenGram for Mac and iOS',
   date: '2026-12-07',
   tag: 'Release',
   summary:
-    'The first OwpenGram for Mac and the first OwpenGram for iPhone: Telegram, our public server and your own servers in one app.',
+    'The first OwpenGram for Mac and the first OwpenGram for iOS: Telegram, our public server and your own servers in one app.',
   cover: {
     image: '/news/o10-1-cover.jpg',
-    alt: 'OwpenGram O10.1: now on iPhone',
+    alt: 'OwpenGram O10.1: now on iOS',
   },
   body: [
     {
       type: 'lead',
-      text: 'OwpenGram came to two new screens. The Mac app arrived with Desktop O10.1 on 2 December, and the iPhone app with Server O10.1 on 7 December.',
+      text: 'OwpenGram came to two new screens. The Mac app arrived with Desktop O10.1 on 2 December, and the iOS app with Server O10.1 on 7 December.',
     },
     {
       type: 'features',
@@ -22,7 +22,7 @@ export default {
           text: 'One app for both Apple Silicon and Intel Macs. It is not notarized yet, so the first time you open it, right-click the app and choose Open.',
         },
         {
-          title: 'OwpenGram for iPhone',
+          title: 'OwpenGram for iOS',
           text: 'Telegram, our public server and your own servers in one app, each account tied to its server.',
         },
         {
@@ -45,7 +45,7 @@ export default {
     },
     {
       type: 'note',
-      text: 'To install on iPhone, open OwpenGram.ipa in Sideloadly or AltStore and install it with your Apple ID.',
+      text: 'To install on iOS, open OwpenGram.ipa in Sideloadly or AltStore and install it with your Apple ID.',
     },
     {
       type: 'small',

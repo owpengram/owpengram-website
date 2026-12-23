@@ -15,7 +15,7 @@ const routes = [
     meta: {
       title: 'OwpenGram: your messenger, your server, your rules',
       description:
-        'OwpenGram is a free, open-source messenger for Windows, macOS, Linux, Android, iPhone and the web. Use our public server or run your own. Not affiliated with Telegram.',
+        'OwpenGram is a free, open-source messenger for Windows, macOS, Linux, Android, iOS and the web. Use our public server or run your own. Not affiliated with Telegram.',
     },
   },
   {

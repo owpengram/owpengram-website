@@ -14,6 +14,11 @@ export const PAGE_META = {
     description:
       'Every OwpenGram app and the server, with file sizes, SHA-256 checksums, system requirements and short install notes. Free and open source.',
   },
+  '/get-started': {
+    title: 'How to sign in on your phone | OwpenGram',
+    description:
+      'Install OwpenGram on Android or iOS, choose a server and sign up with just your email, step by step. Plus what to do if the code does not arrive or the app keeps connecting.',
+  },
   '/premium': {
     title: 'OwpenGram Premium, paid in Stars | OwpenGram',
     description:

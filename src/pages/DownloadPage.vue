@@ -47,6 +47,10 @@ const jumps = [
         lists its SHA-256 so you can check what you got.
       </p>
       <SmartDownload />
+      <RouterLink to="/get-started" class="guide-link">
+        <IconSvg name="phone" />
+        <span>New to OwpenGram? <strong>How to install it on your phone and sign in</strong>, step by step</span>
+      </RouterLink>
       <nav class="jumps" aria-label="Platforms">
         <a v-for="j in jumps" :key="j.id" :href="`#${j.id}`" :class="{ mine: j.id === mine }">
           <IconSvg :name="j.icon" /> {{ j.title }}
@@ -91,7 +95,10 @@ const jumps = [
               </template>
             </li>
           </ol>
-          <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener" class="link-arrow">{{ p.link.label }}</a>
+          <div v-if="p.link || p.guide" class="step-links">
+            <RouterLink v-if="p.guide" to="/get-started" class="link-arrow">How to sign in</RouterLink>
+            <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener" class="link-arrow">{{ p.link.label }}</a>
+          </div>
         </aside>
       </section>
 
@@ -202,6 +209,33 @@ h1 {
 }
 
 .lead strong { color: var(--ink); }
+
+.guide-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 26px auto 0;
+  padding: 10px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--body);
+  font-size: 0.92rem;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.guide-link:hover { border-color: color-mix(in srgb, var(--accent) 65%, var(--line)); }
+.guide-link strong { color: var(--ink); }
+.guide-link :deep(svg) { width: 18px; height: 18px; flex: none; color: var(--accent-icon); }
+
+.step-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
 
 .jumps {
   display: flex;
@@ -387,6 +421,7 @@ h1 {
 
 @media (max-width: 600px) {
   .download-page { padding: 112px 0 80px; }
+  .guide-link { border-radius: var(--radius-sm); }
   .plat { padding: 22px 20px; }
   .plat-head h2 { font-size: 1.3rem; }
 }

@@ -27,6 +27,7 @@ To build from source instead: clone the repository and run `owpengram-server.sh`
 ## Pages
 
 - Downloads with sizes, SHA-256 checksums, requirements and install notes: https://owpengram.org/download
+- How to install the app on a phone and sign in, step by step: https://owpengram.org/get-started
 - Running your own server, and the list of public servers: https://owpengram.org/server
 - Premium, Stars and what is free: https://owpengram.org/premium
 - News and release notes: https://owpengram.org/news

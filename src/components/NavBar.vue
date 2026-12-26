@@ -21,6 +21,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 // on screen.
 const nav = [
   { to: '/#features', label: 'Features' },
+  { to: '/get-started', label: 'Get started' },
   { to: '/premium', label: 'Premium' },
   { to: '/server', label: 'Self-host' },
   { to: '/news', label: 'News' },
@@ -326,6 +327,13 @@ const solid = computed(() => scrolled.value || route.path !== '/')
 .burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .burger.open span:nth-child(2) { opacity: 0; }
 .burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Just above the collapse point six links, Follow and Download share one
+   row; tighter spacing keeps the Download button on screen. */
+@media (min-width: 861px) and (max-width: 960px) {
+  .links { gap: 16px; }
+  .links a { font-size: 0.86rem; }
+}
 
 /* ── mobile ───────────────────────────────────────────────────────────────
    The collapsed nav is a full-height sheet, not a dropdown: a partial panel

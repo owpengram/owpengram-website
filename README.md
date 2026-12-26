@@ -32,7 +32,7 @@ npm run deploy       # builds dist/ and uploads it
 
 - `index.html` — document head, meta/OG tags, favicon.
 - `src/main.js` — app bootstrap + tiny scroll-reveal directive.
-- `src/router.js` — routes (`/`, `/download`, `/premium`, `/server`, `/privacy`,
+- `src/router.js` — routes (`/`, `/download`, `/get-started`, `/premium`, `/server`, `/privacy`,
   `/news`, `/news/:slug`), scrolling and per-page titles.
 - `src/pageMeta.js` — title and description per page; the build also writes
   `dist/<page>.html` with them so link previews show the right card.

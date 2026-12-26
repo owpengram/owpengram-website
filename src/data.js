@@ -326,6 +326,8 @@ export const DOWNLOAD_PLATFORMS = [
       'Android asks whether your browser may install apps: tap Settings, turn on “Allow from this source”, go back and tap Install.',
       'Open OwpenGram, pick a server and sign in.',
     ],
+    // Adds a link to /get-started under the install steps.
+    guide: true,
   },
   {
     id: 'ios',
@@ -348,6 +350,7 @@ export const DOWNLOAD_PLATFORMS = [
       'With a free Apple ID the app has to be signed again every 7 days. AltStore can do that for you in the background.',
     ],
     link: { href: LINKS.iosInstall, label: 'Full guide on GitHub' },
+    guide: true,
   },
 ]
 

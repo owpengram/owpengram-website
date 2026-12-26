@@ -351,6 +351,9 @@ h1 {
   margin: 0 0 14px;
   padding-left: 20px;
   display: grid;
+  /* minmax(0, ...): a long command scrolls inside its own box instead of
+     widening the list (and the page, at 320 px). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   font-size: 0.92rem;
   line-height: 1.55;

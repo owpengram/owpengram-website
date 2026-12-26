@@ -83,7 +83,12 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
 
 .compare { scroll-margin-top: 80px; }
 
+/* position: relative makes the scroller the containing block of the
+   visually-hidden Yes/No/Partly spans in the cells. Without it they are
+   positioned against the section instead, escape the scroller's clipping
+   once the reveal transform is gone, and widen the whole page on phones. */
 .scroller {
+  position: relative;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);

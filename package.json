@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "check:overflow": "node scripts/check-overflow.mjs",
     "deploy": "vite build && npx -y wrangler@4 deploy"
   },
   "dependencies": {

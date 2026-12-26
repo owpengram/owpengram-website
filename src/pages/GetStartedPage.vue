@@ -223,7 +223,9 @@ const jumps = [
             </li>
             <li>
               <strong>You see Your phone number:</strong> the server uses phone numbers. Choose your
-              country, type the number and tap the arrow. Then type the code on the next screen.
+              country, type the number, tap the arrow and confirm it with Yes. If the app asks for
+              access to calls, you can say no. Then type the code on the screen “Check your
+              OwpenGram messages”.
             </li>
             <li>
               <strong>A brand-new server is in test mode.</strong> It sends no code at all: every

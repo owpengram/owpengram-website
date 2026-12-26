@@ -21,7 +21,8 @@ const SHOTS = {
 const jumps = [
   { href: '#install', icon: 'download', label: 'Install' },
   { href: '#server', icon: 'server', label: 'Choose a server' },
-  { href: '#sign-up', icon: 'mail', label: 'Sign up' },
+  { href: '#own-server', icon: 'unlock', label: 'Your own server' },
+  { href: '#sign-up', icon: 'mail', label: 'Sign in' },
   { href: '#accounts', icon: 'network', label: 'More accounts' },
   { href: '#problems', icon: 'help', label: 'Problems' },
 ]
@@ -34,8 +35,8 @@ const jumps = [
         <span class="eyebrow">Get started</span>
         <h1>Sign in on your phone, <span class="grad-text">step by step</span></h1>
         <p class="lead">
-          Install the app, pick a server, type your email. That’s it: no phone number, no SIM card,
-          nothing to set up. It takes about two minutes.
+          Install the app, pick a server, sign in. Use our free server, or connect to your own or a
+          friend’s. It takes about two minutes.
         </p>
         <nav class="jumps" aria-label="On this page">
           <a v-for="j in jumps" :key="j.href" :href="j.href"><IconSvg :name="j.icon" /> {{ j.label }}</a>
@@ -117,39 +118,60 @@ const jumps = [
             <span class="num">2</span>
             <div>
               <h2>Choose a server</h2>
-              <p>A server is where your account lives. Ours is free and open to everyone.</p>
+              <p>A server is where your account lives: ours, or your own.</p>
             </div>
           </div>
           <ol class="big">
             <li>Open OwpenGram and tap <strong>Start Messaging</strong>.</li>
-            <li>You see <strong>Choose a server</strong>. Tap <strong>Join</strong> next to <strong>OwpenGram</strong>: that is our public server.</li>
-            <li>A green <strong>Online</strong> under a server means it is up and your phone can reach it.</li>
+            <li>You see <strong>Choose a server</strong>. Now pick one of the two ways below.</li>
           </ol>
 
-          <div class="card own">
-            <h3><IconSvg name="server" /> Joining someone else’s server?</h3>
-            <p>
-              A family, a team or a community may run their own OwpenGram server. Ask its owner for the
-              link or the address, then use one of these:
-            </p>
-            <ul>
-              <li>
-                <strong>With a link or QR code.</strong> Open the link the owner sent you, or scan their
-                QR code, and tap <strong>Add to OwpenGram</strong>. The app opens with the server
-                already filled in. Tap <strong>Save</strong>, then <strong>Join</strong> next to it.
-              </li>
-              <li>
-                <strong>By address.</strong> On <strong>Choose a server</strong>, tap
-                <strong>Add a server</strong> and type the address the owner gave you, for example
-                <code>chat.example.com:2398</code>. The server’s name and picture fill in by themselves.
-                Tap <strong>Save Server</strong> (on iOS, <strong>Done</strong>), then <strong>Join</strong>.
-              </li>
-            </ul>
-            <p class="small">
-              Running a server yourself? In your admin panel, <strong>Share</strong> gives you that link
-              and QR code for your people. <strong>Connect</strong> opens the same
-              <code>owpg://</code> link straight away, on the computer where the panel is open.
-            </p>
+          <div class="options">
+            <div class="card option">
+              <span class="option-tag">Option A</span>
+              <h3><IconSvg name="globe" /> Use the OwpenGram server</h3>
+              <p>
+                Our free public server, open to everyone. Tap <strong>Join</strong> next to
+                <strong>OwpenGram</strong>. A green <strong>Online</strong> under it means your phone
+                can reach it.
+              </p>
+              <p class="small">Then sign up with your email in step 3.</p>
+            </div>
+
+            <div id="own-server" class="card option">
+              <span class="option-tag">Option B</span>
+              <h3><IconSvg name="server" /> Connect to your own (or a friend’s) server</h3>
+              <p>
+                Your family, team or community runs its own OwpenGram server? Or you run one yourself?
+                Add it to the app in one of two ways:
+              </p>
+              <ul>
+                <li>
+                  <strong>With a link or QR code.</strong> The server’s owner presses
+                  <strong>Share</strong> in the admin panel and sends you the link, or shows you the QR
+                  code. Open the link on your phone, or scan the code, and tap
+                  <strong>Add to OwpenGram</strong>. The app opens the new server with the address
+                  already filled in. Tap <strong>Save</strong>.
+                </li>
+                <li>
+                  <strong>By address.</strong> On <strong>Choose a server</strong>, tap
+                  <strong>Add a server</strong>. Type the address and port, for example
+                  <code>chat.example.com:2398</code> or <code>192.168.1.20:2398</code> (on iOS there are
+                  two fields, <strong>Host</strong> and <strong>Port</strong>). The server’s name and
+                  picture fill in by themselves when it answers. Tap <strong>Save Server</strong> (on
+                  iOS, <strong>Done</strong>).
+                </li>
+              </ul>
+              <p>
+                The server now shows up under <strong>Custom servers</strong>. Tap
+                <strong>Join</strong> next to it, then sign in as its owner set up (step 3).
+              </p>
+              <p class="small">
+                It’s your server and you’re at the computer with the admin panel open?
+                <strong>Connect</strong>, next to <strong>Share</strong>, opens the same link
+                right there, in the OwpenGram app on that computer.
+              </p>
+            </div>
           </div>
         </div>
         <div class="step-shots">
@@ -170,10 +192,13 @@ const jumps = [
           <div class="step-head">
             <span class="num">3</span>
             <div>
-              <h2>Sign up with your email</h2>
-              <p>No phone number needed. Nobody can find you by your number, because you never give one.</p>
+              <h2>Sign in</h2>
+              <p>What you see after <strong>Join</strong> depends on the server.</p>
             </div>
           </div>
+
+          <h3 class="path"><IconSvg name="mail" /> On the OwpenGram server: your email</h3>
+          <p class="path-lead">No phone number needed. Nobody can find you by your number, because you never give one.</p>
           <ol class="big">
             <li>On <strong>Choose a login email</strong>, type your email address and tap the <strong>arrow</strong>.</li>
             <li>Open your email. You get a short code. Type it on the <strong>Check Your Email</strong> screen.</li>
@@ -184,10 +209,40 @@ const jumps = [
             Skip <strong>Log in with phone number instead</strong>: it is only for old accounts made
             before email sign-up existed.
           </p>
-          <p class="note">
-            Other servers choose their own way to sign in. If a server asks for something else, its
-            owner can tell you what to use.
+
+          <h3 id="own-server-sign-in" class="path"><IconSvg name="server" /> On your own server: ask its owner</h3>
+          <p class="path-lead">
+            Each server picks its own way to sign in, so ask the owner which one theirs uses.
           </p>
+          <ul class="paths">
+            <li>
+              <strong>You see Choose a login email:</strong> the server uses email. Sign in just like
+              on ours, above. The code comes from the server’s own mail address.
+            </li>
+            <li>
+              <strong>You see Your phone number:</strong> the server uses phone numbers. Choose your
+              country, type the number and tap the arrow. Then type the code on the next screen.
+            </li>
+            <li>
+              <strong>A brand-new server is in test mode.</strong> It sends no code at all: every
+              number works, and the code is always <code>12345</code>, unless the owner set another
+              one. You don’t need your real number, but pick one nobody else will use: whoever types
+              the same number gets into the same account.
+            </li>
+          </ul>
+
+          <div class="card owner-warn">
+            <h3><IconSvg name="shield" /> Running the server? Do this before you invite people</h3>
+            <p>
+              In test mode <strong>anyone</strong> can sign in to <strong>any</strong> number with the
+              test code, and that includes your account and everyone else’s. Open the admin panel, go
+              to <strong>Settings</strong> → <strong>Sign-in method</strong>, and choose
+              <strong>Email</strong> (it needs a mail server) or <strong>Phone number</strong> with
+              <strong>SMS gateway</strong>. The first-run setup asks the same at its
+              <strong>Sign-in</strong> step. If you keep test mode for now, at least change the
+              <strong>Test code</strong> and share it only with your people.
+            </p>
+          </div>
         </div>
         <div class="step-shots">
           <PhoneFrame v-bind="SHOTS.email" />
@@ -244,6 +299,15 @@ const jumps = [
               <li>Give it a minute, then look in <strong>Spam</strong> or <strong>Junk</strong>, and in Promotions if you use Gmail.</li>
               <li>On our server the code comes from <strong>noreply@owpengram.org</strong>. Mark it as “not spam” so the next one lands in your inbox.</li>
               <li>Check the address for a typo. Go back, fix it and tap the arrow again.</li>
+            </ul>
+          </article>
+
+          <article class="card prob">
+            <h3><IconSvg name="server" /> I’m on my own server and no code arrives</h3>
+            <ul>
+              <li>Ask the server’s owner which sign-in method it uses: email, or phone numbers.</li>
+              <li>A new server in test mode sends no code at all. Type <code>12345</code>, or the test code the owner gave you.</li>
+              <li>Email codes need the owner to set up a mail server. Phone codes by SMS need an SMS gateway. If one of them isn’t set up, codes can’t leave the server: the owner has to fix it in the admin panel, under <strong>Settings</strong> → <strong>Sign-in method</strong>.</li>
             </ul>
           </article>
 
@@ -494,10 +558,7 @@ code {
 
 .aside :deep(svg) { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--accent-icon); }
 
-/* ── own server ───────────────────────────────────────────────────────── */
-.own { padding: 24px 26px; }
-
-.own h3,
+/* ── cards ────────────────────────────────────────────────────────────── */
 .mini h3,
 .prob h3 {
   display: flex;
@@ -507,11 +568,9 @@ code {
   margin: 0 0 12px;
 }
 
-.own h3 :deep(svg),
 .mini h3 :deep(svg),
 .prob h3 :deep(svg) { width: 20px; height: 20px; flex: none; color: var(--accent-icon); }
 
-.own ul,
 .prob ul {
   display: grid;
   gap: 10px;
@@ -521,8 +580,81 @@ code {
   line-height: 1.6;
 }
 
-.own .small { margin: 0; font-size: 0.9rem; color: var(--muted); }
-.own .small strong { color: var(--body); }
+/* Two equal ways at step 2: our server, or your own. */
+.options {
+  display: grid;
+  gap: 16px;
+}
+
+.option {
+  position: relative;
+  padding: 24px 26px;
+  scroll-margin-top: 92px;
+}
+
+.option-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-icon);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.option h3,
+.owner-warn h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  margin: 0 0 10px;
+}
+
+.option h3 :deep(svg),
+.owner-warn h3 :deep(svg) { width: 20px; height: 20px; flex: none; color: var(--accent-icon); }
+
+.option p { font-size: 0.98rem; line-height: 1.6; }
+.option p:last-child { margin-bottom: 0; }
+.option .small { font-size: 0.9rem; color: var(--muted); }
+.option .small strong { color: var(--body); }
+
+.option ul,
+.paths {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 6px;
+  font-size: 1.2rem;
+  scroll-margin-top: 92px;
+}
+
+.path :deep(svg) { width: 20px; height: 20px; flex: none; color: var(--accent-icon); }
+
+.path-lead { margin-bottom: 14px; }
+
+.note + .path { margin-top: 34px; }
+
+.owner-warn {
+  margin-top: 22px;
+  padding: 24px 26px;
+  border-color: color-mix(in srgb, #ffb547 45%, var(--line));
+}
+
+.owner-warn h3 :deep(svg) { color: #ffb547; }
+.owner-warn p { margin: 0; font-size: 0.97rem; line-height: 1.6; }
 
 /* A screen we have no capture of yet: same shape as a phone, says what goes there. */
 .shot-todo {
@@ -601,7 +733,7 @@ code {
   .step { padding: 64px 0; }
   .num { width: 40px; height: 40px; font-size: 1.1rem; }
   .step-head { gap: 14px; }
-  .os, .own, .mini, .prob { padding: 22px 20px; }
+  .os, .mini, .prob, .option, .owner-warn { padding: 22px 20px; }
   .two { grid-template-columns: 1fr; }
   .step-shots { gap: 12px; }
   .step-shots > :nth-child(2) { transform: translateY(24px); }

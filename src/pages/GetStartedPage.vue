@@ -13,9 +13,10 @@ import PhoneFrame from '../components/PhoneFrame.vue'
 const SHOTS = {
   intro: { src: '/shots/login-android-intro.webp', alt: 'The first screen of the app, with the Start Messaging button' },
   picker: { src: '/shots/login-android-picker.webp', alt: 'Choose a server: OwpenGram and Telegram, both Online, each with a Join button, and Add a server below' },
-  addServer: { src: '', alt: 'The New Server form with the address filled in', needs: 'The “New Server” form with an address filled in' },
+  addServer: { src: '/shots/login-android-newserver.webp', alt: 'New Server: the address chat.example.com:2398 typed in, and the server’s name, description and picture filled in by themselves' },
   email: { src: '/shots/login-android-email.webp', alt: 'Choose a login email: the email field and the arrow button' },
-  code: { src: '', alt: 'Check Your Email: the field for the code', needs: 'The “Check Your Email” screen, waiting for the code' },
+  code: { src: '/shots/login-android-checkemail.webp', alt: 'Check Your Email: the boxes for the code sent to your email address' },
+  phone: { src: '/shots/login-android-phone.webp', alt: 'Your phone number: the country and a made-up test number typed in, with the arrow button' },
 }
 
 const jumps = [
@@ -214,6 +215,7 @@ const jumps = [
           <p class="path-lead">
             Each server picks its own way to sign in, so ask the owner which one theirs uses.
           </p>
+          <div class="paths-shot">
           <ul class="paths">
             <li>
               <strong>You see Choose a login email:</strong> the server uses email. Sign in just like
@@ -230,6 +232,8 @@ const jumps = [
               the same number gets into the same account.
             </li>
           </ul>
+          <PhoneFrame v-bind="SHOTS.phone" />
+          </div>
 
           <div class="card owner-warn">
             <h3><IconSvg name="shield" /> Running the server? Do this before you invite people</h3>
@@ -645,6 +649,17 @@ code {
 
 .path-lead { margin-bottom: 14px; }
 
+/* The own-server sign-in list, with the phone-number screen beside it. */
+.paths-shot {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.paths-shot .paths { margin-bottom: 0; }
+
 .note + .path { margin-top: 34px; }
 
 .owner-warn {
@@ -737,5 +752,7 @@ code {
   .two { grid-template-columns: 1fr; }
   .step-shots { gap: 12px; }
   .step-shots > :nth-child(2) { transform: translateY(24px); }
+  .paths-shot { grid-template-columns: 1fr; gap: 20px; }
+  .paths-shot > :last-child { width: 200px; justify-self: center; }
 }
 </style>

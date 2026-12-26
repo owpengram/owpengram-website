@@ -189,7 +189,7 @@ const year = new Date().getFullYear()
 .pitch.small {
   margin-top: 8px;
   font-size: 0.84rem;
-  opacity: 0.75;
+  color: var(--panel-muted);
 }
 
 .foot-cols {
@@ -281,8 +281,7 @@ const year = new Date().getFullYear()
   margin: 14px 0 0;
   font-size: 0.76rem;
   line-height: 1.65;
-  color: var(--panel-body);
-  opacity: 0.6;
+  color: var(--panel-muted);
   max-width: 90ch;
 }
 

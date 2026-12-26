@@ -36,7 +36,11 @@
   --accent-bright: #7db4ff;
   --accent-soft: rgba(79, 148, 255, 0.12);
   --accent-icon: #7db4ff;
-  --grad: linear-gradient(180deg, #5a9dff 0%, #2f74f0 100%);
+  /* Fills that carry white text (buttons, tags, step numbers). The light
+     stop is #2b6de8, white on it is 4.7:1; on the old #5a9dff it was 2.7:1.
+     Still the same blue, one step deeper. */
+  --accent-strong: #2b6de8;
+  --grad: linear-gradient(180deg, #2b6de8 0%, #1f5ad4 100%);
   --grad-soft: linear-gradient(135deg, rgba(125, 180, 255, 0.1), rgba(91, 157, 255, 0.12));
   --grad-ink: linear-gradient(120deg, #9cc7ff 0%, #5b9dff 55%, #3b82f6 100%);
 
@@ -60,6 +64,8 @@
   --panel: #0b0d12;
   --panel-ink: #f1f5f9;
   --panel-body: #8b97a8;
+  /* Quieter panel text as a solid colour (5.4:1 on --panel), never opacity. */
+  --panel-muted: #7d8899;
   --panel-line: rgba(255, 255, 255, 0.07);
   /* Translucent fill for controls that sit ON a panel (inputs, chips,
      .btn-dark). */
@@ -99,9 +105,11 @@ h1, h2, h3, h4 {
   margin: 0 0 0.5em;
   letter-spacing: -0.035em;
   font-weight: 800;
+  /* No one-word last lines in headings. */
+  text-wrap: balance;
 }
 
-p { margin: 0 0 1rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
 
 a { color: var(--accent-bright); text-decoration: none; }
 
@@ -141,6 +149,18 @@ img { max-width: 100%; display: block; }
   color: var(--body);
   line-height: 1.7;
 }
+
+/* The reference part of the page (security, comparison, contact): the same
+   heading, one register down, so it reads as detail rather than pitch. */
+.section-head--quiet { margin-bottom: 44px; }
+
+.section-head--quiet h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+
+.section-head--quiet p { font-size: 1.04rem; }
 
 /* Small uppercase label above a heading: plain text, no pill. */
 .eyebrow {
@@ -182,14 +202,15 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
 }
 
+/* No coloured glow under the button: the fill alone says "primary". */
 .btn-primary {
   background: var(--grad);
   color: #fff;
-  box-shadow: 0 10px 30px -12px rgba(47, 116, 240, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 14px 36px -12px rgba(47, 116, 240, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transform: translateY(-1px);
 }
 

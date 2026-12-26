@@ -12,8 +12,6 @@ const latest = STORIES[0]
 
 <template>
   <section id="top" class="hero">
-    <div class="glow" aria-hidden="true"></div>
-
     <div class="container copy">
       <RouterLink v-if="latest" :to="`/news/${latest.slug}`" class="announce">
         <span class="announce-tag">New</span>
@@ -23,7 +21,7 @@ const latest = STORIES[0]
 
       <!-- The brand name is already in the navbar and the tab title; the h1
            is the promise. -->
-      <h1><span>Your messenger.</span> <span>Your server.</span> <span class="grad-text">Your rules.</span></h1>
+      <h1><span>Your messenger.</span> <span>Your server.</span> <span>Your rules.</span></h1>
 
       <p class="lead">
         A free, open-source messenger for every device. Join our public server
@@ -65,18 +63,6 @@ const latest = STORIES[0]
   overflow: hidden;
 }
 
-/* One soft light behind the product, nothing that moves. */
-.glow {
-  position: absolute;
-  left: 50%;
-  top: 340px;
-  width: 1400px;
-  height: 900px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(47, 116, 240, 0.28), rgba(47, 116, 240, 0.08) 55%, transparent);
-  pointer-events: none;
-}
-
 .copy {
   position: relative;
   text-align: center;
@@ -105,7 +91,7 @@ const latest = STORIES[0]
 .announce-tag {
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
   font-size: 0.74rem;
   font-weight: 800;
@@ -124,7 +110,7 @@ const latest = STORIES[0]
 h1 {
   font-size: clamp(2.6rem, 6.6vw, 5.8rem);
   line-height: 1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   margin: 0 auto 28px;
 }
 

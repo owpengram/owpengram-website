@@ -73,7 +73,7 @@
 
 .out b { color: #f8fafc; font-weight: 600; }
 .prompt { color: #7db4ff; }
-.t { color: #5f6a7a; }
+.t { color: #7b8696; } /* 5.5:1 on the terminal ground */
 .ok { color: #4ade80; font-weight: 700; }
 .link { color: #7db4ff; }
 

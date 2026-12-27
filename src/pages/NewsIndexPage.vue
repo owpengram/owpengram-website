@@ -9,7 +9,7 @@ const [first, ...rest] = STORIES
   <section class="news-index">
     <div class="container">
       <header class="head">
-        <h1>News</h1>
+        <h1 class="h1-page">News</h1>
         <p>Releases and stories from the OwpenGram project.</p>
       </header>
 
@@ -31,12 +31,6 @@ const [first, ...rest] = STORIES
   margin-bottom: 48px;
 }
 
-h1 {
-  font-size: clamp(3rem, 8vw, 5.6rem);
-  letter-spacing: -0.03em;
-  margin-bottom: 12px;
-}
-
 .head p {
   font-size: 1.2rem;
   color: var(--body);
@@ -47,12 +41,16 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+}
+
+/* One column rather than two and an orphan. */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; max-width: 560px; }
 }
 
 @media (max-width: 600px) {
   .news-index { padding: 112px 0 80px; }
-  .grid { grid-template-columns: 1fr; }
 }
 </style>

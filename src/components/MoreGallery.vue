@@ -11,7 +11,7 @@ const { story } = useGithubRelease()
   <section class="section section--rule more">
     <div class="container">
       <div class="section-head" v-reveal>
-        <h2>And a lot more.</h2>
+        <h2>And a lot more</h2>
         <p>Everything you expect from a modern messenger, and then some.</p>
       </div>
     </div>

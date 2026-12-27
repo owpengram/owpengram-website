@@ -21,7 +21,7 @@ const plans = PREMIUM.plans.map((p) => {
   <div class="premium-page">
     <section class="hero container">
       <div class="hero-copy">
-        <h1>More of OwpenGram. Paid in Stars.</h1>
+        <h1 class="h1-hero">More of OwpenGram. Paid in Stars</h1>
         <p class="lead">
           Premium adds your own AI, voice messages as text, bigger files and more room for
           everything. You pay with Stars, and you top up Stars right in the app. Pay with crypto
@@ -44,8 +44,7 @@ const plans = PREMIUM.plans.map((p) => {
           <h2>What Premium gives you</h2>
         </div>
         <ul class="perks">
-          <li v-for="(p, i) in PREMIUM.perks" :key="p.title" class="card" v-reveal="i * 40">
-            <span class="badge"><IconSvg :name="p.icon" /></span>
+          <li v-for="p in PREMIUM.perks" :key="p.title" class="card">
             <h3>{{ p.title }}</h3>
             <p>{{ p.text }}</p>
           </li>
@@ -83,8 +82,7 @@ const plans = PREMIUM.plans.map((p) => {
 
     <section class="section section--rule">
       <div class="container how">
-        <div class="how-col" v-reveal>
-          <span class="eyebrow">Step 1</span>
+        <div class="how-col">
           <h2>Top up Stars with crypto</h2>
           <ol>
             <li v-for="(s, i) in PREMIUM.topUp" :key="i">{{ s }}</li>
@@ -95,8 +93,7 @@ const plans = PREMIUM.plans.map((p) => {
             own way to pay.
           </p>
         </div>
-        <div class="how-col" v-reveal="80">
-          <span class="eyebrow">Step 2</span>
+        <div class="how-col">
           <h2>Get Premium</h2>
           <ol>
             <li v-for="(s, i) in PREMIUM.subscribe" :key="i">{{ s }}</li>
@@ -168,12 +165,6 @@ const plans = PREMIUM.plans.map((p) => {
   padding-bottom: 100px;
 }
 
-h1 {
-  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-}
-
 h1 span { display: block; }
 
 .lead {
@@ -210,20 +201,8 @@ h1 span { display: block; }
   list-style: none;
 }
 
-.perks h3 { font-size: 1.15rem; margin: 14px 0 8px; }
+.perks h3 { font-size: 1.15rem; margin: 0 0 8px; }
 .perks p { margin: 0; font-size: 0.96rem; }
-
-.badge {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent-icon);
-}
-
-.badge :deep(svg) { width: 21px; height: 21px; }
 
 .plans {
   display: grid;
@@ -282,7 +261,7 @@ h1 span { display: block; }
 .plan-month { color: var(--body); font-size: 0.82rem; margin-top: 4px; }
 
 .fine {
-  max-width: 720px;
+  max-width: 36em;
   margin: 28px auto 0;
   text-align: center;
   font-size: 0.9rem;

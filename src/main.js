@@ -2,7 +2,6 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router.js'
 import './style.css'
-import ripple from './directives/ripple.js'
 import { FAQ } from './data.js'
 
 const app = createApp(App)

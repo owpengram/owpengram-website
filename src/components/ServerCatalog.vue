@@ -197,7 +197,6 @@ const addUrl =
   margin: 22px 0 0;
   font-size: 0.9rem;
   color: var(--muted);
-  text-align: center;
 }
 
 @media (max-width: 760px) {

@@ -84,15 +84,7 @@
   margin-left: 6px;
   vertical-align: -0.2em;
   background: #c6d0dc;
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
+  /* Still on purpose: a blinking block pulls the eye from the text. */
 }
 
 @media (max-width: 480px) {

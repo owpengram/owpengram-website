@@ -109,6 +109,22 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* Two sizes of page heading, nothing in between: the pitch at the top of
+   the home, Premium and self-hosting pages, and the plain title of every
+   other page (download, guide, news, privacy, not found). */
+.h1-hero {
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.h1-page {
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
 p { margin: 0 0 1rem; }
 
 /* No one-word last lines in running text either. */
@@ -153,6 +169,13 @@ img { max-width: 100%; display: block; }
   line-height: 1.7;
 }
 
+/* Pages people work through (download, the guide, self-hosting) read from
+   the left; only the home and Premium pages centre their headings. */
+.section-head--start {
+  margin-left: 0;
+  text-align: left;
+}
+
 /* The reference part of the page (security, comparison, contact): the same
    heading, one register down, so it reads as detail rather than pitch. */
 .section-head--quiet { margin-bottom: 44px; }
@@ -164,19 +187,6 @@ img { max-width: 100%; display: block; }
 }
 
 .section-head--quiet p { font-size: 1.04rem; }
-
-/* Small uppercase label above a heading: plain text, no pill. */
-.eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-icon);
-  margin-bottom: 16px;
-}
-
-.eyebrow--panel { color: var(--panel-accent); }
 
 .btn {
   display: inline-flex;
@@ -370,10 +380,6 @@ img { max-width: 100%; display: block; }
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
-}
-
-@keyframes v-ripple-fade {
-  to { transform: scale(3); opacity: 0; }
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }

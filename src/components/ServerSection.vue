@@ -10,7 +10,7 @@ import IconSvg from './IconSvg.vue'
     <div class="container">
       <div class="layout">
         <div class="copy" v-reveal>
-          <h2>Run your own server.</h2>
+          <h2>Run your own server</h2>
           <p>
             Keep your family’s, team’s or community’s chats on hardware you own. One download runs
             the whole server, PostgreSQL included, and you manage everything from a panel in your

@@ -1,33 +1,23 @@
 <script setup>
-import { LINKS } from '../data.js'
-import IconSvg from './IconSvg.vue'
 import ScreenshotPair from './ScreenshotPair.vue'
 </script>
 
 <template>
+  <!-- On /server, so it is written for the person running a server: what
+       the people who join it keep. -->
   <section class="section section--rule multiserver" id="multiserver">
     <div class="container inner">
-      <div class="copy" v-reveal>
-        <h2>Pick a network per account</h2>
+      <div class="copy">
+        <h2>People keep their other accounts</h2>
         <p>
-          Sign in to the official Telegram network, our public OwpenGram server,
-          your own, or any compatible node. Accounts stay isolated — switch
-          between them without installing another app.
+          Whoever joins your server keeps their Telegram account and any other OwpenGram server
+          in the same app, up to 50 accounts. Each account’s data stays on the server it belongs
+          to, so your server never sees the others.
         </p>
-        <div class="btn-group">
-          <a :href="LINKS.desktop" target="_blank" rel="noopener" class="btn btn-ghost">
-            <IconSvg name="desktop" /> Desktop source
-          </a>
-          <a :href="LINKS.android" target="_blank" rel="noopener" class="btn btn-ghost">
-            <IconSvg name="phone" /> Android source
-          </a>
-          <a :href="LINKS.ios" target="_blank" rel="noopener" class="btn btn-ghost">
-            <IconSvg name="apple" /> iOS source
-          </a>
-        </div>
+        <RouterLink :aria-current="null" to="/get-started#own-server" class="link-arrow">How people add your server</RouterLink>
       </div>
 
-      <div v-reveal="90">
+      <div>
         <ScreenshotPair desktop="desktopServers" phone="androidServers" />
       </div>
     </div>
@@ -55,11 +45,6 @@ import ScreenshotPair from './ScreenshotPair.vue'
   margin-bottom: 28px;
 }
 
-.btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 
 @media (max-width: 900px) {
   .inner {

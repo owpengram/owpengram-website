@@ -10,14 +10,14 @@ import ServerCatalog from '../components/ServerCatalog.vue'
   <div class="server-page">
     <section class="hero container">
       <div class="hero-copy">
-        <h1>Run your own server.</h1>
+        <h1 class="h1-hero">Run your own server</h1>
         <p class="lead">
           A private messenger for your family, team or community, on hardware you own. One
           download runs everything: chats, media, groups, channels, bots and calls. Every OwpenGram
           app connects to it, and to ours and Telegram too.
         </p>
         <div class="cta">
-          <RouterLink :aria-current="null" to="/download#server" class="btn btn-primary btn-lg" v-ripple><IconSvg name="download" /> Download the server</RouterLink>
+          <RouterLink :aria-current="null" to="/download#server" class="btn btn-primary btn-lg"><IconSvg name="download" /> Download the server</RouterLink>
           <a :href="LINKS.server" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><IconSvg name="github" /> Source on GitHub</a>
         </div>
       </div>
@@ -26,12 +26,11 @@ import ServerCatalog from '../components/ServerCatalog.vue'
 
     <section class="section section--rule" id="steps">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Three steps</span>
+        <div class="section-head section-head--start">
           <h2>Up and running in minutes</h2>
         </div>
         <ol class="steps">
-          <li v-for="(s, i) in SERVER_STEPS" :key="s.title" class="card" v-reveal="i * 60">
+          <li v-for="(s, i) in SERVER_STEPS" :key="s.title" class="card">
             <span class="num">{{ i + 1 }}</span>
             <h3>{{ s.title }}</h3>
             <p>{{ s.text }}</p>
@@ -49,14 +48,38 @@ import ServerCatalog from '../components/ServerCatalog.vue'
       </div>
     </section>
 
+    <!-- Moved here from /get-started: this is for the person running the
+         server, not for the people signing in to it. -->
+    <section class="section section--rule" id="sign-in">
+      <div class="container">
+        <div class="section-head section-head--start">
+          <h2>Before you invite people</h2>
+          <p>
+            A brand-new server is in test mode. It sends no sign-in code: every number works, and the
+            code is always <code>12345</code> unless you set another one.
+          </p>
+        </div>
+        <div class="card warn">
+          <p>
+            In test mode <strong>anyone</strong> can sign in to <strong>any</strong> number with the
+            test code, and that includes your account and everyone else’s. Open the admin panel, go
+            to <strong>Settings</strong> → <strong>Sign-in method</strong>, and choose
+            <strong>Email</strong> (it needs a mail server) or <strong>Phone number</strong> with
+            <strong>SMS gateway</strong>. The first-run setup asks the same at its
+            <strong>Sign-in</strong> step. If you keep test mode for now, at least change the
+            <strong>Test code</strong> and share it only with your people.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--rule">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head--start">
           <h2>Everything in one program</h2>
         </div>
         <ul class="points">
-          <li v-for="(p, i) in SERVER_POINTS" :key="p.title" v-reveal="i * 30">
-            <span class="badge"><IconSvg :name="p.icon" /></span>
+          <li v-for="p in SERVER_POINTS" :key="p.title">
             <strong>{{ p.title }}</strong>
             <small>{{ p.text }}</small>
           </li>
@@ -66,13 +89,12 @@ import ServerCatalog from '../components/ServerCatalog.vue'
 
     <section class="section section--rule" id="configure">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head--start">
           <h2>What you can set up</h2>
           <p>All from the admin panel in your browser, or the server’s settings file.</p>
         </div>
         <ul class="config">
-          <li v-for="(c, i) in SERVER_CONFIG" :key="c.title" class="card" v-reveal="i * 40">
-            <span class="badge"><IconSvg :name="c.icon" /></span>
+          <li v-for="c in SERVER_CONFIG" :key="c.title">
             <h3>{{ c.title }}</h3>
             <p>{{ c.text }}</p>
           </li>
@@ -85,7 +107,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
     <section class="section section--rule" id="requirements">
       <div class="container req-layout">
         <div class="req-copy">
-          <span class="eyebrow">What you need</span>
           <h2>Modest hardware</h2>
           <p>A server for a family or a small team does not need a data centre.</p>
         </div>
@@ -100,7 +121,7 @@ import ServerCatalog from '../components/ServerCatalog.vue'
 
     <section class="section section--rule" id="public-servers">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head--start">
           <h2>Or join a server that is already running</h2>
           <p>Servers anyone may join. Ours is built into every app.</p>
         </div>
@@ -141,11 +162,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
   padding-bottom: 100px;
 }
 
-h1 {
-  font-size: clamp(2.6rem, 6vw, 4.8rem);
-  letter-spacing: -0.03em;
-}
-
 .lead { font-size: 1.15rem; line-height: 1.7; }
 
 .cta {
@@ -167,6 +183,25 @@ h1 {
   list-style: none;
 }
 
+.warn {
+  max-width: 820px;
+  height: auto;
+  border-color: color-mix(in srgb, #ffb547 45%, var(--line));
+}
+
+.warn p { margin: 0; max-width: 36em; }
+.warn strong, #sign-in strong { color: var(--ink); }
+
+#sign-in code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #07080b;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+
 .num {
   display: grid;
   place-items: center;
@@ -184,12 +219,11 @@ h1 {
 
 .source {
   max-width: 900px;
-  margin: 28px auto 0;
+  margin: 28px 0 0;
 }
 
 .source summary {
   cursor: pointer;
-  text-align: center;
   color: var(--accent-bright);
   font-weight: 700;
 }
@@ -253,26 +287,19 @@ h1 {
 .points strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 1.02rem; }
 .points small { display: block; font-size: 0.92rem; line-height: 1.55; color: var(--body); }
 
-.badge {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 14px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent-icon);
-}
-
-.badge :deep(svg) { width: 20px; height: 20px; }
-
+/* A plain two-column list under hairlines, not a wall of cards. */
 .config {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.config li {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
 }
 
 .req-layout {
@@ -338,12 +365,18 @@ h1 {
 
 @media (max-width: 980px) {
   .hero, .req-layout, .docs { grid-template-columns: 1fr; gap: 40px; }
-  .steps, .config, .points { grid-template-columns: 1fr 1fr; }
+  .points { grid-template-columns: 1fr 1fr; }
+}
+
+/* Three steps stay in one row down to here, then stack: never two and an
+   orphan. */
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
   .hero { padding-top: 112px; padding-bottom: 64px; }
-  .steps, .config, .points, .blocks, .doc-list { grid-template-columns: 1fr; }
+  .config, .points, .blocks, .doc-list { grid-template-columns: 1fr; }
   .cta .btn { width: 100%; }
 }
 </style>

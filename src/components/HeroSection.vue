@@ -15,7 +15,7 @@ const platform = usePlatform()
     <div class="container copy">
       <!-- The brand name is already in the navbar and the tab title; the h1
            is what an ordinary visitor gets that they cannot get elsewhere. -->
-      <h1><span>Sign up with an email.</span> <span>Keep Telegram in the same app.</span></h1>
+      <h1 class="h1-hero"><span>Sign up with an email.</span> <span>Keep Telegram in the same app</span></h1>
 
       <p class="lead">
         OwpenGram is a free, open-source messenger for your phone, your computer
@@ -69,9 +69,6 @@ const platform = usePlatform()
 
 h1 {
   max-width: 15em;
-  font-size: clamp(2.3rem, 5vw, 4.2rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
   margin: 0 auto 26px;
 }
 

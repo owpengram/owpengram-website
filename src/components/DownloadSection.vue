@@ -14,7 +14,7 @@ import ReleaseStrip from './ReleaseStrip.vue'
   <section class="section section--rule download" id="download">
     <div class="container">
       <div class="section-head" v-reveal>
-        <h2>Get OwpenGram. It’s free.</h2>
+        <h2>Get OwpenGram. It’s free</h2>
         <p>The same app on every screen, and your chats follow you.</p>
       </div>
 

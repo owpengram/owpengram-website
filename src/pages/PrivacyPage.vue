@@ -123,9 +123,9 @@ li strong { color: var(--ink); }
 
 .note {
   padding: 12px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
   background: var(--accent-soft);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
 }
 
 @media (max-width: 600px) {

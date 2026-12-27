@@ -2,9 +2,14 @@
 import { LINKS, PLATFORMS } from '../data.js'
 import IconSvg from './IconSvg.vue'
 
-defineProps({
+const props = defineProps({
   blocks: { type: Array, required: true },
 })
+
+// The page title is the h1. A feature list with no section heading above it
+// titles its items h2, so the outline never skips from h1 to h3; under a
+// section heading they are h3.
+const itemLevel = (i) => (props.blocks.slice(0, i).some((b) => b.type === 'h2') ? 'h3' : 'h2')
 </script>
 
 <template>
@@ -18,7 +23,9 @@ defineProps({
 
       <ol v-else-if="b.type === 'features'" class="features">
         <li v-for="f in b.items" :key="f.title">
-          <h3>{{ f.title }}</h3>
+          <component :is="itemLevel(i)" class="feature-title">
+            {{ f.title }}<span v-if="f.paid" class="paid">{{ f.paid }}</span>
+          </component>
           <p>{{ f.text }}</p>
         </li>
       </ol>
@@ -69,7 +76,7 @@ defineProps({
   margin-bottom: 40px;
 }
 
-.p { margin-bottom: 24px; }
+.p { margin-bottom: 24px; max-width: 36em; }
 
 h2 {
   font-size: clamp(1.7rem, 3.4vw, 2.4rem);
@@ -108,11 +115,26 @@ h2 {
   color: var(--accent-icon);
 }
 
-.features h3 {
+.features .feature-title {
   margin: 0 0 8px;
   font-size: 1.14rem;
   letter-spacing: -0.015em;
   line-height: 1.3;
+}
+
+/* What a paid item costs in kind: Stars or Premium. */
+.paid {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 0.15em;
+  white-space: nowrap;
 }
 
 .features p {
@@ -196,8 +218,8 @@ h2 {
 .note {
   margin: 0 0 24px;
   padding: 18px 22px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: var(--radius-sm);
   background: var(--accent-soft);
   color: var(--ink);
   font-weight: 600;

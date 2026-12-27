@@ -4,7 +4,7 @@ export default {
   date: '2026-12-24',
   tag: 'Release',
   summary:
-    'A big update, free for everyone: Stars for crypto, Premium paid in Stars, rare @names, a news feed, your own AI, no phone number needed, and more. On every screen.',
+    'A free update for every app and the server: Stars for crypto, Premium paid in Stars, rare @names, a news feed, your own AI, no phone number needed, and more. On every screen.',
   cover: {
     image: '/news/o11-poster.jpg',
     video: '/news/o11.mp4',
@@ -13,7 +13,7 @@ export default {
   body: [
     {
       type: 'lead',
-      text: 'Your city. Your server. Your rules. OwpenGram O11 is out: a big update for every app and for the server, free for everyone.',
+      text: 'Your messenger. Your server. Your rules. OwpenGram O11 is out: a free update for every app and for the server.',
     },
     { type: 'h2', text: 'What’s new' },
     {
@@ -21,14 +21,17 @@ export default {
       items: [
         {
           title: 'Buy Stars with crypto',
+          paid: 'Paid',
           text: 'Top up Stars with crypto in a minute, right in the app, on our public server. Stars pay for Premium, gifts, rare @names and more.',
         },
         {
           title: 'Premium, paid in Stars',
+          paid: 'Paid',
           text: 'Premium is paid with Stars, so no bank card is needed. You get bigger uploads, more folders and pins, Premium emoji and the rest of the Premium list.',
         },
         {
           title: 'Grab a rare @name',
+          paid: 'Stars',
           text: 'Short, memorable usernames are collectibles now. Find a free one with Premium Bot and make it yours for Stars.',
         },
         {
@@ -37,6 +40,7 @@ export default {
         },
         {
           title: 'Your own AI, and voice messages turn into text',
+          paid: 'Premium',
           text: 'Rewrite a message in another tone, fix it or translate it, and read voice messages instead of playing them. The AI runs on the server’s own hardware. Premium on our public server.',
         },
         {
@@ -49,6 +53,7 @@ export default {
         },
         {
           title: 'Send a gift',
+          paid: 'Stars',
           text: 'Make someone’s day with a gift for Stars. They can keep it on their profile or turn it into Stars.',
         },
         {

@@ -16,7 +16,9 @@
 //            card/cardAlt replace the image on news cards only
 //   body     blocks, rendered by StoryBody.vue:
 //            { type: 'lead' | 'p' | 'h2' | 'small', text }
-//            { type: 'features', items: [{ title, text }] }
+//            { type: 'features', items: [{ title, text, paid? }] }
+//              paid: a short tag after the title for what costs something
+//              ('Paid', 'Stars', 'Premium')
 //            { type: 'platforms', items: [{ icon, label, text }] }
 //            { type: 'note', text }
 //            { type: 'downloads' }

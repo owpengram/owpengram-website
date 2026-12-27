@@ -5,14 +5,11 @@ export default {
   tag: 'Release',
   summary:
     'Screen sharing in calls is smooth now, and you can share your game or video sound, even with your mic off.',
+  // Its own cover, cut from a real frame of the desktop app, so it never
+  // repeats the O11 poster next to the O11 card or on this story's page.
   cover: {
-    image: '/news/o11-poster.jpg',
-    alt: 'OwpenGram O11.1: smooth screen sharing, with sound',
-    // News cards use a product frame, so this card does not repeat the O11
-    // poster right next to the O11 card. The story page and link previews
-    // keep the poster.
-    card: '/shots/desktop-chat.webp',
-    cardAlt: 'OwpenGram on a computer: the chat list and a conversation',
+    image: '/news/o11-1-cover.jpg',
+    alt: 'OwpenGram on a computer: a conversation and the chat theme picker',
   },
   body: [
     {

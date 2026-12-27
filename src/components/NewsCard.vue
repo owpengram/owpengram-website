@@ -130,7 +130,9 @@ defineProps({
 
 .news-card--large .body { padding: 36px 40px; }
 .news-card--large .title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.08; }
-.news-card--large .cover { height: 100%; }
+/* Keeps its 16:9: a cover stretched to the text's height would be cropped at
+   the sides, and posters carry text there. */
+.news-card--large .cover { align-self: center; }
 
 @media (max-width: 860px) {
   .news-card--large { display: flex; }

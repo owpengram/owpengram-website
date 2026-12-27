@@ -18,7 +18,7 @@ const more = computed(() => STORIES.filter((s) => s.slug !== route.params.slug).
         <span v-if="story.tag" class="tag">{{ story.tag }}</span>
         <time :datetime="story.date">{{ formatStoryDate(story.date) }}</time>
       </p>
-      <h1>{{ story.title }}</h1>
+      <h1 class="h1-page">{{ story.title }}</h1>
     </div>
 
     <div class="container media">
@@ -52,7 +52,7 @@ const more = computed(() => STORIES.filter((s) => s.slug !== route.params.slug).
   <section v-else class="story missing">
     <div class="container narrow">
       <RouterLink to="/news" class="back">All news</RouterLink>
-      <h1>Story not found.</h1>
+      <h1 class="h1-page">Story not found</h1>
       <p>It may have moved. The latest stories are on the news page.</p>
     </div>
   </section>
@@ -103,12 +103,7 @@ const more = computed(() => STORIES.filter((s) => s.slug !== route.params.slug).
   font-weight: 700;
 }
 
-h1 {
-  font-size: clamp(2.6rem, 7vw, 5rem);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 48px;
-}
+h1 { margin-bottom: 40px; }
 
 .media {
   max-width: 1120px;

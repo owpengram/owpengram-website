@@ -8,8 +8,7 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
 <template>
   <section class="section section--rule compare" id="compare">
     <div class="container">
-      <div class="section-head" v-reveal>
-        <span class="eyebrow">How it compares</span>
+      <div class="section-head section-head--quiet" v-reveal>
         <h2>Where OwpenGram actually fits</h2>
         <p>
           Four messengers side by side. Half a circle means it depends on the

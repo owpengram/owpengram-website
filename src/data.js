@@ -495,7 +495,6 @@ export const PLATFORMS = [
 export const BENEFITS = [
   {
     id: 'stars',
-    eyebrow: 'Stars and Premium',
     title: 'Stars for crypto. Premium for Stars.',
     text: 'Top up Stars with crypto in a minute, right in the app. Spend them on Premium, gifts and rare @names. No bank card anywhere.',
     note: 'Crypto top-ups run on our public server. Other servers turn them on themselves.',
@@ -508,7 +507,6 @@ export const BENEFITS = [
   },
   {
     id: 'no-phone',
-    eyebrow: 'Privacy',
     title: 'No phone number needed.',
     text: 'Sign up with just an email. You get an anonymous +0 number that can never be a real phone, so nobody can find you by yours.',
     visual: {
@@ -519,7 +517,6 @@ export const BENEFITS = [
   },
   {
     id: 'ai',
-    eyebrow: 'AI',
     title: 'Your own AI.',
     text: 'Make a message friendlier or more formal, fix it or translate it with one tap. Read voice messages instead of listening to them. The AI runs on the server itself.',
     note: 'Premium on our public server.',
@@ -531,7 +528,6 @@ export const BENEFITS = [
   },
   {
     id: 'devices',
-    eyebrow: 'Every device',
     title: 'On every screen you own.',
     text: 'Windows, macOS, Linux, Android, iOS and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
     platforms: true,
@@ -542,7 +538,6 @@ export const BENEFITS = [
   },
   {
     id: 'servers',
-    eyebrow: 'Your server',
     title: 'Join ours, or run your own.',
     text: 'Our free public server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community, and keep every message on your own hardware. One app holds accounts on several servers, Telegram too.',
     link: { to: '/server', label: 'How self-hosting works' },

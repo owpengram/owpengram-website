@@ -10,7 +10,6 @@ import IconSvg from './IconSvg.vue'
     <div class="container">
       <div class="layout">
         <div class="copy" v-reveal>
-          <span class="eyebrow">Self-host</span>
           <h2>Run your own server.</h2>
           <p>
             Keep your family’s, team’s or community’s chats on hardware you own. One download runs

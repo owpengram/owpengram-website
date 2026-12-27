@@ -10,7 +10,6 @@ const latest = STORIES.slice(0, 3)
     <div class="container">
       <div class="head" v-reveal>
         <div>
-          <span class="eyebrow">News</span>
           <h2>Latest from OwpenGram</h2>
         </div>
         <RouterLink to="/news" class="link-arrow">All news</RouterLink>

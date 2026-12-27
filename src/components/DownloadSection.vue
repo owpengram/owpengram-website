@@ -15,7 +15,6 @@ const released = computed(() => formatDay(releasedAt.value))
   <section class="section section--rule download" id="download">
     <div class="container">
       <div class="section-head" v-reveal>
-        <span class="eyebrow">Download</span>
         <h2>Get OwpenGram. It’s free.</h2>
         <p>
           Version <strong>{{ tag }}</strong><template v-if="released">, released {{ released }}</template>.

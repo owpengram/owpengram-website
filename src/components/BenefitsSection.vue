@@ -17,7 +17,6 @@ import SetupDemo from './SetupDemo.vue'
     >
       <div class="container row">
         <div class="copy" v-reveal>
-          <span class="eyebrow">{{ b.eyebrow }}</span>
           <h2>{{ b.title }}</h2>
           <p class="text">{{ b.text }}</p>
           <ul v-if="b.platforms" class="platforms" aria-label="Platforms">

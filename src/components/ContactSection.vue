@@ -49,7 +49,6 @@ async function submit(event) {
     <div class="container">
       <div class="contact-card panel" v-reveal>
         <div class="card-copy">
-          <span class="eyebrow eyebrow--panel">Contact</span>
           <h2>Get in touch</h2>
           <p>
             Write to <a :href="mailto" class="card-mail">{{ LINKS.contactEmail }}</a>

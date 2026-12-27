@@ -6,8 +6,7 @@ import IconSvg from './IconSvg.vue'
 <template>
   <section class="section section--rule security" id="security">
     <div class="container">
-      <div class="section-head" v-reveal>
-        <span class="eyebrow">Security &amp; privacy</span>
+      <div class="section-head section-head--quiet" v-reveal>
         <h2>What is encrypted, and who can read it</h2>
         <p>
           The honest version, with no marketing words in it. Every line below

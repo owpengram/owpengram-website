@@ -30,7 +30,6 @@ const columns = computed(() => {
   <section class="section section--rule faq" id="faq">
     <div class="container">
       <div class="section-head" v-reveal>
-        <span class="eyebrow">FAQ</span>
         <h2>Questions, answered</h2>
       </div>
 
@@ -93,12 +92,11 @@ const columns = computed(() => {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 .faq-item:hover {
   border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
-  box-shadow: 0 0 24px -10px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .faq-q {

@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed, nextTick, onMounted, onUpdated, onUnmounted } from 'vue'
 import { DOWNLOAD_PLATFORMS, SMART_DOWNLOAD, LINKS } from '../data.js'
 import { usePlatform } from '../composables/usePlatform.js'
 import { useGithubRelease, resolveAsset, formatSize } from '../composables/useGithubRelease.js'
@@ -19,6 +19,32 @@ const { tag, assets, story } = useGithubRelease()
 
 // "What's new in O11.1" when the release has its own news story.
 const whatsNew = computed(() => (story.value && story.value.version === tag.value ? `/news/${story.value.slug}` : null))
+
+// The facts under the button are separated by middle dots. When the line
+// wraps, an item that starts a new line hides its dot. The dot keeps its
+// space (visibility, not display), so hiding it never changes the wrapping.
+const metaEl = ref(null)
+function markLineStarts() {
+  const el = metaEl.value
+  if (!el) return
+  const items = [...el.children]
+  items.forEach((i) => i.classList.remove('line-start'))
+  items.forEach((i, n) => {
+    if (n > 0 && i.offsetTop > items[n - 1].offsetTop + 2) i.classList.add('line-start')
+  })
+}
+let ro = null
+onMounted(() => {
+  nextTick(markLineStarts)
+  if (typeof ResizeObserver !== 'undefined') {
+    ro = new ResizeObserver(markLineStarts)
+    ro.observe(metaEl.value?.parentElement || document.body)
+    if (metaEl.value) ro.observe(metaEl.value)
+  }
+  document.fonts?.ready.then(markLineStarts)
+})
+onUpdated(() => nextTick(markLineStarts))
+onUnmounted(() => ro?.disconnect())
 
 const ICONS = { windows: 'windows', macos: 'apple', ios: 'apple', android: 'android' }
 
@@ -66,7 +92,7 @@ const choice = computed(() => {
       <IconSvg :name="choice.icon" /> {{ choice.label }}
     </RouterLink>
 
-    <p v-if="meta" class="smart-meta">
+    <p v-if="meta" ref="metaEl" class="smart-meta">
       <template v-if="choice.file">
         <span>{{ choice.detail || choice.file }}</span>
         <span v-if="choice.size" class="dot">{{ choice.size }}</span>
@@ -104,16 +130,19 @@ const choice = computed(() => {
 .smart-meta a { color: var(--body); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .smart-meta a:hover { color: var(--ink); }
 
-/* Middle dots between the facts, never at the start of a wrapped line's
-   first item -- good enough with a leading dot per item but the first. */
+/* Middle dots between the facts; never at the start of a wrapped line
+   (see markLineStarts). */
 .dot::before {
   content: '·';
   margin: 0 8px;
   color: var(--line-strong);
 }
+.dot.line-start::before { visibility: hidden; }
 
 @media (max-width: 480px) {
   .smart { width: 100%; }
-  .smart-btn { width: 100%; }
+  /* The longest label ("Open OwpenGram in your browser") must fit a 320 px
+     screen: tighter sides, and it may wrap rather than be cut off. */
+  .smart-btn { width: 100%; padding-inline: 18px; white-space: normal; text-align: center; }
 }
 </style>

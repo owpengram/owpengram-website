@@ -33,7 +33,7 @@ const jumps = [
   <div class="guide-page">
     <header class="head container">
       <div class="head-copy">
-        <h1>Sign in on your phone, step by step</h1>
+        <h1 class="h1-page">Get started</h1>
         <p class="lead">
           Install the app, pick a server, sign in. Use our free server, or connect to your own or a
           friend’s. It takes about two minutes.
@@ -54,7 +54,7 @@ const jumps = [
           <span class="num">1</span>
           <div>
             <h2>Install the app</h2>
-            <p>The app is free. Pick your phone below.</p>
+            <p>The app is free. Pick your phone below, or install it on a computer.</p>
           </div>
         </div>
 
@@ -97,6 +97,22 @@ const jumps = [
               <a :href="LINKS.iosInstall" target="_blank" rel="noopener" class="link-arrow">Full iOS guide</a>
             </div>
           </article>
+
+          <article id="computer" class="card os computer">
+            <header class="os-head">
+              <span class="badge"><IconSvg name="desktop" /></span>
+              <div>
+                <h3>On a computer</h3>
+                <p class="req">Windows 10 or 11, macOS 10.13 or newer, or 64-bit Linux.</p>
+              </div>
+            </header>
+            <ol>
+              <li>On the computer, open <RouterLink to="/download">owpengram.org/download</RouterLink>. The big button there picks the file for your system.</li>
+              <li>Install it: on Windows run the installer, on a Mac drag OwpenGram to Applications, on Linux install the package. The download page has the details for each system.</li>
+              <li>Open OwpenGram, choose a server and sign in, just like on a phone (steps 2 and 3 below).</li>
+            </ol>
+            <RouterLink to="/download" class="btn btn-ghost"><IconSvg name="download" /> Download for your computer</RouterLink>
+          </article>
         </div>
 
         <p class="aside">
@@ -128,7 +144,6 @@ const jumps = [
 
           <div class="options">
             <div class="card option">
-              <span class="option-tag">Option A</span>
               <h3><IconSvg name="globe" /> Use the OwpenGram server</h3>
               <p>
                 Our free public server, open to everyone. Tap <strong>Join</strong> next to
@@ -139,7 +154,6 @@ const jumps = [
             </div>
 
             <div id="own-server" class="card option">
-              <span class="option-tag">Option B</span>
               <h3><IconSvg name="server" /> Connect to your own (or a friend’s) server</h3>
               <p>
                 Your family, team or community runs its own OwpenGram server? Or you run one yourself?
@@ -236,18 +250,10 @@ const jumps = [
           <PhoneFrame v-bind="SHOTS.phone" />
           </div>
 
-          <div class="card owner-warn">
-            <h3><IconSvg name="shield" /> Running the server? Do this before you invite people</h3>
-            <p>
-              In test mode <strong>anyone</strong> can sign in to <strong>any</strong> number with the
-              test code, and that includes your account and everyone else’s. Open the admin panel, go
-              to <strong>Settings</strong> → <strong>Sign-in method</strong>, and choose
-              <strong>Email</strong> (it needs a mail server) or <strong>Phone number</strong> with
-              <strong>SMS gateway</strong>. The first-run setup asks the same at its
-              <strong>Sign-in</strong> step. If you keep test mode for now, at least change the
-              <strong>Test code</strong> and share it only with your people.
-            </p>
-          </div>
+          <p class="note">
+            Running the server yourself? Switch test mode off before you invite people:
+            <RouterLink :aria-current="null" to="/server#sign-in">how to choose a sign-in method</RouterLink>.
+          </p>
         </div>
         <div class="step-shots">
           <PhoneFrame v-bind="SHOTS.email" />
@@ -263,7 +269,7 @@ const jumps = [
     <!-- More accounts -->
     <section id="accounts" class="section section--rule step">
       <div class="container narrow">
-        <div class="section-head">
+        <div class="section-head section-head--start">
           <h2>Add more accounts and servers</h2>
           <p>
             Keep a personal account, a work account and your family’s server in the same app, and
@@ -292,7 +298,7 @@ const jumps = [
     <!-- Problems -->
     <section id="problems" class="section section--rule step">
       <div class="container narrow">
-        <div class="section-head">
+        <div class="section-head section-head--start">
           <h2>If it doesn’t work</h2>
         </div>
         <div class="problems">
@@ -332,7 +338,7 @@ const jumps = [
               <strong>December 31</strong>, old versions can no longer reach our server.
             </p>
             <ul>
-              <li>To check: open <strong>Settings</strong> and scroll to the very bottom. On Android, a version of <strong>13.1</strong> or lower is too old.</li>
+              <li>To check: open <strong>Settings</strong> and scroll to the very bottom. On Android, a version of <strong>13.1</strong> or lower is too old; on a computer, <strong>7.3</strong> or lower.</li>
               <li>Download the new app from <RouterLink :aria-current="null" to="/download#android">owpengram.org/download</RouterLink> and install it over the old one. Don’t uninstall: you stay signed in, and your chats are all there.</li>
             </ul>
           </article>
@@ -358,12 +364,6 @@ const jumps = [
   align-items: center;
   padding-top: 150px;
   padding-bottom: 96px;
-}
-
-h1 {
-  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
-  letter-spacing: -0.03em;
-  line-height: 1.04;
 }
 
 h1 span { display: block; }
@@ -551,8 +551,7 @@ code {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  max-width: 760px;
-  margin: 28px auto 0;
+  margin: 28px 0 0;
   font-size: 0.95rem;
 }
 
@@ -592,21 +591,7 @@ code {
   scroll-margin-top: 92px;
 }
 
-.option-tag {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-icon);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.option h3,
-.owner-warn h3 {
+.option h3 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -614,8 +599,7 @@ code {
   margin: 0 0 10px;
 }
 
-.option h3 :deep(svg),
-.owner-warn h3 :deep(svg) { width: 20px; height: 20px; flex: none; color: var(--accent-icon); }
+.option h3 :deep(svg) { width: 20px; height: 20px; flex: none; color: var(--accent-icon); }
 
 .option p { font-size: 0.98rem; line-height: 1.6; }
 .option p:last-child { margin-bottom: 0; }
@@ -658,14 +642,6 @@ code {
 
 .note + .path { margin-top: 34px; }
 
-.owner-warn {
-  margin-top: 22px;
-  padding: 24px 26px;
-  border-color: color-mix(in srgb, #ffb547 45%, var(--line));
-}
-
-.owner-warn h3 :deep(svg) { color: #ffb547; }
-.owner-warn p { margin: 0; font-size: 0.97rem; line-height: 1.6; }
 
 /* A screen we have no capture of yet: same shape as a phone, says what goes there. */
 .shot-todo {
@@ -689,9 +665,15 @@ code {
 .shot-todo :deep(svg) { width: 28px; height: 28px; color: var(--accent-icon); }
 
 /* ── accounts & problems ──────────────────────────────────────────────── */
-.narrow { max-width: 980px; }
+/* Same left edge as the steps above; only the content is narrower. */
+.narrow > * { max-width: 980px; }
 
 .step .section-head { margin-bottom: 40px; }
+
+.step .section-head h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  letter-spacing: -0.025em;
+}
 
 .two {
   display: grid;
@@ -703,8 +685,7 @@ code {
 .mini p { margin: 0; }
 
 .after {
-  margin: 24px auto 0;
-  text-align: center;
+  margin: 24px 0 0;
 }
 
 .problems {
@@ -718,22 +699,26 @@ code {
 
 .prob.warn {
   border-color: color-mix(in srgb, #ffb547 45%, var(--line));
-  box-shadow: 0 30px 80px -60px rgba(255, 181, 71, 0.6);
 }
 
 .prob.warn h3 :deep(svg) { color: #ffb547; }
 
 .help {
-  margin: 36px auto 0;
-  text-align: center;
+  margin: 36px 0 0;
 }
+
+/* Running text stays at a readable measure, however wide its column. */
+.lead, .note, .path-lead, .aside, .after, .help, .option p, .option li, .paths li, .prob li, .prob p, .os li {
+  max-width: 36em;
+}
+
+.computer { grid-column: 1 / -1; }
+.computer > .btn { align-self: flex-start; }
 
 /* ── responsive ───────────────────────────────────────────────────────── */
 @media (max-width: 980px) {
-  .head { grid-template-columns: 1fr; text-align: center; gap: 44px; }
-  .lead { margin-left: auto; margin-right: auto; }
-  .jumps { justify-content: center; }
-  .head-phone { max-width: 230px; }
+  .head { grid-template-columns: 1fr; gap: 44px; }
+  .head-phone { max-width: 230px; justify-self: start; }
   .step-grid { grid-template-columns: 1fr; gap: 40px; }
   .step-shots { position: static; max-width: 460px; width: 100%; justify-self: center; }
   .install { grid-template-columns: 1fr; }
@@ -744,7 +729,8 @@ code {
   .step { padding: 64px 0; }
   .num { width: 40px; height: 40px; font-size: 1.1rem; }
   .step-head { gap: 14px; }
-  .os, .mini, .prob, .option, .owner-warn { padding: 22px 20px; }
+  .os, .mini, .prob, .option { padding: 22px 20px; }
+  .os > .btn, .os-actions .btn { white-space: normal; text-align: center; }
   .two { grid-template-columns: 1fr; }
   .step-shots { gap: 12px; }
   .step-shots > :nth-child(2) { transform: translateY(24px); }

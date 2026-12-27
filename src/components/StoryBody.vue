@@ -88,7 +88,7 @@ h2 {
 .features {
   list-style: none;
   counter-reset: f;
-  margin: 0;
+  margin: 0 0 32px;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;

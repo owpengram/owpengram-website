@@ -15,16 +15,17 @@ const open = ref(false)
   <section class="section section--rule security" id="security">
     <div class="container">
       <div class="section-head section-head--quiet" v-reveal>
-        <h2>What is encrypted, and who can read it</h2>
+        <h2>How your chats are protected</h2>
       </div>
 
       <div class="answers" v-reveal="60">
         <p>
-          <strong>On our public server</strong>, your regular chats, groups and channels
-          are stored on our server, so we, as the people who run it, could technically
-          read them. Secret chats (in the Android and iOS apps) and one-to-one calls are
-          end-to-end encrypted: the server only passes them along and cannot read or
-          hear them.
+          <strong>On our public server</strong>, your chats are encrypted on the way to
+          the server and kept private. We do not read your conversations: message content
+          is reviewed only when it is reported to us or when we investigate a breach of
+          our Terms. For chats only you and the other person can open, use Secret chats
+          (in the Android and iOS apps) or one-to-one calls: they are end-to-end
+          encrypted, and the server cannot read or hear them.
         </p>
         <p>
           <strong>On your own server</strong>, your messages, media and accounts stay in

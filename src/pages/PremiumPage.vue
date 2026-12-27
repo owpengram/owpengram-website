@@ -34,7 +34,7 @@ const plans = PREMIUM.plans.map((p) => {
       </div>
       <div class="hero-phones">
         <PhoneFrame src="/shots/phone-premium-bot.webp" alt="Premium Bot: buy Premium, gift Premium or a rare username, priced in Stars" eager />
-        <PhoneFrame src="/shots/phone-stars.webp" video="/loops/stars.mp4" alt="Settings, then the Stars screen with the balance and a Buy More Stars button" eager />
+        <PhoneFrame src="/shots/phone-stars.webp" alt="The Stars screen with the balance and a Buy More Stars button" eager />
       </div>
     </section>
 

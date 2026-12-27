@@ -57,26 +57,30 @@ async function submit(event) {
         </div>
 
         <form class="card-form" @submit="submit">
-          <label class="visually-hidden" for="contact-email">Your email</label>
-          <input
-            id="contact-email"
-            class="email-input"
-            v-model="email"
-            type="email"
-            placeholder="Your email"
-            autocomplete="email"
-            required
-            :disabled="status === 'sending'"
-          />
-          <label class="visually-hidden" for="contact-message">Message</label>
-          <textarea
-            id="contact-message"
-            v-model="message"
-            placeholder="Message"
-            rows="2"
-            required
-            :disabled="status === 'sending'"
-          />
+          <!-- Visible labels rather than placeholders: a placeholder vanishes
+               as soon as you type and was too faint to read (3.7:1). -->
+          <div class="field field--email">
+            <label for="contact-email">Your email</label>
+            <input
+              id="contact-email"
+              class="email-input"
+              v-model="email"
+              type="email"
+              autocomplete="email"
+              required
+              :disabled="status === 'sending'"
+            />
+          </div>
+          <div class="field field--msg">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              v-model="message"
+              rows="2"
+              required
+              :disabled="status === 'sending'"
+            />
+          </div>
           <div class="row">
             <button
               type="submit"
@@ -162,9 +166,21 @@ h2 {
     "msg   msg";
 }
 
-.email-input { grid-area: email; }
-.card-form textarea { grid-area: msg; }
-.card-form .row { grid-area: btns; }
+.field--email { grid-area: email; }
+.field--msg { grid-area: msg; }
+.card-form .row { grid-area: btns; align-self: end; }
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--panel-ink);
+}
 
 .row {
   display: flex;

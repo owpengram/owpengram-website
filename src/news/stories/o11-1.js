@@ -5,11 +5,11 @@ export default {
   tag: 'Release',
   summary:
     'Screen sharing in calls is smooth now, and you can share your game or video sound, even with your mic off.',
-  // Its own cover, cut from a real frame of the desktop app, so it never
+  // Its own cover: a real screen-sharing call in the desktop app, so it never
   // repeats the O11 poster next to the O11 card or on this story's page.
   cover: {
     image: '/news/o11-1-cover.jpg',
-    alt: 'OwpenGram on a computer: a conversation and the chat theme picker',
+    alt: 'A one-to-one call in OwpenGram for desktop, showing a racing game shared from the other person’s screen',
   },
   body: [
     {

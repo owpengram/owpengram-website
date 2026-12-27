@@ -66,12 +66,7 @@ const choice = computed(() => {
       <IconSvg :name="choice.icon" /> {{ choice.label }}
     </RouterLink>
 
-    <p v-if="meta && choice.web" class="smart-note">
-      The iPhone app is installed from a computer for now: an IPA signed with your own
-      Apple ID (with a free Apple ID, again every 7 days). The App Store version is planned.
-      <RouterLink to="/download#ios">How to install the app</RouterLink>
-    </p>
-    <p v-else-if="meta" class="smart-meta">
+    <p v-if="meta" class="smart-meta">
       <template v-if="choice.file">
         <span>{{ choice.detail || choice.file }}</span>
         <span v-if="choice.size" class="dot">{{ choice.size }}</span>
@@ -106,18 +101,7 @@ const choice = computed(() => {
   color: var(--muted);
 }
 
-.smart-note {
-  max-width: 34rem;
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: var(--muted);
-  text-align: center;
-}
-
-.smart-note a,
 .smart-meta a { color: var(--body); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-.smart-note a:hover,
 .smart-meta a:hover { color: var(--ink); }
 
 /* Middle dots between the facts, never at the start of a wrapped line's

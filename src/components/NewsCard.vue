@@ -106,7 +106,7 @@ defineProps({
 .title {
   margin: 0;
   font-size: 1.3rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 
@@ -125,7 +125,7 @@ defineProps({
 }
 
 .news-card--large .body { padding: 36px 40px; }
-.news-card--large .title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.04em; line-height: 1.08; }
+.news-card--large .title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.025em; line-height: 1.08; }
 .news-card--large .cover { height: 100%; }
 
 @media (max-width: 860px) {

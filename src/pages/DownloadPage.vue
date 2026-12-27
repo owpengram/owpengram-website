@@ -197,7 +197,7 @@ const jumps = [
 
 h1 {
   font-size: clamp(2.6rem, 6.4vw, 4.8rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   margin-bottom: 18px;
 }
 

@@ -103,7 +103,7 @@ const more = computed(() => STORIES.filter((s) => s.slug !== route.params.slug).
 
 h1 {
   font-size: clamp(2.6rem, 7vw, 5rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 48px;
 }
@@ -132,7 +132,7 @@ img.cover { object-fit: cover; height: auto; }
 
 .more h2 {
   font-size: clamp(1.8rem, 3.4vw, 2.4rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   margin-bottom: 28px;
 }
 

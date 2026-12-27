@@ -33,7 +33,7 @@ const latest = STORIES.slice(0, 3)
 h2 {
   margin: 0;
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
 }
 
 .grid {

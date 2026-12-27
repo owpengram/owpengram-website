@@ -1,6 +1,6 @@
-Plus Jakarta Sans is licensed under the SIL Open Font License, Version 1.1.
+Onest is licensed under the SIL Open Font License, Version 1.1.
 
-Copyright 2020 The Plus Jakarta Sans Project Authors
-(https://github.com/tokotype/PlusJakartaSans)
+Copyright 2021 The Onest Project Authors
+(https://github.com/simpals/onest)
 
 Full licence text: https://openfontlicense.org/

@@ -33,7 +33,7 @@ const [first, ...rest] = STORIES
 
 h1 {
   font-size: clamp(3rem, 8vw, 5.6rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   margin-bottom: 12px;
 }
 

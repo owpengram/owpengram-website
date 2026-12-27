@@ -21,7 +21,7 @@
 
 h1 {
   font-size: clamp(2.2rem, 6vw, 4rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
 }
 
 .cta {

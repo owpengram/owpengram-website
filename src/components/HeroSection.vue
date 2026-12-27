@@ -110,7 +110,7 @@ const latest = STORIES[0]
 h1 {
   font-size: clamp(2.6rem, 6.6vw, 5.8rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   margin: 0 auto 28px;
 }
 

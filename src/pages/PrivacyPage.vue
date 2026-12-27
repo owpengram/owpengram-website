@@ -81,7 +81,7 @@ const configured = !!ANALYTICS.token
 
 h1 {
   font-size: clamp(2.4rem, 6vw, 3.8rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 
 h2 {

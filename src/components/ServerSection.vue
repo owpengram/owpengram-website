@@ -46,7 +46,7 @@ import IconSvg from './IconSvg.vue'
 
 .copy h2 {
   font-size: clamp(2.2rem, 4.4vw, 3.4rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   margin-bottom: 20px;
 }
 

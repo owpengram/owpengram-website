@@ -71,7 +71,7 @@ import SetupDemo from './SetupDemo.vue'
 
 h2 {
   font-size: clamp(2.2rem, 4.6vw, 3.6rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   margin-bottom: 22px;
 }
 

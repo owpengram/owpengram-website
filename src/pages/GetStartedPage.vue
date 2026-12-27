@@ -369,7 +369,7 @@ const jumps = [
 
 h1 {
   font-size: clamp(2.5rem, 5.4vw, 4.4rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   line-height: 1.04;
 }
 
@@ -422,7 +422,7 @@ h1 span { display: block; }
 
 .step-head h2 {
   font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   margin: 0 0 8px;
 }
 

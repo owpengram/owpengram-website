@@ -156,7 +156,7 @@ const fmt = (n) => n.toLocaleString('en-US')
 
 h1 {
   font-size: clamp(2.6rem, 5.6vw, 4.6rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   line-height: 1.02;
 }
 
@@ -258,7 +258,7 @@ h1 span { display: block; }
   color: var(--ink);
   font-size: 2.2rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 

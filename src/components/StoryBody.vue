@@ -73,7 +73,7 @@ defineProps({
 
 h2 {
   font-size: clamp(1.7rem, 3.4vw, 2.4rem);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   margin: 64px 0 28px;
 }
 
@@ -111,7 +111,7 @@ h2 {
 .features h3 {
   margin: 0 0 8px;
   font-size: 1.14rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   line-height: 1.3;
 }
 

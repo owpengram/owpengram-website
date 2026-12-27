@@ -4,10 +4,6 @@ import router from './router.js'
 import './style.css'
 import ripple from './directives/ripple.js'
 import { FAQ } from './data.js'
-import { applyFontPreview } from './fontPreview.js'
-
-// Local-only font comparison (?font=1/2/3); inert on the public site.
-applyFontPreview()
 
 const app = createApp(App)
 app.use(router)

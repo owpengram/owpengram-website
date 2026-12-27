@@ -148,7 +148,7 @@ import ServerCatalog from '../components/ServerCatalog.vue'
 
 h1 {
   font-size: clamp(2.6rem, 6vw, 4.8rem);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
 }
 
 .lead { font-size: 1.15rem; line-height: 1.7; }

@@ -190,7 +190,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
   font-weight: 800;
   color: var(--ink);
   font-size: 1.05rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .brand img { width: 32px; height: 32px; }

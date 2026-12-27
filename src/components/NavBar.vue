@@ -46,12 +46,16 @@ function startSpy() {
     },
     { rootMargin: '-45% 0px -50% 0px' },
   )
-  nextTick(() => SPY_IDS.forEach((id) => {
-    const el = document.getElementById(id)
-    if (el) spyObserver.observe(el)
-  }))
+  // The page renders after the nav does: wait for its sections a few frames.
+  let tries = 0
+  const attach = () => {
+    const els = SPY_IDS.map((id) => document.getElementById(id)).filter(Boolean)
+    if (els.length < SPY_IDS.length && tries++ < 60) return requestAnimationFrame(attach)
+    els.forEach((el) => spyObserver.observe(el))
+  }
+  nextTick(attach)
 }
-onMounted(startSpy)
+onMounted(() => router.isReady().then(startSpy))
 onUnmounted(() => spyObserver?.disconnect())
 watch(() => route.path, startSpy)
 

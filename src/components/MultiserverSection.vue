@@ -8,7 +8,6 @@ import ScreenshotPair from './ScreenshotPair.vue'
   <section class="section section--rule multiserver" id="multiserver">
     <div class="container inner">
       <div class="copy" v-reveal>
-        <span class="eyebrow">Multi-server</span>
         <h2>Pick a network per account</h2>
         <p>
           Sign in to the official Telegram network, our public OwpenGram server,

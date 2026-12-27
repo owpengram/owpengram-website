@@ -109,7 +109,10 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-p { margin: 0 0 1rem; text-wrap: pretty; }
+p { margin: 0 0 1rem; }
+
+/* No one-word last lines in running text either. */
+p, li, dd, small, figcaption { text-wrap: pretty; }
 
 a { color: var(--accent-bright); text-decoration: none; }
 

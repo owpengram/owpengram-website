@@ -87,11 +87,11 @@ export const FAQ = [
   },
   {
     q: 'Can I use my Telegram account in it?',
-    a: 'Yes. OwpenGram uses the MTProto protocol, so you can connect to the official Telegram network, your own OwpenGram server, or any compatible third-party node — all from the same app. The server speaks API layers 225 through 237 and admits each client on the exact layer it announces, so an older build keeps working after the server moves forward.',
+    a: 'Yes. OwpenGram speaks the same language as Telegram’s apps, so one app signs in to the official Telegram network, to our server and to your own, side by side. An older OwpenGram app keeps working after a server is updated.',
   },
   {
     q: 'Can I use multiple servers at once?',
-    a: 'Yes. The OwpenGram clients let you add multiple accounts, each connected to a different server — official Telegram, your own instance, or a friend\'s node — all in one app, up to 50 accounts in total. Data for each account is scoped to the server it came from, so two servers never bleed into each other.',
+    a: 'Yes. Add several accounts, each on its own server: Telegram, our server, your own or a friend’s, up to 50 accounts in one app. Each account’s data stays on the server it belongs to, so two servers never mix.',
   },
   {
     q: 'Can I run my own server?',
@@ -99,7 +99,7 @@ export const FAQ = [
   },
   {
     q: 'How do I connect the app to my server?',
-    a: 'Type its address. On the server-selection screen choose Add server and enter host:port — the client asks the server for its public key, data-centre id, name and icon, and fills in the rest by itself. No key files to copy around. Operators can also hand out a link that pre-fills the address.',
+    a: 'Type its address. On the Choose a server screen tap Add a server and enter the address and port, for example chat.example.com:2398. The app asks the server for everything else it needs, including its name and picture. No key files to copy around. A server’s owner can also send you a link or a QR code that fills in the address for you.',
   },
   {
     q: 'Is OwpenGram the same as OpenGram?',
@@ -159,8 +159,8 @@ export const SECURITY = [
   },
   {
     icon: 'call',
-    title: 'Calls key themselves',
-    text: 'One-to-one voice and video agree their key with a Diffie-Hellman exchange between the two devices, and verify it with the usual emoji fingerprint.',
+    title: 'One-to-one calls, end to end',
+    text: 'The two devices agree on the key for a voice or video call between themselves (a Diffie-Hellman exchange), and you can compare the emoji on both screens to check it.',
   },
   {
     icon: 'server',
@@ -175,7 +175,7 @@ export const SECURITY = [
   {
     icon: 'code',
     title: 'Auditable, all of it',
-    text: 'Apache-2.0 for the server, GPL for the clients, every line on GitHub. Nothing is withheld for a paid build, so there is no closed part left to trust.',
+    text: 'Apache-2.0 for the server, GPL for the clients. Every line of the apps and the server is on GitHub, and nothing is held back for a paid build.',
   },
 ]
 
@@ -542,7 +542,7 @@ export const PLATFORMS = [
 export const BENEFITS = [
   {
     id: 'no-phone',
-    title: 'No phone number needed.',
+    title: 'No phone number needed',
     text: 'Sign up with just an email. You get an anonymous +0 number that can never be a real phone, so nobody can find you by yours.',
     visual: {
       phones: [
@@ -552,7 +552,7 @@ export const BENEFITS = [
   },
   {
     id: 'servers',
-    title: 'Join ours, or run your own.',
+    title: 'Join ours, or run your own',
     text: 'One app holds your accounts side by side: our free public server, your Telegram account, and any other OwpenGram server. Our server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community.',
     link: { to: '/server', label: 'How self-hosting works' },
     visual: {
@@ -562,7 +562,7 @@ export const BENEFITS = [
   },
   {
     id: 'devices',
-    title: 'On every screen you own.',
+    title: 'On every screen you own',
     text: 'Windows, macOS, Linux, Android, iOS and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
     visual: {
       window: { src: '/shots/desktop-themes.webp', video: '/loops/themes.mp4', alt: 'OwpenGram on a computer: switching chat themes from yellow to blue and purple' },
@@ -571,7 +571,7 @@ export const BENEFITS = [
   },
   {
     id: 'ai',
-    title: 'Your own AI.',
+    title: 'Your own AI',
     text: 'Make a message friendlier or more formal, fix it or translate it with one tap. Read voice messages instead of listening to them. The AI runs on the server itself.',
     // Premium in one line instead of a block of its own; /premium has the rest.
     note: 'Extras like the AI tools and bigger uploads come with Premium on our public server, paid in Stars.',

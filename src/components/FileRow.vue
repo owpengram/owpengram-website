@@ -11,6 +11,9 @@ const props = defineProps({
   icon: { type: String, default: '' },
   // From resolveAsset(): { name, size, url, sha256, missing }
   file: { type: Object, required: true },
+  // The one file to pick on its card gets the filled button; the rest get
+  // the quiet one.
+  primary: { type: Boolean, default: false },
 })
 
 const copied = ref(false)
@@ -34,19 +37,22 @@ async function copy() {
         <code>{{ file.name }}</code>
         <span v-if="file.size" class="size">{{ formatSize(file.size) }}</span>
       </p>
-      <p v-if="file.sha256" class="hash">
-        <span class="hash-label">SHA-256</span>
-        <code class="hash-value">{{ file.sha256 }}</code>
-        <button type="button" class="copy" @click="copy" :aria-label="`Copy the SHA-256 of ${file.name}`">
-          {{ copied ? 'Copied' : 'Copy' }}
-        </button>
-      </p>
+      <details v-if="file.sha256" class="hash">
+        <summary>Checksum</summary>
+        <p class="hash-body">
+          <span class="hash-label">SHA-256</span>
+          <code class="hash-value">{{ file.sha256 }}</code>
+          <button type="button" class="copy" @click="copy" :aria-label="`Copy the SHA-256 of ${file.name}`">
+            {{ copied ? 'Copied' : 'Copy' }}
+          </button>
+        </p>
+      </details>
     </div>
     <a
       :href="file.url"
-      class="btn btn-primary dl"
+      class="btn dl"
+      :class="primary ? 'btn-primary' : 'btn-ghost'"
       :aria-label="file.missing ? `Open the release page for ${file.name}` : `Download ${file.name}`"
-      v-ripple
     >
       <IconSvg name="download" /> {{ file.missing ? 'Release page' : 'Download' }}
     </a>
@@ -102,13 +108,45 @@ code {
 .size { color: var(--muted); font-weight: 600; }
 
 .hash {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.hash summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--body);
+  list-style: none;
+}
+
+.hash summary::-webkit-details-marker { display: none; }
+
+/* A small chevron that turns when the row is open. */
+.hash summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.hash[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+
+.hash-body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
   margin: 8px 0 0;
   font-size: 0.74rem;
-  color: var(--muted);
 }
 
 .hash-label {
@@ -135,6 +173,7 @@ code {
 
 @media (hover: hover) {
   .copy:hover { color: var(--ink); border-color: var(--line-strong); }
+  .hash summary:hover { color: var(--ink); }
 }
 
 .dl { padding: 12px 20px; }

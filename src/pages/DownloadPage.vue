@@ -15,11 +15,17 @@ const detected = usePlatform()
 // 'linux-deb' and 'linux-rpm' both mean the Linux card.
 const mine = computed(() => (detected.value || '').replace(/-.*/, ''))
 
+// One filled button per card: the file to pick on that system (the first
+// one, or the .rpm on a Linux that uses rpm); every other file gets the quiet
+// button. The visitor's own system comes first.
 const platforms = computed(() =>
-  DOWNLOAD_PLATFORMS.map((p) => ({
-    ...p,
-    resolved: p.files.map((f) => ({ ...f, res: resolveAsset(assets.value, f.repo ?? p.repo, f) })),
-  })),
+  DOWNLOAD_PLATFORMS.map((p) => {
+    const pick = detected.value === 'linux-rpm' && p.id === 'linux' ? p.files.findIndex((f) => f.linux === 'rpm') : 0
+    return {
+      ...p,
+      resolved: p.files.map((f, i) => ({ ...f, primary: i === pick, res: resolveAsset(assets.value, f.repo ?? p.repo, f) })),
+    }
+  }).sort((a, b) => (b.id === mine.value) - (a.id === mine.value)),
 )
 
 const SERVER_REPO = 'owpengram-server'
@@ -40,15 +46,15 @@ const jumps = [
 <template>
   <div class="download-page">
     <header class="head container">
-      <h1>Get OwpenGram. It’s free.</h1>
+      <h1 class="h1-page">Get OwpenGram. It’s free</h1>
       <p class="lead">
         Every file is built from the open source code in its repository, and each one
         lists its SHA-256 so you can check what you got.
       </p>
-      <SmartDownload />
+      <SmartDownload align="start" />
       <RouterLink to="/get-started" class="guide-link">
         <IconSvg name="phone" />
-        <span>New to OwpenGram? <strong>How to install it on your phone and sign in</strong>, step by step</span>
+        <span>New to OwpenGram? <strong>Get started</strong>: install the app, pick a server and sign in, step by step</span>
       </RouterLink>
       <nav class="jumps" aria-label="Platforms">
         <a v-for="j in jumps" :key="j.id" :href="`#${j.id}`" :class="{ mine: j.id === mine }">
@@ -86,6 +92,7 @@ const jumps = [
             :text="f.text"
             :icon="f.icon"
             :file="f.res"
+            :primary="f.primary"
           />
         </div>
 
@@ -101,7 +108,7 @@ const jumps = [
             </li>
           </ol>
           <div v-if="p.link || p.guide" class="step-links">
-            <RouterLink v-if="p.guide" to="/get-started" class="link-arrow">How to sign in</RouterLink>
+            <RouterLink v-if="p.guide" to="/get-started" class="link-arrow">Get started</RouterLink>
             <a v-if="p.link" :href="p.link.href" target="_blank" rel="noopener" class="link-arrow">{{ p.link.label }}</a>
           </div>
         </aside>
@@ -154,11 +161,12 @@ const jumps = [
             </div>
           </header>
           <FileRow
-            v-for="a in archives"
+            v-for="(a, i) in archives"
             :key="a.file"
             :label="a.label"
             :icon="a.icon"
             :file="a.res"
+            :primary="i === 0"
           />
         </div>
         <aside class="steps">
@@ -175,8 +183,8 @@ const jumps = [
       <section class="verify">
         <h2>Check a download</h2>
         <p>
-          Compare the file’s SHA-256 with the one listed next to it. The value comes from GitHub,
-          which records it when the file is uploaded to the release.
+          Compare the file’s SHA-256 with the one under <strong>Checksum</strong> next to it. The
+          value comes from GitHub, which records it when the file is uploaded to the release.
         </p>
         <div class="verify-grid">
           <div><span>Windows (PowerShell)</span><code class="cmd">Get-FileHash .\OwpenGram-setup-x64.exe</code></div>
@@ -201,19 +209,13 @@ const jumps = [
 }
 
 .head {
-  text-align: center;
+  max-width: 1080px;
   margin-bottom: 56px;
-}
-
-h1 {
-  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
-  letter-spacing: -0.03em;
-  margin-bottom: 18px;
 }
 
 .lead {
   max-width: 640px;
-  margin: 0 auto 32px;
+  margin: 0 0 32px;
   font-size: 1.1rem;
   line-height: 1.65;
 }
@@ -225,7 +227,7 @@ h1 {
   gap: 10px;
   width: fit-content;
   max-width: 100%;
-  margin: 26px auto 0;
+  margin: 26px 0 0;
   padding: 10px 18px;
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
   border-radius: 999px;
@@ -251,7 +253,7 @@ h1 {
 .jumps {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
   margin-top: 36px;
 }
@@ -357,12 +359,11 @@ h1 {
   text-underline-offset: 3px;
 }
 
+/* Part of the card, not a card of its own: a column beside the files on
+   wide screens, under a hairline when the card is one column. */
 .steps {
   min-width: 0;
-  padding: 22px 24px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
+  padding-top: 4px;
   align-self: start;
 }
 
@@ -418,12 +419,13 @@ h1 {
 
 .verify {
   margin-top: 36px;
-  text-align: center;
 }
 
 .verify h2 { font-size: 1.6rem; }
 
-.verify > p { max-width: 640px; margin: 0 auto 20px; }
+.verify > p { max-width: 640px; margin: 0 0 20px; }
+
+.verify strong { color: var(--ink); }
 
 .verify-grid {
   display: grid;
@@ -446,6 +448,7 @@ h1 {
 
 @media (max-width: 900px) {
   .plat { grid-template-columns: 1fr; gap: 24px; }
+  .steps { padding-top: 22px; border-top: 1px solid var(--line); }
   .verify-grid { grid-template-columns: 1fr; }
 }
 

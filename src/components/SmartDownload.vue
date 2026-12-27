@@ -13,6 +13,8 @@ import IconSvg from './IconSvg.vue'
 defineProps({
   // Show the file name, size and the "other systems" link under the button.
   meta: { type: Boolean, default: true },
+  // 'center' under a centred heading, 'start' on a left-aligned page.
+  align: { type: String, default: 'center' },
 })
 
 const platform = usePlatform()
@@ -83,7 +85,7 @@ const choice = computed(() => {
 </script>
 
 <template>
-  <div class="smart">
+  <div class="smart" :class="`smart--${align}`">
     <a
       v-if="choice.href"
       :href="choice.href"
@@ -149,6 +151,9 @@ const choice = computed(() => {
   color: var(--line-strong);
 }
 .dot.line-start::before { visibility: hidden; }
+
+.smart--start { align-items: flex-start; }
+.smart--start .smart-meta { justify-content: flex-start; }
 
 @media (max-width: 480px) {
   .smart { width: 100%; }

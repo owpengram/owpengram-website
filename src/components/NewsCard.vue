@@ -66,10 +66,11 @@ defineProps({
   .news-card:hover .cover img { transform: scale(1.03); }
 }
 
+/* Top corner: posters carry their text along the bottom. */
 .play {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: 14px;
+  top: 14px;
   display: grid;
   place-items: center;
   width: 40px;

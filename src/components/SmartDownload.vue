@@ -45,7 +45,6 @@ const choice = computed(() => {
     file: res.name,
     size: formatSize(res.size),
     detail: pick.detail,
-    note: pick.note,
     platformId: plat.id,
   }
 })
@@ -85,7 +84,6 @@ const choice = computed(() => {
         <span class="dot"><RouterLink v-if="whatsNew" :to="whatsNew">What’s new in {{ tag }}</RouterLink><template v-else>Version {{ tag }}</template></span>
       </template>
     </p>
-    <p v-if="meta && choice.note" class="smart-note">{{ choice.note }}</p>
   </div>
 </template>
 

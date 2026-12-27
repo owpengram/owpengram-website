@@ -360,22 +360,19 @@ export const DOWNLOAD_PLATFORMS = [
  * What the big Download button offers on each system. `platform` + `asset`
  * point into DOWNLOAD_PLATFORMS; `page` sends the visitor to /download
  * instead, where there is no single right file (a Linux we cannot name).
- * `note` is the one-line install heads-up under the button, cut down from
- * that platform's install steps. On iPhone and iPad the button opens the web
- * version: the app itself installs from a computer for now.
+ * On iPhone and iPad the button opens the web version: the app itself
+ * installs from a computer for now.
  */
 export const SMART_DOWNLOAD = {
   windows: {
     label: 'Windows',
     platform: 'windows',
     asset: 'OwpenGram-setup-x64.exe',
-    note: 'Not code-signed yet: if Windows says “Windows protected your PC”, click More info, then Run anyway.',
   },
   macos: {
     label: 'macOS',
     platform: 'macos',
     asset: 'OwpenGram-macos.dmg',
-    note: 'Not notarized by Apple yet: the first time, allow it in System Settings → Privacy & Security → Open Anyway.',
   },
   'linux-deb': { label: 'Linux', detail: '.deb for Ubuntu and Debian', platform: 'linux', asset: 'OwpenGram.deb' },
   'linux-rpm': { label: 'Linux', detail: '.rpm for Fedora and RHEL', platform: 'linux', asset: 'OwpenGram.rpm' },
@@ -384,7 +381,6 @@ export const SMART_DOWNLOAD = {
     label: 'Android',
     platform: 'android',
     asset: 'OwpenGram.apk',
-    note: 'Android asks once whether your browser may install apps: tap Settings → Allow from this source.',
   },
   ios: { label: 'iOS', web: true },
 }

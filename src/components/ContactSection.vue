@@ -102,6 +102,14 @@ async function submit(event) {
             aria-hidden="true"
           />
 
+          <!-- Said where the message goes: the form posts to FormSubmit's relay
+               (formsubmit.co/ajax above), which emails it to us. -->
+          <p class="relay">
+            Messages from this form reach us by email through
+            <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>.
+            <RouterLink to="/privacy">Privacy</RouterLink>
+          </p>
+
           <p v-if="status === 'success'" class="feedback feedback--ok" role="status">
             Sent. We'll reply to your email.
           </p>
@@ -255,6 +263,20 @@ textarea:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
+}
+
+.relay {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--panel-muted);
+}
+
+.relay a {
+  color: var(--panel-body);
+  text-decoration: underline;
+  text-decoration-color: var(--panel-line);
+  text-underline-offset: 3px;
 }
 
 .feedback {

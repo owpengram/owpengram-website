@@ -11,8 +11,8 @@ const configured = !!ANALYTICS.token
   <article class="privacy container">
     <h1 class="h1-page">Privacy</h1>
     <p class="lead">
-      Mostly about owpengram.org itself; the last part covers your messages on our public
-      server. The apps and our public server also have their own
+      What this website collects and asks other services for, and what happens to your messages
+      on our public server. The apps and our public server also have their own
       <a :href="LINKS.tos" target="_blank" rel="noopener">Terms of Service</a>.
     </p>
 
@@ -29,7 +29,7 @@ const configured = !!ANALYTICS.token
 
     <h2>Analytics, only if you allow them</h2>
     <p>
-      If you click Accept, the site loads Cloudflare Web Analytics. It counts page views and
+      If you click Allow, the site loads Cloudflare Web Analytics. It counts page views and
       tells us which pages people come from and read, which browser and system they use, and
       which country they are in. It sets no cookies and does not follow you to other sites. We
       use it to see which pages help people and which ones need work. No ads, ever.
@@ -84,11 +84,6 @@ const configured = !!ANALYTICS.token
   padding-bottom: 110px;
 }
 
-h1 {
-  font-size: clamp(2.4rem, 6vw, 3.8rem);
-  letter-spacing: -0.03em;
-}
-
 h2 {
   margin-top: 44px;
   font-size: 1.4rem;
@@ -116,6 +111,9 @@ ul {
   gap: 10px;
   padding-left: 20px;
 }
+
+/* About 75 characters a line at most, so the text reads in one sweep. */
+p, li { max-width: 34em; }
 
 li strong { color: var(--ink); }
 

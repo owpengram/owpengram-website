@@ -53,7 +53,7 @@ const year = new Date().getFullYear()
         <div class="fcol">
           <h4>Learn</h4>
           <RouterLink :aria-current="null" to="/#features"><IconSvg name="check" /> Features</RouterLink>
-          <RouterLink to="/get-started"><IconSvg name="phone" /> How to sign in</RouterLink>
+          <RouterLink to="/get-started"><IconSvg name="phone" /> Get started</RouterLink>
           <RouterLink to="/premium"><IconSvg name="spark" /> Premium</RouterLink>
           <RouterLink to="/news"><IconSvg name="channel" /> News</RouterLink>
           <RouterLink to="/server"><IconSvg name="server" /> Self-host</RouterLink>
@@ -104,7 +104,7 @@ const year = new Date().getFullYear()
         <a :href="LINKS.tosStars" target="_blank" rel="noopener">Stars Terms</a>
         <a :href="LINKS.tosPremium" target="_blank" rel="noopener">Premium Terms</a>
         <RouterLink to="/privacy">Privacy</RouterLink>
-        <button type="button" class="cookie-link" @click="reopen">Cookie settings</button>
+        <button type="button" class="cookie-link" @click="reopen">Privacy choices</button>
       </nav>
       <span class="licences">Server Apache-2.0 · Clients GPL</span>
     </div>

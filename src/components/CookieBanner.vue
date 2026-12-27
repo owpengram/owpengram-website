@@ -1,8 +1,9 @@
 <script setup>
 import { useConsent } from '../composables/useConsent.js'
 
-// Small and at the bottom, never over the content's middle. Accept and Decline
-// are the same size and weight on purpose: no nudging.
+// Small and at the bottom, never over the content's middle. Allow and Decline
+// are the same size and weight on purpose: no nudging. On a phone it is a
+// short strip, text beside the two buttons, under a sixth of the screen.
 const { bannerOpen, choice, accept, decline, close } = useConsent()
 </script>
 
@@ -17,9 +18,9 @@ const { bannerOpen, choice, accept, decline, close } = useConsent()
       </p>
       <div class="actions">
         <button type="button" class="choice" :class="{ current: choice === 'denied' }" @click="decline">Decline</button>
-        <button type="button" class="choice" :class="{ current: choice === 'granted' }" @click="accept">Accept</button>
+        <button type="button" class="choice" :class="{ current: choice === 'granted' }" @click="accept">Allow</button>
+        <button v-if="choice" type="button" class="x" aria-label="Close" @click="close">×</button>
       </div>
-      <button v-if="choice" type="button" class="x" aria-label="Close" @click="close">×</button>
     </div>
   </Transition>
 </template>
@@ -99,7 +100,35 @@ const { bannerOpen, choice, accept, decline, close } = useConsent()
 .consent-enter-active, .consent-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
 .consent-enter-from, .consent-leave-to { opacity: 0; transform: translateY(10px); }
 
-@media (max-width: 480px) {
-  .consent { left: 12px; bottom: 12px; width: calc(100vw - 24px); }
+@media (max-width: 600px) {
+  .consent {
+    left: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px 12px 14px;
+    border-radius: 14px;
+  }
+
+  /* Still the dialog's name for screen readers, just not drawn. */
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .text { margin: 0; font-size: 0.8rem; line-height: 1.45; }
+
+  .actions { display: flex; flex-direction: column; gap: 6px; }
+
+  .choice { padding: 8px 14px; font-size: 0.84rem; }
+
+  .x { position: static; width: auto; height: 24px; font-size: 1.1rem; }
 }
 </style>

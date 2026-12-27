@@ -60,6 +60,14 @@ const configured = !!ANALYTICS.token
       <li>The public numbers, until you close the tab.</li>
     </ul>
 
+    <h2>Your messages on our public server</h2>
+    <p>
+      We do not read your private conversations. The content of a message is reviewed only when it
+      is reported to us or when we investigate a breach of our
+      <a :href="LINKS.tos" target="_blank" rel="noopener">Terms of Service</a>. Secret chats and
+      one-to-one calls are end-to-end encrypted, and we cannot read or hear them.
+    </p>
+
     <h2>Hosting</h2>
     <p>
       The site is static files served by Cloudflare. Like any web host, it handles your IP address

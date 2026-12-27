@@ -21,8 +21,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 // on screen.
 const nav = [
   { to: '/#features', label: 'Features' },
-  // The one link an ordinary visitor most needs, so it stands out a little.
-  { to: '/get-started', label: 'Get started', emph: true },
+  { to: '/get-started', label: 'Get started' },
   { to: '/premium', label: 'Premium' },
   { to: '/server', label: 'Self-host' },
   { to: '/news', label: 'News' },
@@ -142,7 +141,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
           v-for="l in nav"
           :key="l.to"
           :to="l.to"
-          :class="{ active: isActive(l.to), emph: l.emph }"
+          :class="{ active: isActive(l.to) }"
           :aria-current="isActive(l.to) ? (l.to.includes('#') ? 'location' : 'page') : undefined"
           @click="go($event, l.to)"
         >{{ l.label }}</RouterLink>
@@ -250,9 +249,6 @@ const solid = computed(() => scrolled.value || route.path !== '/')
 .links a:hover { color: var(--ink); }
 .links a.active { color: var(--ink); }
 
-.links a.emph { color: var(--accent-bright); }
-.links a.emph:hover,
-.links a.emph.active { color: var(--ink); }
 
 .follow { position: relative; }
 

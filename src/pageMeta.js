@@ -30,9 +30,9 @@ export const PAGE_META = {
       'Run a private messenger server for your family, team or community in three steps: one download, PostgreSQL built in, no Docker. Plus the list of public servers.',
   },
   '/privacy': {
-    title: 'Privacy on this website | OwpenGram',
+    title: 'Privacy | OwpenGram',
     description:
-      'What owpengram.org collects (only with your consent: privacy-friendly analytics), what it asks other services for, and how to change your choice.',
+      'What owpengram.org collects (only with your consent: privacy-friendly analytics), what it asks other services for, how to change your choice, and when a message on our public server is ever reviewed.',
   },
   '/news': {
     title: 'News | OwpenGram',

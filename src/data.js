@@ -179,6 +179,18 @@ export const SECURITY = [
   },
 ]
 
+// What happens to messages on our public server, word for word the same on
+// the home page and /privacy, and in the server's own Terms
+// (owpengram-server internal/terms/assets/tos.html). Split around "Terms" so
+// the pages can make that word a link.
+export const MODERATION = {
+  before:
+    'We do not read your private conversations. A message is reviewed only when it is reported to us, or when we have specific evidence that an account breaks our ',
+  terms: 'Terms',
+  after:
+    '. Secret chats (in the Android and iOS apps) and one-to-one calls are end-to-end encrypted: we cannot read or hear them.',
+}
+
 // ─── How it compares ─────────────────────────────────────────────────────────
 // Written to be fair rather than flattering: Matrix and Rocket.Chat are good
 // software aimed at a different problem, and the note under the table says so.

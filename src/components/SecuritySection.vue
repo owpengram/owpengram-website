@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { SECURITY, LINKS } from '../data.js'
+import { SECURITY, LINKS, MODERATION } from '../data.js'
 import IconSvg from './IconSvg.vue'
 
 // The plain answer first, one sentence per audience; the protocol detail is
@@ -21,11 +21,7 @@ const open = ref(false)
       <div class="answers" v-reveal="60">
         <p>
           <strong>On our public server</strong>, your chats are encrypted on the way to
-          the server and kept private. We do not read your conversations: message content
-          is reviewed only when it is reported to us or when we investigate a breach of
-          our Terms. For chats only you and the other person can open, use Secret chats
-          (in the Android and iOS apps) or one-to-one calls: they are end-to-end
-          encrypted, and the server cannot read or hear them.
+          the server. {{ MODERATION.before }}<a :href="LINKS.tos" target="_blank" rel="noopener">{{ MODERATION.terms }}</a>{{ MODERATION.after }}
         </p>
         <p>
           <strong>On your own server</strong>, your messages, media and accounts stay in
@@ -83,6 +79,7 @@ const open = ref(false)
 }
 
 .answers strong { color: var(--ink); }
+.answers a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
 .more {
   display: flex;

@@ -1,5 +1,5 @@
 <script setup>
-import { LINKS } from '../data.js'
+import { LINKS, MODERATION } from '../data.js'
 import { ANALYTICS } from '../config.js'
 import { useConsent } from '../composables/useConsent.js'
 
@@ -9,9 +9,10 @@ const configured = !!ANALYTICS.token
 
 <template>
   <article class="privacy container">
-    <h1>Privacy on this website</h1>
+    <h1 class="h1-page">Privacy</h1>
     <p class="lead">
-      This page is about owpengram.org itself. The apps and our public server have their own
+      Mostly about owpengram.org itself; the last part covers your messages on our public
+      server. The apps and our public server also have their own
       <a :href="LINKS.tos" target="_blank" rel="noopener">Terms of Service</a>.
     </p>
 
@@ -62,10 +63,7 @@ const configured = !!ANALYTICS.token
 
     <h2>Your messages on our public server</h2>
     <p>
-      We do not read your private conversations. The content of a message is reviewed only when it
-      is reported to us or when we investigate a breach of our
-      <a :href="LINKS.tos" target="_blank" rel="noopener">Terms of Service</a>. Secret chats and
-      one-to-one calls are end-to-end encrypted, and we cannot read or hear them.
+      {{ MODERATION.before }}<a :href="LINKS.tos" target="_blank" rel="noopener">{{ MODERATION.terms }}</a>{{ MODERATION.after }}
     </p>
 
     <h2>Hosting</h2>

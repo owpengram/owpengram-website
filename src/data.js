@@ -225,7 +225,7 @@ export const COMPARE = {
 
 export const RELEASE = {
   'owpengram-server': { tag: 'O11.1', date: '2026-12-24' },
-  'owpengram-desktop-client': { tag: 'O11.2', date: '2026-12-26' },
+  'owpengram-desktop-client': { tag: 'O11.2', date: '2026-12-27' },
   'owpengram-android-client': { tag: 'O11', date: '2026-12-23' },
   'owpengram-ios': { tag: 'O11', date: '2026-12-23' },
 }

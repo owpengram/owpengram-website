@@ -454,6 +454,14 @@ export const SERVER_INSTALL = {
 // these defaults; another server may set its own plans, prices and limits.
 
 export const PREMIUM = {
+  // What one Star costs on our public server, in US dollars, for the "≈ $"
+  // under each plan. From the server's default Stars packages
+  // (owpengram-server internal/app/cryptopay/settings.go DefaultPackages:
+  // 1000 Stars for $4.70, 2500 for $11.75 -- the same rate), which our public
+  // server sells at. If the packages are ever changed in its admin panel
+  // (table cryptopay_settings, column packages; NULL = the defaults), change
+  // this too.
+  starUsd: 4.7 / 1000,
   // Premium Bot's plans on our public server, in Stars.
   plans: [
     { months: 1, label: '1 month', stars: 265 },

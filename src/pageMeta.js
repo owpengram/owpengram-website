@@ -22,7 +22,7 @@ export const PAGE_META = {
   '/premium': {
     title: 'OwpenGram Premium, paid in Stars | OwpenGram',
     description:
-      'What OwpenGram Premium gives you, what stays free for everyone, and how to top up Stars with crypto right in the app. No bank card needed.',
+      'What OwpenGram Premium gives you and what it costs, what stays free for everyone, and how to top up Stars with crypto right in the app.',
   },
   '/server': {
     title: 'Run your own OwpenGram server | OwpenGram',

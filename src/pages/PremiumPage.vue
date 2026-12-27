@@ -2,8 +2,19 @@
 import { PREMIUM, LINKS } from '../data.js'
 import IconSvg from '../components/IconSvg.vue'
 import PhoneFrame from '../components/PhoneFrame.vue'
+import SmartDownload from '../components/SmartDownload.vue'
 
 const fmt = (n) => n.toLocaleString('en-US')
+
+// Each plan with what it costs a month and roughly in dollars. The per-month
+// line shows only where it is actually lower than the 1-month plan.
+const monthly = PREMIUM.plans.find((p) => p.months === 1)?.stars
+const plans = PREMIUM.plans.map((p) => {
+  const perMonth = Math.round(p.stars / p.months)
+  // To the nearest 5 cents: an estimate, not a quote.
+  const usd = Math.round((p.stars * PREMIUM.starUsd) / 0.05) * 0.05
+  return { ...p, perMonth: p.months > 1 && perMonth < monthly ? perMonth : null, usd: usd.toFixed(2) }
+})
 </script>
 
 <template>
@@ -13,11 +24,11 @@ const fmt = (n) => n.toLocaleString('en-US')
         <h1>More of OwpenGram. Paid in Stars.</h1>
         <p class="lead">
           Premium adds your own AI, voice messages as text, bigger files and more room for
-          everything. You pay with Stars, and you top up Stars with crypto right in the app. No
-          bank card anywhere. Everything else stays free for everyone.
+          everything. You pay with Stars, and you top up Stars right in the app. Pay with crypto
+          today; card payments are planned. Everything else stays free for everyone.
         </p>
         <div class="cta">
-          <a href="#plans" class="btn btn-primary btn-lg" v-ripple><IconSvg name="spark" /> See the plans</a>
+          <a href="#plans" class="btn btn-primary btn-lg">See the plans</a>
           <a href="#free" class="link-arrow">What is free</a>
         </div>
       </div>
@@ -48,21 +59,22 @@ const fmt = (n) => n.toLocaleString('en-US')
           <h2>Simple plans, in Stars</h2>
           <p>
             Prices on our public server. Stars there cost about a quarter of Telegram’s price,
-            and a longer plan costs less per month.
+            and the 6- and 12-month plans cost less per month.
           </p>
         </div>
         <ul class="plans">
-          <li v-for="plan in PREMIUM.plans" :key="plan.months" class="plan" :class="{ best: plan.best }">
+          <li v-for="plan in plans" :key="plan.months" class="plan" :class="{ best: plan.best }">
             <span v-if="plan.best" class="best-tag">Best value</span>
             <strong class="plan-label">{{ plan.label }}</strong>
             <span class="plan-price"><span class="star" aria-hidden="true">★</span> {{ fmt(plan.stars) }}</span>
             <span class="plan-unit">Stars</span>
-            <span v-if="plan.months > 1" class="plan-month">about {{ fmt(Math.round(plan.stars / plan.months)) }} a month</span>
+            <span class="plan-usd">≈ ${{ plan.usd }}</span>
+            <span v-if="plan.perMonth" class="plan-month">about {{ fmt(plan.perMonth) }} Stars a month</span>
           </li>
         </ul>
         <p class="fine">
-          Premium is paid with Stars you bought yourself. You can also give Premium to a friend from
-          Premium Bot.
+          Dollar amounts are approximate: what the Stars cost on our public server. Premium is paid
+          with Stars you bought yourself. You can also give Premium to a friend from Premium Bot.
           <a :href="LINKS.tosPremium" target="_blank" rel="noopener">Premium Terms</a> ·
           <a :href="LINKS.tosStars" target="_blank" rel="noopener">Stars Terms</a>
         </p>
@@ -129,10 +141,17 @@ const fmt = (n) => n.toLocaleString('en-US')
         <ul class="free">
           <li v-for="f in PREMIUM.free" :key="f"><IconSvg name="check" /> {{ f }}</li>
         </ul>
-        <p class="self">
+      </div>
+    </section>
+
+    <section class="section section--rule closing">
+      <div class="container">
+        <h2>Get OwpenGram</h2>
+        <SmartDownload />
+        <p class="small">Already have it? Open <strong>Settings</strong> → <strong>Premium</strong>.</p>
+        <p class="small self">
           Running your own server? You decide whether to sell Premium at all, and set its plans and
-          prices in the admin panel.
-          <RouterLink to="/server" class="link-arrow">Run your own server</RouterLink>
+          prices in the admin panel. <RouterLink to="/server">Run your own server</RouterLink>
         </p>
       </div>
     </section>
@@ -259,7 +278,8 @@ h1 span { display: block; }
 .star { color: #ffc93c; font-size: 0.8em; }
 
 .plan-unit { color: var(--muted); font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
-.plan-month { color: var(--body); font-size: 0.82rem; margin-top: 10px; }
+.plan-usd { color: var(--ink); font-size: 0.95rem; font-weight: 600; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.plan-month { color: var(--body); font-size: 0.82rem; margin-top: 4px; }
 
 .fine {
   max-width: 720px;
@@ -346,13 +366,30 @@ h1 span { display: block; }
 
 .free :deep(svg) { width: 18px; height: 18px; flex: none; margin-top: 4px; color: #3ecf8e; }
 
-.self {
-  max-width: 640px;
-  margin: 44px auto 0;
-  text-align: center;
+.closing { text-align: center; }
+
+.closing h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
 }
 
-.self .link-arrow { margin-left: 6px; }
+.closing .small {
+  max-width: 600px;
+  margin: 24px auto 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.closing .small strong { color: var(--body); }
+.closing .self { margin-top: 10px; }
+
+.closing .small a {
+  color: var(--body);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
 
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; text-align: center; }

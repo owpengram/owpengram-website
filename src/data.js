@@ -54,54 +54,56 @@ export const SCREENSHOTS = {
 
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
 
+// Ordered for ordinary visitors: what it is and how it differs from Telegram
+// first; the first six show on the page, the protocol detail comes later.
 export const FAQ = [
   {
     q: 'What is OwpenGram?',
-    a: 'OwpenGram is an open-source, self-hosted alternative to Telegram: a Telegram-compatible (MTProto) messenger server you run on your own hardware, plus Windows, macOS, Linux, Android, iOS and web clients. The name is Own + Open + Gram.',
+    a: 'A free, open-source messenger that looks and works like Telegram. Sign up on our public server with just an email, keep your Telegram account in the same app, or run your own server. There are apps for Windows, macOS, Linux, Android and iOS, and a web version. The name is Own + Open + Gram.',
   },
   {
-    q: 'Can I try it without setting up a server?',
-    a: 'Yes — that is the fastest way in. We run a public OwpenGram server, and it is already built into every client: install the app, pick OwpenGram on the server-selection screen, and sign in. No address to type, no key to paste, no Docker. When you want your own server later, you add it in the same app and keep both accounts side by side.',
-  },
-  {
-    q: 'What platforms are supported?',
-    a: 'Native clients for Windows, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iOS 15+, and a web client that runs in any browser (ours is at web.owpengram.org). The iOS app is an IPA file for now: install it with Sideloadly or AltStore using your own Apple ID; App Store and TestFlight builds are planned. The macOS build is not notarized yet, so the first time you open it, right-click the app and choose Open. On Windows the download is an installer that needs no administrator rights. On Linux there is a .deb package for Ubuntu and Debian, an .rpm for Fedora and RHEL (Rocky, AlmaLinux), and a .tar.gz with a per-user installer for any other recent distribution. The server ships as ready-to-run archives for Linux, Windows and macOS, on x64 and ARM, with PostgreSQL built in. It does not use Docker.',
+    q: 'How is this different from Telegram?',
+    a: 'Telegram is one network on Telegram’s own servers, and you need a phone number to join. OwpenGram is open source down to the server: anyone can run one, our public server needs only an email, and the same app keeps your Telegram account next to your OwpenGram ones.',
   },
   {
     q: 'Do I need a phone number to sign up?',
     a: 'No. On our public server you sign up with just an email address and get an anonymous +0 number that can never be a real phone, so nobody can find you by yours. A self-hosted server picks its own way in: email, phone number, or both.',
   },
   {
+    q: 'Can I try it without setting up a server?',
+    a: 'Yes — that is the fastest way in. We run a public OwpenGram server, and it is already built into every client: install the app, pick OwpenGram on the server-selection screen, and sign in. No address to type, no key to paste, no Docker. When you want your own server later, you add it in the same app and keep both accounts side by side.',
+  },
+  {
     q: 'Is it really free and open source?',
     a: 'Yes. The apps and the server are free, and all OwpenGram code is published on GitHub — the server under Apache-2.0, the clients under the GPL they inherit from the apps they are forked from. You can audit, modify and redistribute it. Our public server also offers Premium, paid in Stars, for extras such as the AI tools and bigger uploads; nothing in the code is held back for a paid build.',
+  },
+  {
+    q: 'What platforms are supported?',
+    a: 'Windows 10 and 11, macOS (Apple Silicon and Intel), Linux, Android 6.0+ and iOS 15+, plus a web version in any browser. The iPhone app is installed from a computer for now; the App Store version is planned. Install notes for each system are on the download page.',
   },
   {
     q: 'Is there a web version?',
     a: 'Yes. The OwpenGram web client runs in any modern browser with nothing to install. Our public server’s copy is at web.owpengram.org, and every OwpenGram server carries its own copy and serves it at its own address. Unlike the desktop and mobile apps it talks to one server: the one it was opened from. The source is in the owpengram-web-client repository.',
   },
   {
-    q: 'Is it compatible with Telegram?',
+    q: 'Can I use my Telegram account in it?',
     a: 'Yes. OwpenGram uses the MTProto protocol, so you can connect to the official Telegram network, your own OwpenGram server, or any compatible third-party node — all from the same app. The server speaks API layers 225 through 237 and admits each client on the exact layer it announces, so an older build keeps working after the server moves forward.',
+  },
+  {
+    q: 'Can I use multiple servers at once?',
+    a: 'Yes. The OwpenGram clients let you add multiple accounts, each connected to a different server — official Telegram, your own instance, or a friend\'s node — all in one app, up to 50 accounts in total. Data for each account is scoped to the server it came from, so two servers never bleed into each other.',
   },
   {
     q: 'Can I run my own server?',
     a: 'Yes. Download the server archive for your system from the latest GitHub release, unpack it and run start.sh, or start.bat on Windows. No Docker, no separate database and no compilers: PostgreSQL is built in. The script prints an address, and a setup wizard in your browser asks where to keep data (built-in PostgreSQL or your own, local disk or S3 storage), then sets up the server name, public address and your admin account. To build from source instead, clone the repository and run owpengram-server.sh or owpengram-server.bat (needs Go 1.25+).',
   },
   {
-    q: 'Is OwpenGram the same as OpenGram?',
-    a: 'No. OwpenGram, spelled with "Owp" (Own + Open + Gram), is its own independent project and is not related to similarly named projects. Its code lives at github.com/owpengram and its site is owpengram.org.',
-  },
-  {
     q: 'How do I connect the app to my server?',
     a: 'Type its address. On the server-selection screen choose Add server and enter host:port — the client asks the server for its public key, data-centre id, name and icon, and fills in the rest by itself. No key files to copy around. Operators can also hand out a link that pre-fills the address.',
   },
   {
-    q: 'How is this different from Telegram?',
-    a: 'Telegram is a centralized service. OwpenGram gives you the same protocol and a compatible client, but you control the server. You can run it privately, modify it, and stay independent of any third party.',
-  },
-  {
-    q: 'Can I use multiple servers at once?',
-    a: 'Yes. The OwpenGram clients let you add multiple accounts, each connected to a different server — official Telegram, your own instance, or a friend\'s node — all in one app, up to 50 accounts in total. Data for each account is scoped to the server it came from, so two servers never bleed into each other.',
+    q: 'Is OwpenGram the same as OpenGram?',
+    a: 'No. OwpenGram, spelled with "Owp" (Own + Open + Gram), is its own independent project and is not related to similarly named projects. Its code lives at github.com/owpengram and its site is owpengram.org.',
   },
   {
     q: 'How do I get help or report a bug?',
@@ -162,7 +164,7 @@ export const SECURITY = [
   },
   {
     icon: 'server',
-    title: 'Your data sits on your hardware',
+    title: 'On your own server: your database',
     text: 'Messages, media and accounts live in your PostgreSQL and your storage — local disk or an S3 bucket you own. No copy goes anywhere else.',
   },
   {
@@ -207,8 +209,8 @@ export const COMPARE = {
 // answers.
 
 export const RELEASE = {
-  tag: 'O11',
-  date: '2026-12-23',
+  tag: 'O11.1',
+  date: '2026-12-25',
   repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client', 'owpengram-ios', 'owpengram-web-client'],
 }
 
@@ -357,17 +359,34 @@ export const DOWNLOAD_PLATFORMS = [
 /**
  * What the big Download button offers on each system. `platform` + `asset`
  * point into DOWNLOAD_PLATFORMS; `page` sends the visitor to /download
- * instead, where there is no single right file (a Linux we cannot name, iOS,
- * which installs from a computer).
+ * instead, where there is no single right file (a Linux we cannot name).
+ * `note` is the one-line install heads-up under the button, cut down from
+ * that platform's install steps. On iPhone and iPad the button opens the web
+ * version: the app itself installs from a computer for now.
  */
 export const SMART_DOWNLOAD = {
-  windows: { label: 'Windows', platform: 'windows', asset: 'OwpenGram-setup-x64.exe' },
-  macos: { label: 'macOS', platform: 'macos', asset: 'OwpenGram-macos.dmg' },
+  windows: {
+    label: 'Windows',
+    platform: 'windows',
+    asset: 'OwpenGram-setup-x64.exe',
+    note: 'Not code-signed yet: if Windows says “Windows protected your PC”, click More info, then Run anyway.',
+  },
+  macos: {
+    label: 'macOS',
+    platform: 'macos',
+    asset: 'OwpenGram-macos.dmg',
+    note: 'Not notarized by Apple yet: the first time, allow it in System Settings → Privacy & Security → Open Anyway.',
+  },
   'linux-deb': { label: 'Linux', detail: '.deb for Ubuntu and Debian', platform: 'linux', asset: 'OwpenGram.deb' },
   'linux-rpm': { label: 'Linux', detail: '.rpm for Fedora and RHEL', platform: 'linux', asset: 'OwpenGram.rpm' },
   linux: { label: 'Linux', page: '/download#linux' },
-  android: { label: 'Android', platform: 'android', asset: 'OwpenGram.apk' },
-  ios: { label: 'iOS', page: '/download#ios' },
+  android: {
+    label: 'Android',
+    platform: 'android',
+    asset: 'OwpenGram.apk',
+    note: 'Android asks once whether your browser may install apps: tap Settings → Allow from this source.',
+  },
+  ios: { label: 'iOS', web: true },
 }
 
 // Ready-to-run server archives on the server repo's latest release. The file
@@ -494,18 +513,6 @@ export const PLATFORMS = [
 // (cut from the O11 screen recordings, H.264, no audio, well under 2 MB).
 export const BENEFITS = [
   {
-    id: 'stars',
-    title: 'Stars for crypto. Premium for Stars.',
-    text: 'Top up Stars with crypto in a minute, right in the app. Spend them on Premium, gifts and rare @names. No bank card anywhere.',
-    note: 'Crypto top-ups run on our public server. Other servers turn them on themselves.',
-    link: { to: '/premium', label: 'What Premium gives you' },
-    visual: {
-      phones: [
-        { src: '/shots/phone-premium-bot.webp', alt: 'Premium Bot: buy Premium, gift Premium or a rare username, priced in Stars' },
-      ],
-    },
-  },
-  {
     id: 'no-phone',
     title: 'No phone number needed.',
     text: 'Sign up with just an email. You get an anonymous +0 number that can never be a real phone, so nobody can find you by yours.',
@@ -516,34 +523,35 @@ export const BENEFITS = [
     },
   },
   {
-    id: 'ai',
-    title: 'Your own AI.',
-    text: 'Make a message friendlier or more formal, fix it or translate it with one tap. Read voice messages instead of listening to them. The AI runs on the server itself.',
-    note: 'Premium on our public server.',
+    id: 'servers',
+    title: 'Join ours, or run your own.',
+    text: 'One app holds your accounts side by side: our free public server, your Telegram account, and any other OwpenGram server. Our server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community.',
+    link: { to: '/server', label: 'How self-hosting works' },
     visual: {
-      phones: [
-        { src: '/shots/phone-ai-editor.webp', video: '/loops/ai-editor.mp4', alt: 'AI Editor rewriting the messy draft in a formal style, then the result in the message box' },
-      ],
+      phone: { src: '/shots/phone-servers.webp', video: '/loops/server-picker.mp4', alt: 'Choose a server: OwpenGram, Telegram and a home server, each with its online status' },
+      terminal: true,
     },
   },
   {
     id: 'devices',
     title: 'On every screen you own.',
     text: 'Windows, macOS, Linux, Android, iOS and any browser. Start a chat on your phone and finish it on your computer. Make it yours with new themes and wallpapers.',
-    platforms: true,
     visual: {
       window: { src: '/shots/desktop-themes.webp', video: '/loops/themes.mp4', alt: 'OwpenGram on a computer: switching chat themes from yellow to blue and purple' },
       phone: { src: '/shots/phone-chatlist-android.webp', alt: 'OwpenGram on Android: the chat list' },
     },
   },
   {
-    id: 'servers',
-    title: 'Join ours, or run your own.',
-    text: 'Our free public server is already in every app: install, pick OwpenGram, sign in. Or run a server at home for your family, team or community, and keep every message on your own hardware. One app holds accounts on several servers, Telegram too.',
-    link: { to: '/server', label: 'How self-hosting works' },
+    id: 'ai',
+    title: 'Your own AI.',
+    text: 'Make a message friendlier or more formal, fix it or translate it with one tap. Read voice messages instead of listening to them. The AI runs on the server itself.',
+    // Premium in one line instead of a block of its own; /premium has the rest.
+    note: 'Extras like the AI tools and bigger uploads come with Premium on our public server, paid in Stars.',
+    link: { to: '/premium', label: 'What Premium gives you' },
     visual: {
-      phone: { src: '/shots/phone-servers.webp', video: '/loops/server-picker.mp4', alt: 'Choose a server: OwpenGram, Telegram and a home server, each with its online status' },
-      terminal: true,
+      phones: [
+        { src: '/shots/phone-ai-editor.webp', video: '/loops/ai-editor.mp4', alt: 'AI Editor rewriting the messy draft in a formal style, then the result in the message box' },
+      ],
     },
   },
 ]

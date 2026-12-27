@@ -1,6 +1,5 @@
 <script setup>
 import HeroSection from '../components/HeroSection.vue'
-import ReleaseStrip from '../components/ReleaseStrip.vue'
 import BenefitsSection from '../components/BenefitsSection.vue'
 import MoreGallery from '../components/MoreGallery.vue'
 import NewsStrip from '../components/NewsStrip.vue'
@@ -18,7 +17,6 @@ import ContactSection from '../components/ContactSection.vue'
        hosting is a teaser here; the whole story is on /server, the files on
        /download and Premium on /premium. -->
   <HeroSection />
-  <ReleaseStrip />
   <BenefitsSection />
   <MoreGallery />
   <NewsStrip />

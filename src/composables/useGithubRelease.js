@@ -1,5 +1,6 @@
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { LINKS, RELEASE } from '../data.js'
+import { releaseStory, storyVersion } from '../news/index.js'
 
 // Five unauthenticated calls, cached together for an hour. GitHub allows 60 an
 // hour per IP and that budget is per visitor, so this is nowhere near it -- but
@@ -23,6 +24,17 @@ const state = {
   assets: ref({}),
 }
 let started = false
+
+// The release's news story is the one source for its date (GitHub's publish
+// time can fall on the day before) and for the "what's new" link.
+const story = computed(() => {
+  const s = releaseStory(state.tag.value)
+  return s && { slug: s.slug, version: storyVersion(s), date: s.date }
+})
+const released = computed(() => {
+  const s = story.value
+  return formatDay(s && s.version === state.tag.value ? s.date : state.releasedAt.value)
+})
 
 function readCache() {
   try {
@@ -114,7 +126,9 @@ export function relativeDay(iso) {
 }
 
 export function formatDay(iso) {
-  const d = new Date(iso)
+  // A bare date ('2026-12-25') is that calendar day everywhere: read at noon
+  // UTC, not at midnight, which is the day before west of Greenwich.
+  const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${iso}T12:00:00Z` : iso)
   if (Number.isNaN(d.getTime())) return ''
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
@@ -161,5 +175,7 @@ export function useGithubRelease() {
   return {
     ...state,
     releasesUrl: `${LINKS.server}/releases`,
+    released,
+    story,
   }
 }

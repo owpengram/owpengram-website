@@ -27,6 +27,27 @@ export const STORIES = Object.values(modules)
   .map((m) => m.default)
   .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
 
+/**
+ * The release a story is about, from its slug: 'o11-1' is O11.1, 'o11' is
+ * O11. Undefined for a story that is not about one release.
+ */
+export function storyVersion(story) {
+  const m = /^o(\d+)(?:-(\d+))?$/.exec(story?.slug || '')
+  return m ? `O${m[1]}${m[2] ? `.${m[2]}` : ''}` : undefined
+}
+
+/**
+ * The news story for a release tag ('O11.1'), or the newest release story
+ * when there is none for that tag yet. One story, so the site shows one date
+ * and one "what's new" link for a release, never two.
+ */
+export function releaseStory(tag) {
+  return (
+    STORIES.find((s) => storyVersion(s) === tag) ||
+    STORIES.find((s) => s.tag === 'Release' && storyVersion(s))
+  )
+}
+
 export function findStory(slug) {
   return STORIES.find((s) => s.slug === slug)
 }

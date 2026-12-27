@@ -1,14 +1,13 @@
 <script setup>
 import { computed } from 'vue'
 import { DOWNLOAD_PLATFORMS, SERVER_ARCHIVES, LINKS } from '../data.js'
-import { useGithubRelease, resolveAsset, formatDay } from '../composables/useGithubRelease.js'
+import { useGithubRelease, resolveAsset } from '../composables/useGithubRelease.js'
 import { usePlatform } from '../composables/usePlatform.js'
 import IconSvg from '../components/IconSvg.vue'
 import FileRow from '../components/FileRow.vue'
 import SmartDownload from '../components/SmartDownload.vue'
 
-const { tag, releasedAt, assets } = useGithubRelease()
-const released = computed(() => formatDay(releasedAt.value))
+const { tag, released, assets } = useGithubRelease()
 const detected = usePlatform()
 
 // 'linux-deb' and 'linux-rpm' both mean the Linux card.

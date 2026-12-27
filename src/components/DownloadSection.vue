@@ -1,14 +1,13 @@
 <script setup>
-import { computed } from 'vue'
 import { DOWNLOAD_PLATFORMS, LINKS } from '../data.js'
-import { useGithubRelease, formatDay } from '../composables/useGithubRelease.js'
+import { useGithubRelease } from '../composables/useGithubRelease.js'
 import IconSvg from './IconSvg.vue'
 import SmartDownload from './SmartDownload.vue'
+import ReleaseStrip from './ReleaseStrip.vue'
 
 // The home page's download band: one big button for this visitor's system,
 // and every other system one click away on /download.
-const { tag, releasedAt } = useGithubRelease()
-const released = computed(() => formatDay(releasedAt.value))
+const { tag, released } = useGithubRelease()
 </script>
 
 <template>
@@ -41,16 +40,13 @@ const released = computed(() => formatDay(releasedAt.value))
       <p class="all" v-reveal="120">
         <RouterLink to="/download" class="link-arrow">All downloads, checksums and install help</RouterLink>
       </p>
+
+      <div class="status" v-reveal="140"><ReleaseStrip /></div>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* One soft light behind the button: this is where the page wants you. */
-.download {
-  background: radial-gradient(60% 50% at 50% 0%, rgba(47, 116, 240, 0.12), transparent 70%);
-}
-
 .section-head { margin-bottom: 40px; }
 .section-head strong { color: var(--ink); }
 
@@ -91,5 +87,11 @@ const released = computed(() => formatDay(releasedAt.value))
 .all {
   margin: 28px 0 0;
   text-align: center;
+}
+
+.status {
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
 }
 </style>

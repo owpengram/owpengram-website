@@ -1,6 +1,5 @@
 <script setup>
-import { BENEFITS, PLATFORMS } from '../data.js'
-import IconSvg from './IconSvg.vue'
+import { BENEFITS } from '../data.js'
 import PhoneFrame from './PhoneFrame.vue'
 import WindowFrame from './WindowFrame.vue'
 import SetupDemo from './SetupDemo.vue'
@@ -19,9 +18,6 @@ import SetupDemo from './SetupDemo.vue'
         <div class="copy" v-reveal>
           <h2>{{ b.title }}</h2>
           <p class="text">{{ b.text }}</p>
-          <ul v-if="b.platforms" class="platforms" aria-label="Platforms">
-            <li v-for="p in PLATFORMS" :key="p.label"><IconSvg :name="p.icon" />{{ p.label }}</li>
-          </ul>
           <p v-if="b.note" class="note">{{ b.note }}</p>
           <RouterLink v-if="b.link?.to" :to="b.link.to" class="link-arrow">{{ b.link.label }}</RouterLink>
           <a v-else-if="b.link" :href="b.link.href" class="link-arrow">{{ b.link.label }}</a>
@@ -89,33 +85,8 @@ h2 {
   margin-bottom: 18px;
 }
 
-.platforms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 24px;
-  padding: 0;
-  list-style: none;
-}
 
-.platforms li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--ink);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
 
-.platforms :deep(svg) {
-  width: 16px;
-  height: 16px;
-  color: var(--accent-icon);
-}
 
 /* Two phones, the second one a little lower: depth without tricks. */
 .phones {
@@ -162,7 +133,6 @@ h2 {
 
   .copy { text-align: center; }
   .text { margin-left: auto; margin-right: auto; }
-  .platforms { justify-content: center; }
 }
 
 @media (max-width: 480px) {

@@ -1,6 +1,10 @@
 <script setup>
 import { MORE_FEATURES } from '../data.js'
 import PhoneFrame from './PhoneFrame.vue'
+import { useGithubRelease } from '../composables/useGithubRelease.js'
+
+// The current release's story, so the link never names an older release.
+const { story } = useGithubRelease()
 </script>
 
 <template>
@@ -19,7 +23,7 @@ import PhoneFrame from './PhoneFrame.vue'
       </figure>
     </div>
     <div class="container more-link">
-      <RouterLink to="/news/o11" class="link-arrow">Everything new in O11</RouterLink>
+      <RouterLink v-if="story" :to="`/news/${story.slug}`" class="link-arrow">Everything new in {{ story.version }}</RouterLink>
     </div>
   </section>
 </template>

@@ -1,20 +1,24 @@
 import { ref, computed, onMounted } from 'vue'
-import { LINKS, RELEASE } from '../data.js'
-import { releaseStory, storyVersion } from '../news/index.js'
+import { RELEASE, RELEASE_NAMES } from '../data.js'
+import { STORIES, releaseStory, storyVersion } from '../news/index.js'
 
 // Five unauthenticated calls, cached together for an hour. GitHub allows 60 an
 // hour per IP and that budget is per visitor, so this is nowhere near it -- but
 // someone who reloads a lot should not spend it either.
-const CACHE_KEY = 'owpengram-gh-v5'
+const CACHE_KEY = 'owpengram-gh-v6'
 const TTL = 60 * 60 * 1000
 const OWNER = 'https://api.github.com/repos/owpengram'
-const SERVER = `${OWNER}/owpengram-server`
-const CLIENT_REPOS = ['owpengram-desktop-client', 'owpengram-android-client', 'owpengram-ios']
+const SERVER_REPO = 'owpengram-server'
+// Every repository whose latest release carries a file the site links to.
+const REPOS = Object.keys(RELEASE)
 
 // Module-level so several components share one fetch instead of one each.
 const state = {
-  tag: ref(RELEASE.tag),
-  releasedAt: ref(RELEASE.date),
+  /**
+   * The latest release of each repository: { 'owpengram-ios': { tag, date } }.
+   * Seeded from data.js so everything renders complete on the first frame.
+   */
+  releases: ref({ ...RELEASE }),
   lastCommitAt: ref(null),
   /**
    * { 'owpengram-desktop-client': { 'OwpenGram.exe': { size, url, sha256 } } }
@@ -25,16 +29,48 @@ const state = {
 }
 let started = false
 
-// The release's news story is the one source for its date (GitHub's publish
-// time can fall on the day before) and for the "what's new" link.
+/** The news story about exactly this release ('O11' -> /news/o11), if any. */
+export function storyFor(tag) {
+  return tag ? STORIES.find((s) => storyVersion(s) === tag) : undefined
+}
+
+/**
+ * One repository's latest release, as the site shows it: its tag, its day,
+ * the GitHub page with its notes, and the news story when there is one for
+ * exactly this tag (never a story about another release). A release that has
+ * a story takes the story's day: GitHub's publish time can fall on the day
+ * before the release was announced.
+ */
+export function releaseInfo(releases, repo) {
+  const r = releases?.[repo] || RELEASE[repo]
+  if (!r) return null
+  const s = storyFor(r.tag)
+  return {
+    repo,
+    name: RELEASE_NAMES[repo] || repo,
+    tag: r.tag,
+    iso: s ? s.date : r.date,
+    released: formatDay(s ? s.date : r.date),
+    story: s ? `/news/${s.slug}` : null,
+    url: `https://github.com/owpengram/${repo}/releases/tag/${encodeURIComponent(r.tag)}`,
+  }
+}
+
+// The server's tag names the server archives and picks the release story the
+// home page's gallery links to.
+const serverTag = computed(() => state.releases.value[SERVER_REPO]?.tag)
 const story = computed(() => {
-  const s = releaseStory(state.tag.value)
+  const s = releaseStory(serverTag.value)
   return s && { slug: s.slug, version: storyVersion(s), date: s.date }
 })
-const released = computed(() => {
-  const s = story.value
-  return formatDay(s && s.version === state.tag.value ? s.date : state.releasedAt.value)
-})
+
+// The newest release of any repository: what "latest release" means in the
+// project-status line.
+const latest = computed(() =>
+  REPOS.map((repo) => releaseInfo(state.releases.value, repo))
+    .filter(Boolean)
+    .sort((a, b) => (a.iso < b.iso ? 1 : a.iso > b.iso ? -1 : 0))[0],
+)
 
 function readCache() {
   try {
@@ -57,8 +93,7 @@ function writeCache(data) {
 }
 
 function apply(data) {
-  if (data.tag) state.tag.value = data.tag
-  if (data.releasedAt) state.releasedAt.value = data.releasedAt
+  if (data.releases) state.releases.value = { ...RELEASE, ...data.releases }
   if (data.lastCommitAt) state.lastCommitAt.value = data.lastCommitAt
   if (data.assets) state.assets.value = data.assets
 }
@@ -72,14 +107,16 @@ async function load() {
     return
   }
 
-  const [release, repo, ...clients] = await Promise.all([
-    json(`${SERVER}/releases/latest`),
-    json(SERVER),
-    ...CLIENT_REPOS.map((r) => json(`${OWNER}/${r}/releases/latest`)),
+  const [repo, ...rels] = await Promise.all([
+    json(`${OWNER}/${SERVER_REPO}`),
+    ...REPOS.map((r) => json(`${OWNER}/${r}/releases/latest`)),
   ])
 
   const assets = {}
-  const collect = (repoName, rel) => {
+  const releases = {}
+  REPOS.forEach((repoName, i) => {
+    const rel = rels[i]
+    if (rel?.tag_name) releases[repoName] = { tag: rel.tag_name, date: rel.published_at || RELEASE[repoName]?.date }
     const list = rel?.assets
     if (!Array.isArray(list)) return
     assets[repoName] = Object.fromEntries(
@@ -92,18 +129,11 @@ async function load() {
         },
       ]),
     )
-  }
-  collect('owpengram-server', release)
-  CLIENT_REPOS.forEach((repoName, i) => collect(repoName, clients[i]))
+  })
 
-  const data = {
-    tag: release?.tag_name,
-    releasedAt: release?.published_at,
-    lastCommitAt: repo?.pushed_at,
-    assets,
-  }
+  const data = { releases, lastCommitAt: repo?.pushed_at, assets }
 
-  if (data.tag || data.lastCommitAt || Object.keys(assets).length) {
+  if (Object.keys(releases).length || data.lastCommitAt || Object.keys(assets).length) {
     apply(data)
     writeCache(data)
   }
@@ -174,8 +204,10 @@ export function useGithubRelease() {
 
   return {
     ...state,
-    releasesUrl: `${LINKS.server}/releases`,
-    released,
+    serverTag,
+    latest,
     story,
+    /** releaseInfo() for one repository, on the live (or seeded) releases. */
+    release: (repo) => releaseInfo(state.releases.value, repo),
   }
 }

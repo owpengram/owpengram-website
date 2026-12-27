@@ -1,13 +1,13 @@
 <script setup>
 import { DOWNLOAD_PLATFORMS, LINKS } from '../data.js'
-import { useGithubRelease } from '../composables/useGithubRelease.js'
 import IconSvg from './IconSvg.vue'
 import SmartDownload from './SmartDownload.vue'
 import ReleaseStrip from './ReleaseStrip.vue'
 
 // The home page's download band: one big button for this visitor's system,
-// and every other system one click away on /download.
-const { tag, released } = useGithubRelease()
+// and every other system one click away on /download. The version shown is
+// the one of the file the button offers (SmartDownload), not one number for
+// every app: the apps and the server are released separately.
 </script>
 
 <template>
@@ -15,10 +15,7 @@ const { tag, released } = useGithubRelease()
     <div class="container">
       <div class="section-head" v-reveal>
         <h2>Get OwpenGram. It’s free.</h2>
-        <p>
-          Version <strong>{{ tag }}</strong><template v-if="released">, released {{ released }}</template>.
-          The same app on every screen, and your chats follow you.
-        </p>
+        <p>The same app on every screen, and your chats follow you.</p>
       </div>
 
       <div class="main" v-reveal="60">
@@ -48,7 +45,6 @@ const { tag, released } = useGithubRelease()
 
 <style scoped>
 .section-head { margin-bottom: 40px; }
-.section-head strong { color: var(--ink); }
 
 .main {
   display: flex;

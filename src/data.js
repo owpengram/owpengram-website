@@ -216,14 +216,26 @@ export const COMPARE = {
 }
 
 // ─── Release facts ───────────────────────────────────────────────────────────
-// Fallback for the strip under the hero when GitHub cannot be reached. Update
-// when a release goes out; the live numbers overwrite these when the API
-// answers.
+// The latest GitHub release of each repository that ships a file, with the
+// day GitHub published it. Each file on the site shows the version of its own
+// repository's release (the desktop app, the APK, the IPA and the server are
+// released separately and often differ). This is only the fallback for when
+// GitHub cannot be reached: update it when a release goes out; the live
+// answer overwrites it.
 
 export const RELEASE = {
-  tag: 'O11.1',
-  date: '2026-12-25',
-  repos: ['owpengram-server', 'owpengram-desktop-client', 'owpengram-android-client', 'owpengram-ios', 'owpengram-web-client'],
+  'owpengram-server': { tag: 'O11.1', date: '2026-12-24' },
+  'owpengram-desktop-client': { tag: 'O11.2', date: '2026-12-26' },
+  'owpengram-android-client': { tag: 'O11', date: '2026-12-23' },
+  'owpengram-ios': { tag: 'O11', date: '2026-12-23' },
+}
+
+// What each repository's releases are called on the site.
+export const RELEASE_NAMES = {
+  'owpengram-server': 'Server',
+  'owpengram-desktop-client': 'Desktop',
+  'owpengram-android-client': 'Android',
+  'owpengram-ios': 'iOS',
 }
 
 // ─── Downloads ───────────────────────────────────────────────────────────────

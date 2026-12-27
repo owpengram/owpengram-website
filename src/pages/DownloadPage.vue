@@ -7,7 +7,9 @@ import IconSvg from '../components/IconSvg.vue'
 import FileRow from '../components/FileRow.vue'
 import SmartDownload from '../components/SmartDownload.vue'
 
-const { tag, released, assets } = useGithubRelease()
+// Each card shows the version of its own repository's latest release: the
+// desktop app, the APK, the IPA and the server are released separately.
+const { assets, release, serverTag } = useGithubRelease()
 const detected = usePlatform()
 
 // 'linux-deb' and 'linux-rpm' both mean the Linux card.
@@ -24,7 +26,7 @@ const SERVER_REPO = 'owpengram-server'
 const archives = computed(() =>
   SERVER_ARCHIVES.map((a) => ({
     ...a,
-    res: resolveAsset(assets.value, SERVER_REPO, { asset: `owpengram-server-${tag.value}-${a.file}` }),
+    res: resolveAsset(assets.value, SERVER_REPO, { asset: `owpengram-server-${serverTag.value}-${a.file}` }),
   })),
 )
 
@@ -40,7 +42,6 @@ const jumps = [
     <header class="head container">
       <h1>Get OwpenGram. It’s free.</h1>
       <p class="lead">
-        Version <strong>{{ tag }}</strong><template v-if="released">, released {{ released }}</template>.
         Every file is built from the open source code in its repository, and each one
         lists its SHA-256 so you can check what you got.
       </p>
@@ -70,6 +71,12 @@ const jumps = [
             <div>
               <h2>{{ p.title }} <span v-if="p.id === mine" class="yours">Your system</span></h2>
               <p class="req">{{ p.requirements }}</p>
+              <p v-if="release(p.repo)" class="ver">
+                Version {{ release(p.repo).tag }}<template v-if="release(p.repo).released">, {{ release(p.repo).released }}</template>
+                <span class="sep" aria-hidden="true">·</span>
+                <RouterLink v-if="release(p.repo).story" :to="release(p.repo).story">What’s new in {{ release(p.repo).tag }}</RouterLink>
+                <a v-else :href="release(p.repo).url" target="_blank" rel="noopener">Release notes</a>
+              </p>
             </div>
           </header>
           <FileRow
@@ -138,6 +145,12 @@ const jumps = [
             <div>
               <h2>Server</h2>
               <p class="req">64-bit Linux, Windows or macOS, on x86-64 or ARM. No Docker, PostgreSQL is built in.</p>
+              <p v-if="release(SERVER_REPO)" class="ver">
+                Version {{ release(SERVER_REPO).tag }}<template v-if="release(SERVER_REPO).released">, {{ release(SERVER_REPO).released }}</template>
+                <span class="sep" aria-hidden="true">·</span>
+                <RouterLink v-if="release(SERVER_REPO).story" :to="release(SERVER_REPO).story">What’s new in {{ release(SERVER_REPO).tag }}</RouterLink>
+                <a v-else :href="release(SERVER_REPO).url" target="_blank" rel="noopener">Release notes</a>
+              </p>
             </div>
           </header>
           <FileRow
@@ -205,7 +218,6 @@ h1 {
   line-height: 1.65;
 }
 
-.lead strong { color: var(--ink); }
 
 .guide-link {
   display: flex;
@@ -321,9 +333,24 @@ h1 {
 }
 
 .req {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-size: 0.92rem;
   color: var(--muted);
+}
+
+.ver {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.ver .sep { margin: 0 6px; color: var(--line-strong); }
+
+.ver a {
+  color: var(--body);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
 }
 
 .steps {

@@ -2,7 +2,9 @@
 import { computed } from 'vue'
 import { useGithubRelease, relativeDay } from '../composables/useGithubRelease.js'
 
-const { tag, released, lastCommitAt, releasesUrl } = useGithubRelease()
+// "Latest release" is the newest release of any app or the server, named by
+// which one it is: the apps and the server are released separately.
+const { latest, lastCommitAt } = useGithubRelease()
 
 const commit = computed(() => relativeDay(lastCommitAt.value))
 </script>
@@ -14,7 +16,7 @@ const commit = computed(() => relativeDay(lastCommitAt.value))
        first-time visitors come for the app, not for the changelog. Deliberately
        not a star count. -->
   <p class="release-line" aria-label="Project status">
-    <span><a :href="releasesUrl" target="_blank" rel="noopener">Latest release {{ tag }}</a><template v-if="released">, {{ released }}</template></span>
+    <span v-if="latest"><a :href="latest.url" target="_blank" rel="noopener">Latest release: {{ latest.name }} {{ latest.tag }}</a><template v-if="latest.released">, {{ latest.released }}</template></span>
     <span v-if="commit" class="sep">Actively developed, last commit {{ commit }}</span>
     <span class="sep">Apache-2.0 &amp; GPL: server and clients, all published</span>
   </p>
@@ -39,7 +41,9 @@ const commit = computed(() => relativeDay(lastCommitAt.value))
   text-underline-offset: 3px;
 }
 
-.release-line a:hover { color: var(--ink); }
+@media (hover: hover) {
+  .release-line a:hover { color: var(--ink); }
+}
 
 .sep::before {
   content: '\00b7';

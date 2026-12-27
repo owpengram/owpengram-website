@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUpdated, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { DOWNLOAD_PLATFORMS, SMART_DOWNLOAD, LINKS } from '../data.js'
 import { usePlatform } from '../composables/usePlatform.js'
 import { useGithubRelease, resolveAsset, formatSize } from '../composables/useGithubRelease.js'
@@ -15,10 +16,12 @@ defineProps({
 })
 
 const platform = usePlatform()
-const { tag, assets, story } = useGithubRelease()
+const { assets, release } = useGithubRelease()
 
-// "What's new in O11.1" when the release has its own news story.
-const whatsNew = computed(() => (story.value && story.value.version === tag.value ? `/news/${story.value.slug}` : null))
+// On /download itself the install notes and the other systems are on the
+// same page: a plain jump to the card, and no "Other systems" link.
+const route = useRoute()
+const onDownloadPage = computed(() => route.path === '/download')
 
 // The facts under the button are separated by middle dots. When the line
 // wraps, an item that starts a new line hides its dot. The dot keeps its
@@ -61,7 +64,8 @@ const choice = computed(() => {
   const file = plat?.files.find((f) => f.asset === pick.asset)
   if (!plat || !file) return { label: 'Download', to: '/download', icon: 'download' }
 
-  const res = resolveAsset(assets.value, file.repo ?? plat.repo, file)
+  const repo = file.repo ?? plat.repo
+  const res = resolveAsset(assets.value, repo, file)
   // A release without the file: the page explains what there is instead.
   if (res.missing) return { label: `Download for ${pick.label}`, to: `/download#${plat.id}`, icon }
   return {
@@ -72,6 +76,8 @@ const choice = computed(() => {
     size: formatSize(res.size),
     detail: pick.detail,
     platformId: plat.id,
+    // The version of this file: its own repository's latest release.
+    release: release(repo),
   }
 })
 </script>
@@ -84,11 +90,10 @@ const choice = computed(() => {
       class="btn btn-primary btn-lg smart-btn"
       :target="choice.web ? '_blank' : undefined"
       :rel="choice.web ? 'noopener' : undefined"
-      v-ripple
     >
       <IconSvg :name="choice.icon" /> {{ choice.label }}
     </a>
-    <RouterLink v-else :to="choice.to" class="btn btn-primary btn-lg smart-btn" v-ripple>
+    <RouterLink v-else :to="choice.to" class="btn btn-primary btn-lg smart-btn" :aria-current="null">
       <IconSvg :name="choice.icon" /> {{ choice.label }}
     </RouterLink>
 
@@ -96,13 +101,17 @@ const choice = computed(() => {
       <template v-if="choice.file">
         <span>{{ choice.detail || choice.file }}</span>
         <span v-if="choice.size" class="dot">{{ choice.size }}</span>
-        <span class="dot"><RouterLink v-if="whatsNew" :to="whatsNew">What’s new in {{ tag }}</RouterLink><template v-else>Version {{ tag }}</template></span>
-        <span class="dot"><RouterLink :to="`/download#${choice.platformId}`">Install help</RouterLink></span>
-        <span class="dot"><RouterLink to="/download">Other systems</RouterLink></span>
+        <span v-if="choice.release" class="dot"><RouterLink v-if="choice.release.story" :to="choice.release.story">What’s new in {{ choice.release.tag }}</RouterLink><template v-else>Version {{ choice.release.tag }}</template></span>
+        <span class="dot">
+          <a v-if="onDownloadPage" :href="`#${choice.platformId}`">Install help</a>
+          <RouterLink v-else :to="`/download#${choice.platformId}`" :aria-current="null">Install help</RouterLink>
+        </span>
+        <span v-if="!onDownloadPage" class="dot"><RouterLink to="/download">Other systems</RouterLink></span>
       </template>
       <template v-else>
         <span>Free for Windows, macOS, Linux, Android and iOS</span>
-        <span class="dot"><RouterLink v-if="whatsNew" :to="whatsNew">What’s new in {{ tag }}</RouterLink><template v-else>Version {{ tag }}</template></span>
+        <span class="dot"><RouterLink to="/news">What’s new</RouterLink></span>
+        <span v-if="choice.web && !onDownloadPage" class="dot"><RouterLink to="/download">Other systems</RouterLink></span>
       </template>
     </p>
   </div>
@@ -128,7 +137,9 @@ const choice = computed(() => {
 }
 
 .smart-meta a { color: var(--body); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-.smart-meta a:hover { color: var(--ink); }
+@media (hover: hover) {
+  .smart-meta a:hover { color: var(--ink); }
+}
 
 /* Middle dots between the facts; never at the start of a wrapped line
    (see markLineStarts). */

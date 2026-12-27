@@ -41,11 +41,25 @@ const columns = computed(() => {
             class="faq-item"
             :class="{ active: open === entry.i }"
           >
-            <button class="faq-q" @click="toggle(entry.i)" :aria-expanded="open === entry.i">
+            <button
+              :id="`faq-q-${entry.i}`"
+              class="faq-q"
+              @click="toggle(entry.i)"
+              :aria-expanded="open === entry.i"
+              :aria-controls="`faq-a-${entry.i}`"
+            >
               <span>{{ entry.item.q }}</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chevron"><path d="M6 9l6 6 6-6" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chevron" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
             </button>
-            <div class="faq-a">
+            <!-- inert while closed: the collapsed answer keeps its height
+                 animation but leaves the accessibility tree and tab order. -->
+            <div
+              :id="`faq-a-${entry.i}`"
+              class="faq-a"
+              role="region"
+              :aria-labelledby="`faq-q-${entry.i}`"
+              :inert="open !== entry.i || undefined"
+            >
               <p>{{ entry.item.a }}</p>
             </div>
           </div>

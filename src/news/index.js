@@ -12,7 +12,8 @@
 //   date     'YYYY-MM-DD' (newest first everywhere)
 //   tag      small label above the title, e.g. 'Release'
 //   summary  one or two sentences: card text, meta description, link preview
-//   cover    { image, video?, alt } -- paths under public/
+//   cover    { image, video?, alt, card?, cardAlt? } -- paths under public/;
+//            card/cardAlt replace the image on news cards only
 //   body     blocks, rendered by StoryBody.vue:
 //            { type: 'lead' | 'p' | 'h2' | 'small', text }
 //            { type: 'features', items: [{ title, text }] }

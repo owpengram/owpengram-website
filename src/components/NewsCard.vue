@@ -14,7 +14,7 @@ defineProps({
 <template>
   <RouterLink :to="`/news/${story.slug}`" class="news-card" :class="`news-card--${size}`">
     <div class="cover">
-      <img :src="story.cover.image" :alt="story.cover.alt || ''" :loading="eager ? 'eager' : 'lazy'" decoding="async" width="1280" height="720" />
+      <img :src="story.cover.card || story.cover.image" :alt="(story.cover.card ? story.cover.cardAlt : story.cover.alt) || ''" :loading="eager ? 'eager' : 'lazy'" decoding="async" width="1280" height="720" />
       <span v-if="story.cover.video" class="play" aria-hidden="true"><i></i></span>
     </div>
     <div class="body">

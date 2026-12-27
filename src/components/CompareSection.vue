@@ -1,6 +1,21 @@
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
 import { COMPARE } from '../data.js'
 import IconSvg from './IconSvg.vue'
+
+// The swipe hint only when the table really is wider than its box.
+const scroller = ref(null)
+const scrolls = ref(false)
+let ro = null
+onMounted(() => {
+  const check = () => (scrolls.value = scroller.value && scroller.value.scrollWidth > scroller.value.clientWidth + 1)
+  check()
+  if (typeof ResizeObserver !== 'undefined') {
+    ro = new ResizeObserver(check)
+    ro.observe(scroller.value)
+  }
+})
+onUnmounted(() => ro?.disconnect())
 
 const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
 </script>
@@ -19,7 +34,7 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
       <!-- The table scrolls inside its own box on narrow screens with the
            first column pinned, rather than being restacked into cards: the
            whole point of a comparison is reading across a row. -->
-      <div class="scroller" v-reveal="60" tabindex="0" role="region" aria-label="Feature comparison">
+      <div ref="scroller" class="scroller" v-reveal="60" tabindex="0" role="region" aria-label="Feature comparison">
         <table>
           <caption class="visually-hidden">
             OwpenGram compared with Telegram, Matrix with Element, and Rocket.Chat
@@ -60,7 +75,7 @@ const LABEL = { yes: 'Yes', no: 'No', partial: 'Partly' }
         </table>
       </div>
 
-      <p class="hint" aria-hidden="true">Swipe the table to see every column →</p>
+      <p v-if="scrolls" class="hint" aria-hidden="true">Swipe the table to see every column →</p>
 
     </div>
   </section>
@@ -177,21 +192,29 @@ td.no { color: var(--muted); }
   background: linear-gradient(90deg, var(--muted) 50%, transparent 50%);
 }
 
-/* Only on the widths where the table actually has to be scrolled. */
+/* Only when the table actually has to be scrolled (see `scrolls`). */
 .hint {
-  display: none;
   margin: 10px 0 0;
   font-size: 0.8rem;
   color: var(--muted);
   text-align: center;
 }
 
-@media (max-width: 860px) {
-  .hint { display: block; }
-}
-
 @media (max-width: 720px) {
   .rowhead { min-width: 220px; font-size: 0.88rem; }
   th, td { padding: 13px 12px; }
+}
+
+/* Phones: a narrow pinned column and compact cells, so OwpenGram and at
+   least two others fit side by side and a row can be read across. */
+@media (max-width: 600px) {
+  table { font-size: 0.82rem; }
+  .rowhead { min-width: 0; width: 128px; max-width: 128px; font-size: 0.8rem; line-height: 1.35; }
+  th, td { padding: 11px 6px; }
+  .rowhead { padding-left: 12px; }
+  thead th { font-size: 0.72rem; white-space: normal; letter-spacing: 0; }
+  .brand { gap: 6px; }
+  .brand img { width: 22px; height: 22px; }
+  td :deep(svg) { width: 18px; height: 18px; }
 }
 </style>

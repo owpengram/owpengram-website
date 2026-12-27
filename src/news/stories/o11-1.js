@@ -8,6 +8,11 @@ export default {
   cover: {
     image: '/news/o11-poster.jpg',
     alt: 'OwpenGram O11.1: smooth screen sharing, with sound',
+    // News cards use a product frame, so this card does not repeat the O11
+    // poster right next to the O11 card. The story page and link previews
+    // keep the poster.
+    card: '/shots/desktop-chat.webp',
+    cardAlt: 'OwpenGram on a computer: the chat list and a conversation',
   },
   body: [
     {

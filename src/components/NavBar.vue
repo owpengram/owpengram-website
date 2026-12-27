@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { LINKS } from '../data.js'
 import IconSvg from './IconSvg.vue'
@@ -21,15 +21,46 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 // on screen.
 const nav = [
   { to: '/#features', label: 'Features' },
-  { to: '/get-started', label: 'Get started' },
+  // The one link an ordinary visitor most needs, so it stands out a little.
+  { to: '/get-started', label: 'Get started', emph: true },
   { to: '/premium', label: 'Premium' },
   { to: '/server', label: 'Self-host' },
   { to: '/news', label: 'News' },
   { to: '/#faq', label: 'FAQ' },
 ]
 
-// Pages light up their own link; '/news' also covers every story.
-const isActive = (to) => !to.includes('#') && to !== '/' && route.path.startsWith(to)
+// Scroll-spy for the two home-page sections in the menu: the one crossing the
+// middle of the screen lights up its link, anything else lights up nothing.
+const spy = ref('')
+let spyObserver = null
+const SPY_IDS = ['features', 'faq']
+function startSpy() {
+  spyObserver?.disconnect()
+  spy.value = ''
+  if (route.path !== '/' || typeof IntersectionObserver === 'undefined') return
+  const seen = new Set()
+  spyObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)))
+      spy.value = SPY_IDS.find((id) => seen.has(id)) || ''
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  )
+  nextTick(() => SPY_IDS.forEach((id) => {
+    const el = document.getElementById(id)
+    if (el) spyObserver.observe(el)
+  }))
+}
+onMounted(startSpy)
+onUnmounted(() => spyObserver?.disconnect())
+watch(() => route.path, startSpy)
+
+// Pages light up their own link ('/news' also covers every story); the home
+// sections light up while they are on screen.
+const isActive = (to) => {
+  if (to.includes('#')) return route.path === '/' && spy.value === to.slice(to.indexOf('#') + 1)
+  return to !== '/' && route.path.startsWith(to)
+}
 
 /**
  * The router ignores a click on the link to where you already are, so the
@@ -107,7 +138,8 @@ const solid = computed(() => scrolled.value || route.path !== '/')
           v-for="l in nav"
           :key="l.to"
           :to="l.to"
-          :class="{ active: isActive(l.to) }"
+          :class="{ active: isActive(l.to), emph: l.emph }"
+          :aria-current="isActive(l.to) ? (l.to.includes('#') ? 'location' : 'page') : undefined"
           @click="go($event, l.to)"
         >{{ l.label }}</RouterLink>
         <div class="mobile-dl">
@@ -213,6 +245,10 @@ const solid = computed(() => scrolled.value || route.path !== '/')
 
 .links a:hover { color: var(--ink); }
 .links a.active { color: var(--ink); }
+
+.links a.emph { color: var(--accent-bright); }
+.links a.emph:hover,
+.links a.emph.active { color: var(--ink); }
 
 .follow { position: relative; }
 

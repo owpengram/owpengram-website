@@ -26,9 +26,22 @@ const observer =
       )
     : null
 
+// A jump to an anchor (/#faq, or a link from another page) lands mid-page:
+// everything is shown at once there, or the sections above and around the
+// target would sit as blank bands until each one scrolled into view.
+function revealAll() {
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+    el.classList.add('is-visible')
+    observer?.unobserve(el)
+  })
+}
+router.afterEach((to) => {
+  if (to.hash) setTimeout(revealAll, 0)
+})
+
 app.directive('reveal', {
   mounted(el, binding) {
-    if (!observer) {
+    if (!observer || window.location.hash) {
       el.classList.add('is-visible')
       return
     }

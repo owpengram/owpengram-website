@@ -62,9 +62,9 @@ body.nav-open .scroll-top {
 }
 
 .scroll-top:hover {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
 }
 
 .scroll-top svg {

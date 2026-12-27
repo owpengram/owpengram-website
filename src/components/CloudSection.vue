@@ -14,8 +14,10 @@ import IconSvg from './IconSvg.vue'
           <h2>{{ CLOUD.title }}</h2>
           <p>{{ CLOUD.text }}</p>
           <div class="cta">
-            <a :href="LINKS.telegramChannel" target="_blank" rel="noopener" class="btn btn-primary" v-ripple>
-              <IconSvg name="telegram" /> Follow the news
+            <!-- Both actions are secondary: nothing here is for sale yet. Our
+                 own news icon, not Telegram's paper plane. -->
+            <a :href="LINKS.telegramChannel" target="_blank" rel="noopener" class="btn btn-ghost" v-ripple>
+              <IconSvg name="channel" /> Follow the news
             </a>
             <a :href="`mailto:${LINKS.contactEmail}?subject=OwpenGram%20Cloud`" class="btn btn-ghost" v-ripple>
               <IconSvg name="mail" /> Tell us you want it

@@ -17,7 +17,7 @@ import IconSvg from './IconSvg.vue'
             browser. The same apps connect to it, next to ours and Telegram.
           </p>
           <div class="cta">
-            <RouterLink to="/server" class="btn btn-primary"><IconSvg name="server" /> How self-hosting works</RouterLink>
+            <RouterLink to="/server" class="btn btn-ghost"><IconSvg name="server" /> How self-hosting works</RouterLink>
             <RouterLink to="/server#public-servers" class="link-arrow">Public servers</RouterLink>
           </div>
         </div>

@@ -33,8 +33,7 @@ const jumps = [
   <div class="guide-page">
     <header class="head container">
       <div class="head-copy">
-        <span class="eyebrow">Get started</span>
-        <h1>Sign in on your phone, <span class="grad-text">step by step</span></h1>
+        <h1>Sign in on your phone, step by step</h1>
         <p class="lead">
           Install the app, pick a server, sign in. Use our free server, or connect to your own or a
           friend’s. It takes about two minutes.
@@ -265,7 +264,6 @@ const jumps = [
     <section id="accounts" class="section section--rule step">
       <div class="container narrow">
         <div class="section-head">
-          <span class="eyebrow">One app, many accounts</span>
           <h2>Add more accounts and servers</h2>
           <p>
             Keep a personal account, a work account and your family’s server in the same app, and
@@ -295,7 +293,6 @@ const jumps = [
     <section id="problems" class="section section--rule step">
       <div class="container narrow">
         <div class="section-head">
-          <span class="eyebrow">Something wrong?</span>
           <h2>If it doesn’t work</h2>
         </div>
         <div class="problems">
@@ -353,10 +350,6 @@ const jumps = [
 </template>
 
 <style scoped>
-.guide-page {
-  background: radial-gradient(60% 420px at 50% 0%, rgba(47, 116, 240, 0.14), transparent 70%);
-}
-
 /* ── head ─────────────────────────────────────────────────────────────── */
 .head {
   display: grid;
@@ -439,7 +432,6 @@ h1 span { display: block; }
   color: #fff;
   font-size: 1.3rem;
   font-weight: 800;
-  box-shadow: 0 12px 30px -12px rgba(47, 116, 240, 0.8);
 }
 
 .step-grid {

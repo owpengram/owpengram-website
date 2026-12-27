@@ -1,7 +1,6 @@
 <template>
   <section class="section nf">
     <div class="container">
-      <span class="eyebrow">404</span>
       <h1>This page does not exist.</h1>
       <p>It may have moved, or the link has a typo.</p>
       <div class="cta">

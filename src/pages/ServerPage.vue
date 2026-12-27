@@ -10,7 +10,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
   <div class="server-page">
     <section class="hero container">
       <div class="hero-copy">
-        <span class="eyebrow">Self-host</span>
         <h1>Run your own server.</h1>
         <p class="lead">
           A private messenger for your family, team or community, on hardware you own. One
@@ -53,7 +52,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
     <section class="section section--rule">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">What is inside</span>
           <h2>Everything in one program</h2>
         </div>
         <ul class="points">
@@ -69,7 +67,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
     <section class="section section--rule" id="configure">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Make it yours</span>
           <h2>What you can set up</h2>
           <p>All from the admin panel in your browser, or the server’s settings file.</p>
         </div>
@@ -104,7 +101,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
     <section class="section section--rule" id="public-servers">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Public servers</span>
           <h2>Or join a server that is already running</h2>
           <p>Servers anyone may join. Ours is built into every app.</p>
         </div>
@@ -115,7 +111,6 @@ import ServerCatalog from '../components/ServerCatalog.vue'
     <section class="section section--rule" id="docs">
       <div class="container docs">
         <div>
-          <span class="eyebrow">Docs</span>
           <h2>Guides for operators</h2>
           <p>
             Every setting and every admin feature is written up in the server repository. Release

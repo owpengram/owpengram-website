@@ -9,7 +9,6 @@ const configured = !!ANALYTICS.token
 
 <template>
   <article class="privacy container">
-    <span class="eyebrow">Privacy</span>
     <h1>Privacy on this website</h1>
     <p class="lead">
       This page is about owpengram.org itself. The apps and our public server have their own

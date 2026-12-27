@@ -10,8 +10,7 @@ const fmt = (n) => n.toLocaleString('en-US')
   <div class="premium-page">
     <section class="hero container">
       <div class="hero-copy">
-        <span class="eyebrow">Premium</span>
-        <h1>More of OwpenGram. <span class="grad-text">Paid in Stars.</span></h1>
+        <h1>More of OwpenGram. Paid in Stars.</h1>
         <p class="lead">
           Premium adds your own AI, voice messages as text, bigger files and more room for
           everything. You pay with Stars, and you top up Stars with crypto right in the app. No
@@ -31,7 +30,6 @@ const fmt = (n) => n.toLocaleString('en-US')
     <section class="section section--rule">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">What you get</span>
           <h2>What Premium gives you</h2>
         </div>
         <ul class="perks">
@@ -47,7 +45,6 @@ const fmt = (n) => n.toLocaleString('en-US')
     <section id="plans" class="section section--rule">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Plans</span>
           <h2>Simple plans, in Stars</h2>
           <p>
             Prices on our public server. Stars there cost about a quarter of Telegram’s price,
@@ -100,7 +97,6 @@ const fmt = (n) => n.toLocaleString('en-US')
     <section class="section section--rule">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Side by side</span>
           <h2>Free and Premium</h2>
           <p>The limits on our public server. A server you run yourself sets its own.</p>
         </div>
@@ -127,7 +123,6 @@ const fmt = (n) => n.toLocaleString('en-US')
     <section id="free" class="section section--rule">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Free for everyone</span>
           <h2>Everything else is free</h2>
           <p>No ads, no trial that runs out. All of this costs nothing, on our server or yours.</p>
         </div>
@@ -235,7 +230,6 @@ h1 span { display: block; }
 
 .plan.best {
   border-color: color-mix(in srgb, var(--accent) 60%, var(--line));
-  box-shadow: 0 30px 70px -40px rgba(47, 116, 240, 0.7);
 }
 
 .best-tag {
@@ -243,7 +237,7 @@ h1 span { display: block; }
   top: -12px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 800;

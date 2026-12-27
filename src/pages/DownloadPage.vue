@@ -38,7 +38,6 @@ const jumps = [
 <template>
   <div class="download-page">
     <header class="head container">
-      <span class="eyebrow">Download</span>
       <h1>Get OwpenGram. It’s free.</h1>
       <p class="lead">
         Version <strong>{{ tag }}</strong><template v-if="released">, released {{ released }}</template>.
@@ -186,7 +185,6 @@ const jumps = [
 <style scoped>
 .download-page {
   padding: 140px 0 120px;
-  background: radial-gradient(60% 420px at 50% 0%, rgba(47, 116, 240, 0.14), transparent 70%);
 }
 
 .head {
@@ -278,7 +276,6 @@ h1 {
 
 .plat.mine {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  box-shadow: 0 30px 80px -50px rgba(47, 116, 240, 0.6);
 }
 
 .plat-main { min-width: 0; }
@@ -315,7 +312,7 @@ h1 {
 .yours {
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-strong);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 800;

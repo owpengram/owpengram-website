@@ -42,7 +42,6 @@
   --accent-strong: #2b6de8;
   --grad: linear-gradient(180deg, #2b6de8 0%, #1f5ad4 100%);
   --grad-soft: linear-gradient(135deg, rgba(125, 180, 255, 0.1), rgba(91, 157, 255, 0.12));
-  --grad-ink: linear-gradient(120deg, #9cc7ff 0%, #5b9dff 55%, #3b82f6 100%);
 
   --bg: #07080b;
   --bg-elevated: #0b0d12;
@@ -175,13 +174,6 @@ img { max-width: 100%; display: block; }
 }
 
 .eyebrow--panel { color: var(--panel-accent); }
-
-.grad-text {
-  background: var(--grad-ink);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .btn {
   display: inline-flex;

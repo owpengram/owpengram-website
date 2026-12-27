@@ -171,9 +171,7 @@ h2 {
   padding: 36px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(47, 116, 240, 0.2), transparent 60%),
-    var(--surface);
+  background: var(--surface);
 }
 
 .dl-platforms {

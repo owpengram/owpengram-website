@@ -61,10 +61,12 @@ body.nav-open .scroll-top {
   pointer-events: auto;
 }
 
-.scroll-top:hover {
-  background: var(--accent-strong);
-  color: #fff;
-  border-color: var(--accent-strong);
+@media (hover: hover) {
+  .scroll-top:hover {
+    background: var(--accent-strong);
+    color: #fff;
+    border-color: var(--accent-strong);
+  }
 }
 
 .scroll-top svg {

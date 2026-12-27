@@ -133,7 +133,9 @@ code {
   cursor: pointer;
 }
 
-.copy:hover { color: var(--ink); border-color: var(--line-strong); }
+@media (hover: hover) {
+  .copy:hover { color: var(--ink); border-color: var(--line-strong); }
+}
 
 .dl { padding: 12px 20px; }
 

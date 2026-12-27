@@ -68,14 +68,14 @@ const jumps = [
               </div>
             </header>
             <ol>
-              <li>On your phone, open <RouterLink to="/download#android">owpengram.org/download</RouterLink> and download <strong>OwpenGram.apk</strong>.</li>
+              <li>On your phone, open <RouterLink :aria-current="null" to="/download#android">owpengram.org/download</RouterLink> and download <strong>OwpenGram.apk</strong>.</li>
               <li>Open the downloaded file. If Android asks whether your browser may install apps, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>.</li>
               <li>
                 Have an older OwpenGram already? Install the new one right over it.
                 <strong>Don’t uninstall the old app first</strong>: this way you stay signed in.
               </li>
             </ol>
-            <RouterLink to="/download#android" class="btn btn-primary"><IconSvg name="download" /> Download for Android</RouterLink>
+            <RouterLink :aria-current="null" to="/download#android" class="btn btn-primary"><IconSvg name="download" /> Download for Android</RouterLink>
           </article>
 
           <article class="card os">
@@ -93,7 +93,7 @@ const jumps = [
               <li>With a free Apple ID the app needs a fresh signature every 7 days. AltStore can do it for you.</li>
             </ol>
             <div class="os-actions">
-              <RouterLink to="/download#ios" class="btn btn-ghost"><IconSvg name="download" /> Download for iOS</RouterLink>
+              <RouterLink :aria-current="null" to="/download#ios" class="btn btn-ghost"><IconSvg name="download" /> Download for iOS</RouterLink>
               <a :href="LINKS.iosInstall" target="_blank" rel="noopener" class="link-arrow">Full iOS guide</a>
             </div>
           </article>
@@ -333,7 +333,7 @@ const jumps = [
             </p>
             <ul>
               <li>To check: open <strong>Settings</strong> and scroll to the very bottom. On Android, a version of <strong>13.1</strong> or lower is too old.</li>
-              <li>Download the new app from <RouterLink to="/download#android">owpengram.org/download</RouterLink> and install it over the old one. Don’t uninstall: you stay signed in, and your chats are all there.</li>
+              <li>Download the new app from <RouterLink :aria-current="null" to="/download#android">owpengram.org/download</RouterLink> and install it over the old one. Don’t uninstall: you stay signed in, and your chats are all there.</li>
             </ul>
           </article>
         </div>
@@ -342,7 +342,7 @@ const jumps = [
           Still stuck? Ask in our
           <a :href="LINKS.telegramChat" target="_blank" rel="noopener">community chat</a>
           or write to <a :href="`mailto:${LINKS.contactEmail}`">{{ LINKS.contactEmail }}</a>.
-          See also the <RouterLink to="/#faq">FAQ</RouterLink>.
+          See also the <RouterLink :aria-current="null" to="/#faq">FAQ</RouterLink>.
         </p>
       </div>
     </section>
@@ -400,7 +400,9 @@ h1 span { display: block; }
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.jumps a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+@media (hover: hover) {
+  .jumps a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+}
 .jumps :deep(svg) { width: 15px; height: 15px; color: var(--accent-icon); }
 
 /* ── steps ────────────────────────────────────────────────────────────── */

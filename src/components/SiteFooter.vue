@@ -35,16 +35,16 @@ const year = new Date().getFullYear()
         <div class="fcol">
           <h4>Download</h4>
           <RouterLink to="/download"><IconSvg name="download" /> All downloads</RouterLink>
-          <RouterLink to="/download#windows">
+          <RouterLink :aria-current="null" to="/download#windows">
             <IconSvg name="desktop" /> Windows, macOS &amp; Linux
           </RouterLink>
-          <RouterLink to="/download#android">
+          <RouterLink :aria-current="null" to="/download#android">
             <IconSvg name="phone" /> Android &amp; iOS
           </RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener">
             <IconSvg name="globe" /> Web
           </a>
-          <RouterLink to="/download#server">
+          <RouterLink :aria-current="null" to="/download#server">
             <IconSvg name="server" /> Server
           </RouterLink>
         </div>
@@ -52,15 +52,15 @@ const year = new Date().getFullYear()
         <!-- Router links, so they work from /news as well as from the home page. -->
         <div class="fcol">
           <h4>Learn</h4>
-          <RouterLink to="/#features"><IconSvg name="check" /> Features</RouterLink>
+          <RouterLink :aria-current="null" to="/#features"><IconSvg name="check" /> Features</RouterLink>
           <RouterLink to="/get-started"><IconSvg name="phone" /> How to sign in</RouterLink>
           <RouterLink to="/premium"><IconSvg name="spark" /> Premium</RouterLink>
           <RouterLink to="/news"><IconSvg name="channel" /> News</RouterLink>
           <RouterLink to="/server"><IconSvg name="server" /> Self-host</RouterLink>
-          <RouterLink to="/server#public-servers"><IconSvg name="network" /> Public servers</RouterLink>
-          <RouterLink to="/#security"><IconSvg name="shield" /> Security &amp; privacy</RouterLink>
-          <RouterLink to="/#compare"><IconSvg name="compare" /> How it compares</RouterLink>
-          <RouterLink to="/#faq"><IconSvg name="help" /> FAQ</RouterLink>
+          <RouterLink :aria-current="null" to="/server#public-servers"><IconSvg name="network" /> Public servers</RouterLink>
+          <RouterLink :aria-current="null" to="/#security"><IconSvg name="shield" /> Security &amp; privacy</RouterLink>
+          <RouterLink :aria-current="null" to="/#compare"><IconSvg name="compare" /> How it compares</RouterLink>
+          <RouterLink :aria-current="null" to="/#faq"><IconSvg name="help" /> FAQ</RouterLink>
         </div>
 
         <div class="fcol">
@@ -89,7 +89,7 @@ const year = new Date().getFullYear()
 
         <div class="fcol">
           <h4>Work with us</h4>
-          <RouterLink to="/#cloud"><IconSvg name="server" /> OwpenGram Cloud</RouterLink>
+          <RouterLink :aria-current="null" to="/#cloud"><IconSvg name="server" /> OwpenGram Cloud</RouterLink>
           <a :href="`mailto:${LINKS.contactEmail}`" :title="LINKS.contactEmail">
             <IconSvg name="mail" /> Email
           </a>
@@ -175,10 +175,12 @@ const year = new Date().getFullYear()
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
-.socials a:hover {
-  color: var(--panel-accent);
-  border-color: var(--panel-accent);
-  background: var(--panel-field-hover);
+@media (hover: hover) {
+  .socials a:hover {
+    color: var(--panel-accent);
+    border-color: var(--panel-accent);
+    background: var(--panel-field-hover);
+  }
 }
 
 .socials :deep(svg) {
@@ -225,8 +227,10 @@ const year = new Date().getFullYear()
   padding-left: 24px;
 }
 
-.fcol a:hover {
-  color: var(--panel-accent);
+@media (hover: hover) {
+  .fcol a:hover {
+    color: var(--panel-accent);
+  }
 }
 
 .fcol :deep(svg) {
@@ -271,10 +275,14 @@ const year = new Date().getFullYear()
   transition: color 0.15s ease;
 }
 
-.cookie-link:hover { color: var(--panel-accent); }
+@media (hover: hover) {
+  .cookie-link:hover { color: var(--panel-accent); }
+}
 
-.legal a:hover {
-  color: var(--panel-accent);
+@media (hover: hover) {
+  .legal a:hover {
+    color: var(--panel-accent);
+  }
 }
 
 .disclaimer p {

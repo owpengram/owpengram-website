@@ -147,10 +147,10 @@ const solid = computed(() => scrolled.value || route.path !== '/')
         >{{ l.label }}</RouterLink>
         <div class="mobile-dl">
           <strong>Download</strong>
-          <RouterLink to="/download#windows" @click="go($event, '/download#windows')"><IconSvg name="desktop" /> Windows, macOS &amp; Linux</RouterLink>
-          <RouterLink to="/download#android" @click="go($event, '/download#android')"><IconSvg name="phone" /> Android &amp; iOS</RouterLink>
+          <RouterLink :aria-current="null" to="/download#windows" @click="go($event, '/download#windows')"><IconSvg name="desktop" /> Windows, macOS &amp; Linux</RouterLink>
+          <RouterLink :aria-current="null" to="/download#android" @click="go($event, '/download#android')"><IconSvg name="phone" /> Android &amp; iOS</RouterLink>
           <a :href="LINKS.webApp" target="_blank" rel="noopener" @click="close"><IconSvg name="globe" /> Web</a>
-          <RouterLink to="/download#server" @click="go($event, '/download#server')"><IconSvg name="server" /> Server</RouterLink>
+          <RouterLink :aria-current="null" to="/download#server" @click="go($event, '/download#server')"><IconSvg name="server" /> Server</RouterLink>
         </div>
         <div class="follow" ref="follow">
           <strong class="follow-title">Follow</strong>
@@ -184,7 +184,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
       </nav>
 
       <div class="actions">
-        <RouterLink to="/download" class="btn btn-primary nav-cta" @click="go($event, '/download')">Download</RouterLink>
+        <RouterLink to="/download" class="btn btn-primary nav-cta" :class="{ current: route.path === '/download' }" @click="go($event, '/download')">Download</RouterLink>
         <button class="burger" :class="{ open }" @click="open = !open" :aria-expanded="open" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -239,6 +239,7 @@ const solid = computed(() => scrolled.value || route.path !== '/')
 }
 
 .links a {
+  position: relative;
   color: var(--body);
   font-weight: 600;
   font-size: 0.9rem;
@@ -246,8 +247,25 @@ const solid = computed(() => scrolled.value || route.path !== '/')
   transition: color 0.15s ease;
 }
 
-.links a:hover { color: var(--ink); }
+@media (hover: hover) {
+  .links a:hover { color: var(--ink); }
+}
+
+/* The current page (or home section) gets a marker hover never draws: a short
+   bar under the label, the same accent as the phone menu's marker. */
 .links a.active { color: var(--ink); }
+
+.links > a.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 18px;
+  height: 2px;
+  margin-left: -9px;
+  border-radius: 2px;
+  background: var(--accent);
+}
 
 
 .follow { position: relative; }
@@ -271,10 +289,15 @@ const solid = computed(() => scrolled.value || route.path !== '/')
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.follow-btn:hover,
 .follow-btn.on {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   color: var(--accent);
+}
+@media (hover: hover) {
+  .follow-btn:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    color: var(--accent);
+  }
 }
 
 .follow-btn .chev {
@@ -314,17 +337,19 @@ const solid = computed(() => scrolled.value || route.path !== '/')
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.ext:hover { background: var(--surface); }
+@media (hover: hover) {
+  .ext:hover { background: var(--surface); }
+}
 
 .ext-label { display: inline; }
 
-.ext--x:hover { color: var(--ink) !important; }
-.ext--tiktok:hover { color: #25f4ee !important; }
-.ext--youtube:hover { color: #ff3d3d !important; }
-
-.ext--telegram:hover { color: #229ed9 !important; }
-
-.ext--github:hover { color: #2ea043 !important; }
+@media (hover: hover) {
+  .ext--x:hover { color: var(--ink) !important; }
+  .ext--tiktok:hover { color: #25f4ee !important; }
+  .ext--youtube:hover { color: #ff3d3d !important; }
+  .ext--telegram:hover { color: #229ed9 !important; }
+  .ext--github:hover { color: #2ea043 !important; }
+}
 
 .ext :deep(svg) { width: 16px; height: 16px; }
 
@@ -337,6 +362,15 @@ const solid = computed(() => scrolled.value || route.path !== '/')
 .nav-cta {
   padding: 10px 18px;
   font-size: 0.88rem;
+}
+
+/* On /download itself: the button stays, but reads as "you are here" rather
+   than as the next step. */
+.nav-cta.current {
+  background: var(--accent-soft);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+  transform: none;
 }
 
 .mobile-dl { display: none; }
@@ -435,6 +469,8 @@ const solid = computed(() => scrolled.value || route.path !== '/')
   .links > a.active {
     color: var(--accent);
   }
+
+  .links > a.active::after { content: none; }
 
   /* Marker for the current section, in the gutter so the label stays aligned
      with everything else. */

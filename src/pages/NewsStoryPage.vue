@@ -86,7 +86,9 @@ const more = computed(() => STORIES.filter((s) => s.slug !== route.params.slug).
   transform: rotate(45deg);
 }
 
-.back:hover { color: var(--ink); }
+@media (hover: hover) {
+  .back:hover { color: var(--ink); }
+}
 
 .meta {
   display: flex;

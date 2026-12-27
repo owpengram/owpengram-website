@@ -24,13 +24,13 @@ import ReleaseStrip from './ReleaseStrip.vue'
 
       <ul class="others" v-reveal="100" aria-label="All systems">
         <li v-for="p in DOWNLOAD_PLATFORMS" :key="p.id">
-          <RouterLink :to="`/download#${p.id}`"><IconSvg :name="p.icon" /> {{ p.title }}</RouterLink>
+          <RouterLink :aria-current="null" :to="`/download#${p.id}`"><IconSvg :name="p.icon" /> {{ p.title }}</RouterLink>
         </li>
         <li>
           <a :href="LINKS.webApp" target="_blank" rel="noopener"><IconSvg name="globe" /> Web</a>
         </li>
         <li>
-          <RouterLink to="/download#server"><IconSvg name="server" /> Server</RouterLink>
+          <RouterLink :aria-current="null" to="/download#server"><IconSvg name="server" /> Server</RouterLink>
         </li>
       </ul>
 
@@ -76,7 +76,9 @@ import ReleaseStrip from './ReleaseStrip.vue'
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.others a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.05); }
+@media (hover: hover) {
+  .others a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.05); }
+}
 
 .others :deep(svg) { width: 16px; height: 16px; color: var(--accent-icon); }
 

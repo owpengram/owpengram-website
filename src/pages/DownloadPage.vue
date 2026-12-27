@@ -236,7 +236,9 @@ h1 {
   transition: border-color 0.15s ease;
 }
 
-.guide-link:hover { border-color: color-mix(in srgb, var(--accent) 65%, var(--line)); }
+@media (hover: hover) {
+  .guide-link:hover { border-color: color-mix(in srgb, var(--accent) 65%, var(--line)); }
+}
 .guide-link strong { color: var(--ink); }
 .guide-link :deep(svg) { width: 18px; height: 18px; flex: none; color: var(--accent-icon); }
 
@@ -267,7 +269,9 @@ h1 {
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.jumps a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+@media (hover: hover) {
+  .jumps a:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.04); }
+}
 .jumps a.mine { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
 .jumps :deep(svg) { width: 15px; height: 15px; color: var(--accent-icon); }
 

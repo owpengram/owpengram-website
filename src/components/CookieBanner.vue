@@ -73,7 +73,9 @@ const { bannerOpen, choice, accept, decline, close } = useConsent()
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.choice:hover { background: rgba(255, 255, 255, 0.11); }
+@media (hover: hover) {
+  .choice:hover { background: rgba(255, 255, 255, 0.11); }
+}
 .choice.current { border-color: var(--accent); }
 
 .x {
@@ -90,7 +92,9 @@ const { bannerOpen, choice, accept, decline, close } = useConsent()
   cursor: pointer;
 }
 
-.x:hover { color: var(--ink); }
+@media (hover: hover) {
+  .x:hover { color: var(--ink); }
+}
 
 .consent-enter-active, .consent-leave-active { transition: opacity 0.2s ease, transform 0.2s ease; }
 .consent-enter-from, .consent-leave-to { opacity: 0; transform: translateY(10px); }

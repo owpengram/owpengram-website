@@ -41,9 +41,11 @@ defineProps({
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.news-card:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .news-card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
 }
 
 .cover {
@@ -60,7 +62,9 @@ defineProps({
   transition: transform 0.4s ease;
 }
 
-.news-card:hover .cover img { transform: scale(1.03); }
+@media (hover: hover) {
+  .news-card:hover .cover img { transform: scale(1.03); }
+}
 
 .play {
   position: absolute;

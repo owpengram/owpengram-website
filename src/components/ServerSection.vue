@@ -18,7 +18,7 @@ import IconSvg from './IconSvg.vue'
           </p>
           <div class="cta">
             <RouterLink to="/server" class="btn btn-ghost"><IconSvg name="server" /> How self-hosting works</RouterLink>
-            <RouterLink to="/server#public-servers" class="link-arrow">Public servers</RouterLink>
+            <RouterLink :aria-current="null" to="/server#public-servers" class="link-arrow">Public servers</RouterLink>
           </div>
         </div>
 

@@ -17,7 +17,7 @@ import ServerCatalog from '../components/ServerCatalog.vue'
           app connects to it, and to ours and Telegram too.
         </p>
         <div class="cta">
-          <RouterLink to="/download#server" class="btn btn-primary btn-lg" v-ripple><IconSvg name="download" /> Download the server</RouterLink>
+          <RouterLink :aria-current="null" to="/download#server" class="btn btn-primary btn-lg" v-ripple><IconSvg name="download" /> Download the server</RouterLink>
           <a :href="LINKS.server" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><IconSvg name="github" /> Source on GitHub</a>
         </div>
       </div>
@@ -118,7 +118,7 @@ import ServerCatalog from '../components/ServerCatalog.vue'
           </p>
           <div class="cta">
             <a :href="`${LINKS.server}/releases`" target="_blank" rel="noopener" class="btn btn-ghost"><IconSvg name="download" /> All releases</a>
-            <RouterLink to="/download#server" class="link-arrow">Latest archives with checksums</RouterLink>
+            <RouterLink :aria-current="null" to="/download#server" class="link-arrow">Latest archives with checksums</RouterLink>
           </div>
         </div>
         <ul class="doc-list">
@@ -331,7 +331,9 @@ h1 {
   transition: border-color 0.15s ease;
 }
 
-.doc-list a:hover { border-color: var(--line-strong); }
+@media (hover: hover) {
+  .doc-list a:hover { border-color: var(--line-strong); }
+}
 .doc-list :deep(svg) { width: 16px; height: 16px; flex: none; color: var(--accent-icon); }
 
 @media (max-width: 980px) {

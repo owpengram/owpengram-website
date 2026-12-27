@@ -109,8 +109,10 @@ const columns = computed(() => {
   transition: border-color 0.25s ease;
 }
 
-.faq-item:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+@media (hover: hover) {
+  .faq-item:hover {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  }
 }
 
 .faq-q {
@@ -133,8 +135,10 @@ const columns = computed(() => {
   transition: color 0.15s ease;
 }
 
-.faq-q:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .faq-q:hover {
+    color: var(--accent);
+  }
 }
 
 .chevron {

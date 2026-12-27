@@ -156,8 +156,10 @@ h2 {
   font-weight: 600;
 }
 
-.card-mail:hover {
-  opacity: 0.85;
+@media (hover: hover) {
+  .card-mail:hover {
+    opacity: 0.85;
+  }
 }
 
 .card-copy a[href*="t.me"] {
